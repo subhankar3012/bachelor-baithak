@@ -11,6 +11,8 @@ import { MusicPlayer } from './components/MusicPlayer';
 import { LiveChatPanel } from './components/LiveChatPanel';
 import { InfoModal, InfoModalTab } from './components/InfoModal';
 import { SupportModal } from './components/SupportModal';
+import { SongSuggestion } from './components/SongSuggestion';
+import { SongSuggestionModal } from './components/SongSuggestionModal';
 import { FloatingPlayer } from './components/FloatingPlayer';
 import { AudioPlayerProvider } from './contexts/AudioPlayerContext';
 import { useLiveRoom } from './hooks/useLiveRoom';
@@ -28,6 +30,7 @@ const MainApp: React.FC = () => {
 
   const [activeInfoTab, setActiveInfoTab] = useState<InfoModalTab>(null);
   const [isSupportOpen, setIsSupportOpen] = useState<boolean>(false);
+  const [isSuggestOpen, setIsSuggestOpen] = useState<boolean>(false);
   const [isChatOpen, setIsChatOpen] = useState<boolean>(false);
   const [lastReadCount, setLastReadCount] = useState<number>(messages.length);
 
@@ -114,6 +117,9 @@ const MainApp: React.FC = () => {
 
         {/* Music Player Stick */}
         <MusicPlayer />
+
+        {/* Song Suggestion Trigger */}
+        <SongSuggestion onOpenSuggest={() => setIsSuggestOpen(true)} />
       </section>
 
       {/* Layer 5: Floating Live Chat Panel & Modals */}
@@ -144,6 +150,13 @@ const MainApp: React.FC = () => {
           <SupportModal
             isOpen={isSupportOpen}
             onClose={() => setIsSupportOpen(false)}
+          />
+        )}
+
+        {isSuggestOpen && (
+          <SongSuggestionModal
+            isOpen={isSuggestOpen}
+            onClose={() => setIsSuggestOpen(false)}
           />
         )}
       </AnimatePresence>
