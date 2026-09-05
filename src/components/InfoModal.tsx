@@ -188,18 +188,21 @@ export const InfoModal: React.FC<InfoModalProps> = ({ activeTab, onClose, onSele
                 </p>
               </div>
 
-              {/* What is this place? */}
-              <div className="space-y-3 bg-[#110e0a]/60 border border-[#534434]/40 rounded-2xl p-4 sm:p-5">
-                <h4 className="font-mono text-xs text-[#ffc174] uppercase tracking-wider font-semibold">
-                  What is this place?
-                </h4>
-                <p className="text-[#d8c3ad]/90 leading-relaxed">
-                  Bachelor Baithak is a small, cozy place on the internet — inspired by the lived-in warmth of an Indian bachelor flat. A room you can drop into whenever you feel like it, put some music on, and just hang around.
+              {/* Semantic About Bachelor Baithak Section */}
+              <section
+                aria-labelledby="about-heading"
+                className="space-y-3 bg-[#110e0a]/60 border border-[#534434]/40 rounded-2xl p-4 sm:p-5"
+              >
+                <h2
+                  id="about-heading"
+                  className="font-display text-lg sm:text-xl text-[#eae1da] font-medium tracking-tight"
+                >
+                  About Bachelor Baithak
+                </h2>
+                <p className="text-[#d8c3ad]/90 leading-relaxed text-[13.5px]">
+                  Bachelor Baithak is a simple and immersive space to listen to music online and enjoy Indian music, Hindi songs, nostalgic tracks, playlists and late-night favourites. Whether you usually listen on YouTube, Spotify, JioSaavn, Gaana or other music streaming platforms, Bachelor Baithak brings a curated listening experience into one relaxed digital baithak—made for songs, conversations, memories and those long late-night sessions with friends.
                 </p>
-                <p className="text-[#d8c3ad]/80 text-[13px] leading-relaxed">
-                  There are no login prompts, no email verification codes, no follower counts, no algorithmic feeds, and no ads. You simply open the link and you are inside the room. A song is already queued up, city lights are outside the window, the warm lamp is glowing, and someone else is likely sitting in the same virtual space with their headphones on.
-                </p>
-              </div>
+              </section>
 
               {/* What can you do here? */}
               <div className="space-y-3.5">
