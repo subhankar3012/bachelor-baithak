@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "presence:start": "node presence-server/server.js"
   },
   "dependencies": {
     "lottie-web": "^5.13.0",

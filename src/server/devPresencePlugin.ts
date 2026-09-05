@@ -46,7 +46,11 @@ export function devPresencePlugin(): Plugin {
       server.httpServer.on('upgrade', (request, socket, head) => {
         const url = new URL(request.url || '', `http://${request.headers.host}`);
 
-        if (url.pathname === '/api/presence' || url.pathname === '/ws/presence') {
+        if (
+          url.pathname === '/presence' ||
+          url.pathname === '/api/presence' ||
+          url.pathname === '/ws/presence'
+        ) {
           wss.handleUpgrade(request, socket, head, (ws) => {
             wss.emit('connection', ws, request);
           });
