@@ -1,0 +1,12 @@
+[build]
+  command = "tsc && vite build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  VITE_PRESENCE_WS_URL = "wss://bachelor-baithak.onrender.com/presence"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
