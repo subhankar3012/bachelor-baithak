@@ -4,6 +4,7 @@ import { useAudio } from '../contexts/AudioPlayerContext';
 import { PlayPauseMorph } from './ui/PlayPauseMorph';
 import { VolumeLottie } from './ui/VolumeLottie';
 import { ArrowLottie } from './ui/ArrowLottie';
+import { ListMusic } from 'lucide-react';
 
 // ─── Format Time (mm:ss) ───
 function formatTime(seconds: number): string {
@@ -78,10 +79,20 @@ const MarqueeTitle: React.FC<{ title: string; className?: string }> = ({ title, 
   );
 };
 
+interface MusicPlayerProps {
+  isPlaylistOpen?: boolean;
+  onOpenPlaylist?: () => void;
+}
+
 // ─── MusicPlayer ───
-export const MusicPlayer: React.FC = () => {
+export const MusicPlayer: React.FC<MusicPlayerProps> = ({
+  isPlaylistOpen = false,
+  onOpenPlaylist,
+}) => {
   const {
     currentTrack,
+    currentTrackIndex,
+    totalTracks,
     isPlaying,
     currentTime,
     duration,
@@ -355,6 +366,17 @@ export const MusicPlayer: React.FC = () => {
               <span className="font-mono text-[9px] sm:text-[10px] text-[#a08e7a] tracking-wider whitespace-nowrap tabular-nums flex-shrink-0" id="time-display">
                 {formatTime(currentTime)} / {formatTime(duration)}
               </span>
+
+              {/* Dynamic Track Position Counter (e.g. 10 / 64) */}
+              <button
+                onClick={onOpenPlaylist}
+                type="button"
+                title={`Track ${currentTrack.order || (currentTrackIndex + 1)} of ${totalTracks} — click to browse playlist library`}
+                aria-label={`Track ${currentTrack.order || (currentTrackIndex + 1)} of ${totalTracks}`}
+                className="inline-flex items-center font-mono text-[9px] sm:text-[10px] text-[#f59e0b]/90 hover:text-[#ffc174] pl-1.5 border-l border-[#534434]/60 tracking-wider whitespace-nowrap tabular-nums flex-shrink-0 font-medium transition-colors cursor-pointer"
+              >
+                {currentTrack.order || (currentTrackIndex + 1)} / {totalTracks}
+              </button>
             </div>
           </div>
         </div>
@@ -485,6 +507,23 @@ export const MusicPlayer: React.FC = () => {
                 fillOpacity={isFloating ? 0.6 : 0.2}
               />
             </svg>
+          </button>
+
+          {/* Divider before Playlist button */}
+          <div className="h-4 w-[1px] bg-[#534434]/40 mx-0.5 sm:mx-1" />
+
+          {/* 6. Playlist Library Button */}
+          <button
+            onClick={onOpenPlaylist}
+            aria-label={isPlaylistOpen ? 'Close playlist library' : 'Open playlist library'}
+            title={`Playlist Library (${totalTracks} songs)`}
+            className={`w-8 h-8 rounded-full flex items-center justify-center transition-all active:scale-90 focus:outline-none flex-shrink-0 cursor-pointer ${
+              isPlaylistOpen
+                ? 'bg-[#f59e0b]/25 text-[#ffc174] border border-[#f59e0b]/50 shadow-[0_0_10px_rgba(245,158,11,0.35)]'
+                : 'text-[#d8c3ad] hover:text-[#ffc174] hover:bg-[#2e2925]/70'
+            }`}
+          >
+            <ListMusic className="w-4 h-4 pointer-events-none" />
           </button>
         </div>
       </div>

@@ -331,6 +331,69 @@ export function useAudioPlayer() {
     }, 150);
   }, [getActiveAudio, getStandbyAudio, savePlaybackState]);
 
+  // Play specific track by index or track ID
+  const playTrack = useCallback((target: number | string) => {
+    const targetIndex = typeof target === 'number'
+      ? target
+      : TRACKS.findIndex((t) => t.id === target);
+
+    if (targetIndex < 0 || targetIndex >= TRACKS.length) return;
+
+    // If user clicked the currently selected track:
+    if (targetIndex === currentTrackIndexRef.current) {
+      if (!isPlayingRef.current) {
+        const currentActive = getActiveAudio();
+        if (currentActive) {
+          userInteractedRef.current = true;
+          setIsPlaying(true);
+          isPlayingRef.current = true;
+          currentActive.play().catch(() => {});
+        }
+      }
+      return;
+    }
+
+    if (isTransitioningRef.current) return;
+    isTransitioningRef.current = true;
+
+    const nextTrackData = TRACKS[targetIndex];
+    const currentActive = getActiveAudio();
+    const currentStandby = getStandbyAudio();
+
+    // Cancel in-flight standby preload
+    if (currentStandby) {
+      currentStandby.pause();
+      currentStandby.removeAttribute('src');
+      currentStandby.load();
+    }
+    preloadedTrackIndexRef.current = null;
+
+    if (currentActive) {
+      currentActive.pause();
+      currentActive.src = nextTrackData.src;
+      currentActive.currentTime = 0;
+      currentActive.volume = isMutedRef.current ? 0 : volumeRef.current;
+      currentActive.load();
+
+      setCurrentTrackIndex(targetIndex);
+      currentTrackIndexRef.current = targetIndex;
+      setCurrentTime(0);
+      setDuration(nextTrackData.duration || 210);
+
+      userInteractedRef.current = true;
+      setIsPlaying(true);
+      isPlayingRef.current = true;
+      currentActive.play().catch(() => {});
+    }
+
+    // Persist new track position immediately at 0
+    savePlaybackState(targetIndex, 0, true);
+
+    setTimeout(() => {
+      isTransitioningRef.current = false;
+    }, 150);
+  }, [getActiveAudio, getStandbyAudio, savePlaybackState]);
+
   // Initialize dual-audio elements on mount
   useEffect(() => {
     const audioA = new Audio();
@@ -703,5 +766,6 @@ export function useAudioPlayer() {
     toggleMute,
     nextTrack: () => advanceToNext(false),
     prevTrack: goToPrev,
+    playTrack,
   };
 }

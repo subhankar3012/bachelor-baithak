@@ -13,6 +13,7 @@ import { InfoModal, InfoModalTab } from './components/InfoModal';
 import { SupportModal } from './components/SupportModal';
 import { SongSuggestion } from './components/SongSuggestion';
 import { SongSuggestionModal } from './components/SongSuggestionModal';
+import { PlaylistModal } from './components/PlaylistModal';
 import { FloatingPlayer } from './components/FloatingPlayer';
 import { AudioPlayerProvider } from './contexts/AudioPlayerContext';
 import { useLiveRoom } from './hooks/useLiveRoom';
@@ -31,6 +32,7 @@ const MainApp: React.FC = () => {
   const [activeInfoTab, setActiveInfoTab] = useState<InfoModalTab>(null);
   const [isSupportOpen, setIsSupportOpen] = useState<boolean>(false);
   const [isSuggestOpen, setIsSuggestOpen] = useState<boolean>(false);
+  const [isPlaylistOpen, setIsPlaylistOpen] = useState<boolean>(false);
   const [isChatOpen, setIsChatOpen] = useState<boolean>(false);
   const [lastReadCount, setLastReadCount] = useState<number>(messages.length);
 
@@ -116,7 +118,10 @@ const MainApp: React.FC = () => {
         </div>
 
         {/* Music Player Stick */}
-        <MusicPlayer />
+        <MusicPlayer
+          isPlaylistOpen={isPlaylistOpen}
+          onOpenPlaylist={() => setIsPlaylistOpen(true)}
+        />
 
         {/* Song Suggestion Trigger */}
         <SongSuggestion onOpenSuggest={() => setIsSuggestOpen(true)} />
@@ -157,6 +162,13 @@ const MainApp: React.FC = () => {
           <SongSuggestionModal
             isOpen={isSuggestOpen}
             onClose={() => setIsSuggestOpen(false)}
+          />
+        )}
+
+        {isPlaylistOpen && (
+          <PlaylistModal
+            isOpen={isPlaylistOpen}
+            onClose={() => setIsPlaylistOpen(false)}
           />
         )}
       </AnimatePresence>
