@@ -12,6 +12,8 @@ export interface PlaybackMemory {
   queue?: number[];
   queueIndex?: number;
   queueContext?: string;
+  isRandom?: boolean;
+  canonicalQueue?: number[];
 }
 
 interface InitialPlaybackState {
@@ -22,6 +24,8 @@ interface InitialPlaybackState {
   initialQueue: number[];
   initialQueueIndex: number;
   initialQueueContext: string;
+  initialIsRandom: boolean;
+  initialCanonicalQueue: number[];
 }
 
 // Fisher-Yates shuffle generator with optional first-track avoidance for seamless looping
@@ -60,7 +64,8 @@ export const NORMAL_TRACK_INDICES: number[] = TRACKS.map((t, idx) => (t.isGanesh
 export const GANESH_PUJA_INDICES: number[] = TRACKS.map((t, idx) => (t.isGaneshPuja ? idx : -1)).filter((i) => i !== -1);
 
 function getInitialPlayback(): InitialPlaybackState {
-  const defaultQueue = shuffleArray(NORMAL_TRACK_INDICES);
+  // RANDOM OFF BY DEFAULT: Use deterministic canonical library order
+  const defaultQueue = [...NORMAL_TRACK_INDICES];
   const fallback: InitialPlaybackState = {
     initialIndex: defaultQueue[0],
     initialTime: 0,
@@ -69,6 +74,8 @@ function getInitialPlayback(): InitialPlaybackState {
     initialQueue: defaultQueue,
     initialQueueIndex: 0,
     initialQueueContext: 'All Songs',
+    initialIsRandom: false,
+    initialCanonicalQueue: defaultQueue,
   };
 
   if (typeof window === 'undefined') return fallback;
@@ -95,15 +102,29 @@ function getInitialPlayback(): InitialPlaybackState {
       return fallback;
     }
 
+    // Restore isRandom: strictly defaults to false unless explicitly saved as true
+    const isRandom = typeof data.isRandom === 'boolean' ? data.isRandom : false;
+
     let queue = isValidQueue(data.queue, TRACKS.length) ? [...data.queue] : null;
     let queueIdx = 0;
+
+    let canonicalQueue = isValidQueue(data.canonicalQueue, TRACKS.length)
+      ? [...data.canonicalQueue]
+      : (isGaneshContext ? [...GANESH_PUJA_INDICES] : [...NORMAL_TRACK_INDICES]);
+
+    if (!isGaneshContext) {
+      canonicalQueue = canonicalQueue.filter((idx) => !TRACKS[idx]?.isGaneshPuja);
+      if (canonicalQueue.length === 0) {
+        canonicalQueue = [...NORMAL_TRACK_INDICES];
+      }
+    }
 
     if (queue) {
       // If normal queue context, strip any restricted tracks that might have entered
       if (!isGaneshContext) {
         queue = queue.filter((idx) => !TRACKS[idx]?.isGaneshPuja);
         if (queue.length === 0) {
-          queue = shuffleArray(NORMAL_TRACK_INDICES);
+          queue = isRandom ? shuffleArray(NORMAL_TRACK_INDICES) : [...NORMAL_TRACK_INDICES];
         }
       }
 
@@ -120,12 +141,18 @@ function getInitialPlayback(): InitialPlaybackState {
         }
       }
     } else {
-      queue = isGaneshContext ? shuffleArray(GANESH_PUJA_INDICES) : shuffleArray(NORMAL_TRACK_INDICES);
-      const targetPos = queue.indexOf(foundIdx);
-      if (targetPos !== -1 && targetPos !== 0) {
-        [queue[0], queue[targetPos]] = [queue[targetPos], queue[0]];
+      if (isRandom) {
+        queue = isGaneshContext ? shuffleArray(GANESH_PUJA_INDICES) : shuffleArray(NORMAL_TRACK_INDICES);
+        const targetPos = queue.indexOf(foundIdx);
+        if (targetPos !== -1 && targetPos !== 0) {
+          [queue[0], queue[targetPos]] = [queue[targetPos], queue[0]];
+        }
+        queueIdx = 0;
+      } else {
+        queue = isGaneshContext ? [...GANESH_PUJA_INDICES] : [...NORMAL_TRACK_INDICES];
+        const targetPos = queue.indexOf(foundIdx);
+        queueIdx = targetPos !== -1 ? targetPos : 0;
       }
-      queueIdx = 0;
     }
 
     const track = TRACKS[foundIdx];
@@ -147,6 +174,8 @@ function getInitialPlayback(): InitialPlaybackState {
         initialQueue: queue,
         initialQueueIndex: queueIdx,
         initialQueueContext: queueContext,
+        initialIsRandom: isRandom,
+        initialCanonicalQueue: canonicalQueue,
       };
     }
 
@@ -158,6 +187,8 @@ function getInitialPlayback(): InitialPlaybackState {
       initialQueue: queue,
       initialQueueIndex: queueIdx,
       initialQueueContext: queueContext,
+      initialIsRandom: isRandom,
+      initialCanonicalQueue: canonicalQueue,
     };
   } catch {
     // Malformed JSON or storage access blocked
@@ -176,6 +207,7 @@ export function useAudioPlayer() {
   const [playbackQueue, setPlaybackQueue] = useState<number[]>(initial.initialQueue);
   const [queueIndex, setQueueIndex] = useState<number>(initial.initialQueueIndex);
   const [queueContext, setQueueContext] = useState<string>(initial.initialQueueContext || 'All Songs');
+  const [isRandom, setIsRandomState] = useState<boolean>(initial.initialIsRandom);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(initial.initialTime);
   const [volume, setVolumeState] = useState(initial.initialVolume);
@@ -199,8 +231,10 @@ export function useAudioPlayer() {
   // Keep refs for state to avoid stale closures in event listeners
   const currentTrackIndexRef = useRef(initial.initialIndex);
   const playbackQueueRef = useRef<number[]>(initial.initialQueue);
+  const canonicalQueueRef = useRef<number[]>(initial.initialCanonicalQueue);
   const queueIndexRef = useRef<number>(initial.initialQueueIndex);
   const queueContextRef = useRef<string>(initial.initialQueueContext || 'All Songs');
+  const isRandomRef = useRef<boolean>(initial.initialIsRandom);
   const currentTimeRef = useRef(initial.initialTime);
   const isPlayingRef = useRef(false);
   const volumeRef = useRef(initial.initialVolume);
@@ -235,6 +269,10 @@ export function useAudioPlayer() {
   }, [queueContext]);
 
   useEffect(() => {
+    isRandomRef.current = isRandom;
+  }, [isRandom]);
+
+  useEffect(() => {
     currentTimeRef.current = currentTime;
   }, [currentTime]);
 
@@ -259,8 +297,17 @@ export function useAudioPlayer() {
     return activeAudioRoleRef.current === 'A' ? audioRefB.current : audioRefA.current;
   }, []);
 
-  // Centralized throttled persistence mechanism with queue state
-  const savePlaybackState = useCallback((trackIdx: number, pos: number, force = false, qIdx?: number, qArr?: number[], qCtx?: string) => {
+  // Centralized throttled persistence mechanism with queue state & randomness
+  const savePlaybackState = useCallback((
+    trackIdx: number,
+    pos: number,
+    force = false,
+    qIdx?: number,
+    qArr?: number[],
+    qCtx?: string,
+    isRnd?: boolean,
+    cArr?: number[]
+  ) => {
     if (typeof window === 'undefined') return;
 
     const now = Date.now();
@@ -275,6 +322,8 @@ export function useAudioPlayer() {
     const currentQ = qArr || playbackQueueRef.current;
     const currentQIdx = qIdx !== undefined ? qIdx : queueIndexRef.current;
     const currentCtx = qCtx !== undefined ? qCtx : queueContextRef.current;
+    const currentRnd = isRnd !== undefined ? isRnd : isRandomRef.current;
+    const currentCanonical = cArr || canonicalQueueRef.current;
 
     try {
       const payload: PlaybackMemory = {
@@ -286,6 +335,8 @@ export function useAudioPlayer() {
         queue: currentQ,
         queueIndex: currentQIdx,
         queueContext: currentCtx,
+        isRandom: currentRnd,
+        canonicalQueue: currentCanonical,
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       lastSavedTimeRef.current = now;
@@ -295,7 +346,7 @@ export function useAudioPlayer() {
     }
   }, []);
 
-  // Compute next queue target (or start new shuffled cycle of active queue avoiding last played)
+  // Compute next queue target (sequential order when Random OFF, new cycle avoiding last played when Random ON)
   const getNextQueueTarget = useCallback(() => {
     const q = playbackQueueRef.current;
     const qIdx = queueIndexRef.current;
@@ -306,14 +357,23 @@ export function useAudioPlayer() {
         newQueue: q,
       };
     } else {
-      // Active queue cycle complete, generate new cycle of active queue avoiding last track played
-      const lastTrack = q[qIdx];
-      const newQ = shuffleArray(q, lastTrack);
-      return {
-        nextQueueIndex: 0,
-        nextTrackIndex: newQ[0],
-        newQueue: newQ,
-      };
+      if (isRandomRef.current) {
+        // Active shuffled queue cycle complete, generate new cycle of active queue avoiding last track played
+        const lastTrack = q[qIdx];
+        const newQ = shuffleArray(q, lastTrack);
+        return {
+          nextQueueIndex: 0,
+          nextTrackIndex: newQ[0],
+          newQueue: newQ,
+        };
+      } else {
+        // Random OFF: deterministic loop back to the first song in the sequential queue without reshuffling
+        return {
+          nextQueueIndex: 0,
+          nextTrackIndex: q[0],
+          newQueue: q,
+        };
+      }
     }
   }, []);
 
@@ -433,14 +493,14 @@ export function useAudioPlayer() {
     }
 
     // Persist new track position immediately at 0
-    savePlaybackState(nextTrackIndex, 0, true, nextQueueIndex, newQueue);
+    savePlaybackState(nextTrackIndex, 0, true, nextQueueIndex, newQueue, undefined, isRandomRef.current, canonicalQueueRef.current);
 
     setTimeout(() => {
       isTransitioningRef.current = false;
     }, 150);
   }, [getActiveAudio, getNextQueueTarget, getStandbyAudio, savePlaybackState]);
 
-  // Go to previous track: if played > 3s, replay current song; otherwise previous song in shuffle queue
+  // Go to previous track: if played > 3s, replay current song; otherwise previous song in active queue
   const goToPrev = useCallback(() => {
     if (isTransitioningRef.current) return;
 
@@ -454,13 +514,13 @@ export function useAudioPlayer() {
       }
       setCurrentTime(0);
       currentTimeRef.current = 0;
-      savePlaybackState(currentTrackIndexRef.current, 0, true);
+      savePlaybackState(currentTrackIndexRef.current, 0, true, undefined, undefined, undefined, isRandomRef.current, canonicalQueueRef.current);
       return;
     }
 
     isTransitioningRef.current = true;
 
-    // Otherwise go to previous song in randomized queue
+    // Otherwise go to previous song in active queue
     const q = playbackQueueRef.current;
     const qIdx = queueIndexRef.current;
     const prevQueueIndex = (qIdx - 1 + q.length) % q.length;
@@ -498,14 +558,14 @@ export function useAudioPlayer() {
       }
     }
 
-    savePlaybackState(prevTrackIndex, 0, true, prevQueueIndex, q);
+    savePlaybackState(prevTrackIndex, 0, true, prevQueueIndex, q, undefined, isRandomRef.current, canonicalQueueRef.current);
 
     setTimeout(() => {
       isTransitioningRef.current = false;
     }, 150);
   }, [getActiveAudio, getStandbyAudio, savePlaybackState]);
 
-  // Play specific track by index or track ID (aligning shuffle queue seamlessly)
+  // Play specific track by index or track ID (respecting Random OFF/ON mode)
   const playTrack = useCallback((target: number | string) => {
     const targetIndex = typeof target === 'number'
       ? target
@@ -530,42 +590,53 @@ export function useAudioPlayer() {
     if (isTransitioningRef.current) return;
     isTransitioningRef.current = true;
 
-    // Align the shuffle queue: place targetIndex at current queue position
     const currentQ = playbackQueueRef.current;
-    const currentQIdx = queueIndexRef.current;
     const targetQPos = currentQ.indexOf(targetIndex);
 
     let nextQ = [...currentQ];
-    let nextQIdx = currentQIdx;
+    let nextQIdx = 0;
     let nextCtx = queueContextRef.current;
+    let nextCanonical = [...canonicalQueueRef.current];
 
     if (targetQPos !== -1) {
-      [nextQ[currentQIdx], nextQ[targetQPos]] = [nextQ[targetQPos], nextQ[currentQIdx]];
+      if (isRandomRef.current) {
+        // Random ON: place targetIndex at current queue position
+        const currentQIdx = queueIndexRef.current;
+        [nextQ[currentQIdx], nextQ[targetQPos]] = [nextQ[targetQPos], nextQ[currentQIdx]];
+        nextQIdx = currentQIdx;
+      } else {
+        // Random OFF: move pointer to targetIndex in deterministic queue
+        nextQIdx = targetQPos;
+      }
     } else {
       // User picked a track outside the active category queue:
       const isTargetGanesh = !!TRACKS[targetIndex].isGaneshPuja;
       if (isTargetGanesh) {
-        nextQ = shuffleArray(GANESH_PUJA_INDICES);
-        const pos = nextQ.indexOf(targetIndex);
-        if (pos !== -1 && pos !== 0) {
-          [nextQ[0], nextQ[pos]] = [nextQ[pos], nextQ[0]];
-        }
-        nextQIdx = 0;
+        nextCanonical = [...GANESH_PUJA_INDICES];
         nextCtx = 'Ganesh Puja';
         setQueueContext('Ganesh Puja');
         queueContextRef.current = 'Ganesh Puja';
+        setIsGaneshPujaMode(true);
       } else {
-        // Re-initialize queue to All Songs (strictly non-Ganesh tracks) with targetIndex at index 0
-        nextQ = shuffleArray(NORMAL_TRACK_INDICES);
-        const pos = nextQ.indexOf(targetIndex);
-        if (pos !== -1 && pos !== 0) {
-          [nextQ[0], nextQ[pos]] = [nextQ[pos], nextQ[0]];
-        }
-        nextQIdx = 0;
+        nextCanonical = [...NORMAL_TRACK_INDICES];
         nextCtx = 'All Songs';
         setQueueContext('All Songs');
         queueContextRef.current = 'All Songs';
         setIsGaneshPujaMode(false);
+      }
+      canonicalQueueRef.current = nextCanonical;
+
+      if (isRandomRef.current) {
+        nextQ = shuffleArray(nextCanonical);
+        const pos = nextQ.indexOf(targetIndex);
+        if (pos !== -1 && pos !== 0) {
+          [nextQ[0], nextQ[pos]] = [nextQ[pos], nextQ[0]];
+        }
+        nextQIdx = 0;
+      } else {
+        nextQ = [...nextCanonical];
+        const pos = nextQ.indexOf(targetIndex);
+        nextQIdx = pos !== -1 ? pos : 0;
       }
     }
 
@@ -605,19 +676,27 @@ export function useAudioPlayer() {
     }
 
     // Persist new track position immediately at 0
-    savePlaybackState(targetIndex, 0, true, nextQIdx, nextQ, nextCtx);
+    savePlaybackState(targetIndex, 0, true, nextQIdx, nextQ, nextCtx, isRandomRef.current, nextCanonical);
 
     setTimeout(() => {
       isTransitioningRef.current = false;
     }, 150);
   }, [getActiveAudio, getStandbyAudio, savePlaybackState]);
 
-  // Play a specific subset of tracks (category, language, year, or search results) in randomized order
+  // Play a specific subset of tracks (category, language, year, or search results)
+  // Respects Random OFF (sequential) vs Random ON (shuffled)
   const playCustomQueue = useCallback((indices: number[], startTrackIndex?: number, contextName = 'All Songs', enableGaneshMode?: boolean) => {
     if (!indices || indices.length === 0) return;
 
-    // Filter valid unique track indices
-    const uniqueValid = Array.from(new Set(indices)).filter((idx) => idx >= 0 && idx < TRACKS.length);
+    // Filter valid unique track indices preserving canonical deterministic order
+    const uniqueValid: number[] = [];
+    const seen = new Set<number>();
+    for (const idx of indices) {
+      if (idx >= 0 && idx < TRACKS.length && !seen.has(idx)) {
+        seen.add(idx);
+        uniqueValid.push(idx);
+      }
+    }
     if (uniqueValid.length === 0) return;
 
     // Update Ganesh Puja mode:
@@ -632,27 +711,52 @@ export function useAudioPlayer() {
       setIsGaneshPujaMode(true);
     }
 
-    // Shuffle the subset using Fisher-Yates
-    const newQ = shuffleArray(uniqueValid);
+    // Record canonical deterministic queue order
+    canonicalQueueRef.current = [...uniqueValid];
 
-    // If startTrackIndex requested, move it to index 0
-    if (startTrackIndex !== undefined && startTrackIndex >= 0 && startTrackIndex < TRACKS.length) {
-      const pos = newQ.indexOf(startTrackIndex);
-      if (pos !== -1 && pos !== 0) {
-        [newQ[0], newQ[pos]] = [newQ[pos], newQ[0]];
-      } else if (pos === -1) {
-        newQ.unshift(startTrackIndex);
+    let newQ: number[];
+    let newQIdx = 0;
+    let firstTrackIndex: number;
+
+    if (isRandomRef.current) {
+      // Random ON: Shuffle subset once using Fisher-Yates
+      newQ = shuffleArray(uniqueValid);
+      if (startTrackIndex !== undefined && startTrackIndex >= 0 && startTrackIndex < TRACKS.length) {
+        const pos = newQ.indexOf(startTrackIndex);
+        if (pos !== -1 && pos !== 0) {
+          [newQ[0], newQ[pos]] = [newQ[pos], newQ[0]];
+        } else if (pos === -1) {
+          newQ.unshift(startTrackIndex);
+        }
+      }
+      firstTrackIndex = newQ[0];
+      newQIdx = 0;
+    } else {
+      // Random OFF: Exact deterministic category order
+      newQ = [...uniqueValid];
+      if (startTrackIndex !== undefined && startTrackIndex >= 0 && startTrackIndex < TRACKS.length) {
+        const pos = newQ.indexOf(startTrackIndex);
+        if (pos !== -1) {
+          newQIdx = pos;
+          firstTrackIndex = startTrackIndex;
+        } else {
+          newQ.unshift(startTrackIndex);
+          newQIdx = 0;
+          firstTrackIndex = startTrackIndex;
+        }
+      } else {
+        newQIdx = 0;
+        firstTrackIndex = newQ[0];
       }
     }
 
-    const firstTrackIndex = newQ[0];
     const firstTrackData = TRACKS[firstTrackIndex];
     if (!firstTrackData) return;
 
     setPlaybackQueue(newQ);
     playbackQueueRef.current = newQ;
-    setQueueIndex(0);
-    queueIndexRef.current = 0;
+    setQueueIndex(newQIdx);
+    queueIndexRef.current = newQIdx;
     setQueueContext(contextName);
     queueContextRef.current = contextName;
 
@@ -685,8 +789,70 @@ export function useAudioPlayer() {
       currentActive.play().catch(() => {});
     }
 
-    savePlaybackState(firstTrackIndex, 0, true, 0, newQ, contextName);
+    savePlaybackState(firstTrackIndex, 0, true, newQIdx, newQ, contextName, isRandomRef.current, uniqueValid);
   }, [getActiveAudio, getStandbyAudio, savePlaybackState]);
+
+  // Toggle Random/Shuffle Mode (OFF <-> ON)
+  // CRITICAL: NEVER restarts currently playing song, NEVER resets currentTime, NEVER interrupts audio!
+  const toggleRandom = useCallback(() => {
+    setIsRandomState((prev) => {
+      const nextRandom = !prev;
+      isRandomRef.current = nextRandom;
+
+      const currTrackIdx = currentTrackIndexRef.current;
+      const canonical = canonicalQueueRef.current && canonicalQueueRef.current.length > 0
+        ? [...canonicalQueueRef.current]
+        : (isGaneshPujaModeRef.current ? [...GANESH_PUJA_INDICES] : [...NORMAL_TRACK_INDICES]);
+
+      let newQ: number[];
+      let newQIdx: number;
+
+      if (nextRandom) {
+        // Random OFF -> ON:
+        // Current song continues playing without interruption.
+        // The remaining eligible tracks in the active category are shuffled once.
+        // Current song is placed at current position (index 0).
+        const others = canonical.filter((idx) => idx !== currTrackIdx);
+        const shuffledOthers = shuffleArray(others);
+        newQ = [currTrackIdx, ...shuffledOthers];
+        newQIdx = 0;
+      } else {
+        // Random ON -> OFF:
+        // Current song continues playing without interruption.
+        // Queue restores canonical deterministic category order.
+        // Next song will follow canonical deterministic order after current finishes.
+        newQ = [...canonical];
+        const targetPos = newQ.indexOf(currTrackIdx);
+        newQIdx = targetPos !== -1 ? targetPos : 0;
+      }
+
+      setPlaybackQueue(newQ);
+      playbackQueueRef.current = newQ;
+      setQueueIndex(newQIdx);
+      queueIndexRef.current = newQIdx;
+
+      // Cancel in-flight standby preload since upcoming sequence changed
+      const standby = getStandbyAudio();
+      if (standby) {
+        standby.pause();
+        standby.removeAttribute('src');
+        standby.load();
+      }
+      preloadedTrackIndexRef.current = null;
+
+      // Save updated randomness immediately
+      const active = getActiveAudio();
+      const pos = active && isFinite(active.currentTime) ? active.currentTime : currentTimeRef.current;
+      savePlaybackState(currTrackIdx, pos, true, newQIdx, newQ, queueContextRef.current, nextRandom, canonical);
+
+      return nextRandom;
+    });
+  }, [getActiveAudio, getStandbyAudio, savePlaybackState]);
+
+  const setRandom = useCallback((val: boolean) => {
+    if (isRandomRef.current === val) return;
+    toggleRandom();
+  }, [toggleRandom]);
 
   // Initialize dual-audio elements on mount
   useEffect(() => {
@@ -1067,6 +1233,11 @@ export function useAudioPlayer() {
     prevTrack: goToPrev,
     playTrack,
     playCustomQueue,
+    isRandom,
+    toggleRandom,
+    setRandom,
+    isShuffle: isRandom,
+    toggleShuffle: toggleRandom,
     isGaneshPujaMode,
     setIsGaneshPujaMode,
   };

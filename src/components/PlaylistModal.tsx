@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion } from 'motion/react';
-import { X, Search, ListMusic, Play, Volume2, Globe, TrendingUp, Calendar, Sparkles, Music, Flame, ChevronDown, ChevronUp } from 'lucide-react';
+import { X, Search, ListMusic, Play, Volume2, Globe, TrendingUp, Calendar, Sparkles, Music, Flame, ChevronDown, ChevronUp, Shuffle } from 'lucide-react';
 import { TRACKS, Track } from '../data/tracks';
 import { useAudio } from '../contexts/AudioPlayerContext';
 import { searchTracks, createSearchIndex } from '../utils/searchEngine';
@@ -238,6 +238,8 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
     playCustomQueue,
     queueContext,
     queueTotal,
+    isRandom,
+    toggleRandom,
   } = useAudio();
 
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>('all');
@@ -419,7 +421,7 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-2.5">
             {/* Active Queue Status Pill */}
             {queueContext && (
               <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f59e0b]/10 border border-[#f59e0b]/25 text-[10.5px] font-mono text-[#ffc174]">
@@ -427,6 +429,22 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
                 <span>Queue: {queueContext} ({queueTotal || normalSongsCount})</span>
               </div>
             )}
+
+            {/* Random / Shuffle Toggle Button */}
+            <button
+              type="button"
+              onClick={toggleRandom}
+              aria-label={isRandom ? "Random playback is ON. Click to switch to normal sequential playback." : "Random playback is OFF (Sequential). Click to switch to random playback."}
+              title={isRandom ? "🔀 Random ON (Shuffled Queue) — Click to switch to sequential order" : "🔀 Random OFF (Sequential Order) — Click to switch to shuffled queue"}
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-mono transition-all border cursor-pointer select-none active:scale-95 shrink-0 ${
+                isRandom
+                  ? 'bg-[#f59e0b]/20 hover:bg-[#f59e0b]/30 text-[#ffc174] border-[#f59e0b]/45 shadow-[0_0_12px_rgba(245,158,11,0.25)] font-semibold'
+                  : 'bg-white/[0.04] hover:bg-white/[0.08] text-[#a08e7a] hover:text-[#d8c3ad] border-white/[0.08]'
+              }`}
+            >
+              <Shuffle className={`w-3.5 h-3.5 ${isRandom ? 'text-[#ffc174]' : 'text-[#a08e7a]/70'}`} />
+              <span>{isRandom ? 'Random ON' : 'Random OFF'}</span>
+            </button>
 
             {/* Close Button */}
             <button
@@ -610,7 +628,7 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
                     };
                     handlePlayCategory(allGaneshCat, e);
                   }}
-                  title="Play all Ganesh Puja songs shuffled"
+                  title={isRandom ? "Play all Ganesh Puja songs shuffled" : "Play all Ganesh Puja songs in order"}
                   aria-label="Play all Ganesh Puja songs"
                   className={`w-5 h-5 rounded-full flex items-center justify-center transition-all cursor-pointer ${
                     queueContext === 'All Ganesh Puja Songs'
@@ -653,7 +671,7 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
 
             {/* Sidebar Bottom note */}
             <div className="mt-auto pt-3 px-2 border-t border-white/[0.06] text-[10px] text-[#a08e7a]/60 leading-relaxed font-sans select-none">
-              Click any category or song to listen. Use <span className="text-[#ffc174] font-mono">▶</span> to play shuffled.
+              Click any category or song to listen. Mode: <span className="text-[#ffc174] font-mono">{isRandom ? '🔀 Random' : '▶ In Order'}</span>.
             </div>
           </nav>
 
@@ -676,16 +694,35 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
                 )}
               </div>
 
-              {filteredTracks.length > 0 && (
+              <div className="flex items-center gap-2 shrink-0">
+                {/* Secondary In-Header Mode Quick Toggle */}
                 <button
                   type="button"
-                  onClick={handlePlayActiveCategoryOrResults}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f59e0b] hover:bg-[#d97706] text-black text-[11px] font-semibold tracking-wide transition-all shadow-[0_0_12px_rgba(245,158,11,0.25)] active:scale-95 cursor-pointer shrink-0"
+                  onClick={toggleRandom}
+                  aria-label={isRandom ? "Random ON. Click to play in sequential order." : "Random OFF. Click to play in random shuffled order."}
+                  title={isRandom ? "Random playback is ON — click to play in normal sequential order" : "Random playback is OFF — click to play in random shuffled order"}
+                  className={`hidden xs:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10.5px] font-mono transition-all border cursor-pointer select-none active:scale-95 ${
+                    isRandom
+                      ? 'bg-[#f59e0b]/15 hover:bg-[#f59e0b]/25 text-[#ffc174] border-[#f59e0b]/35'
+                      : 'bg-white/[0.03] hover:bg-white/[0.07] text-[#a08e7a] hover:text-[#d8c3ad] border-white/[0.06]'
+                  }`}
                 >
-                  <Play className="w-3 h-3 fill-current" />
-                  <span>{searchQuery ? 'Play Results' : `Play ${activeCategory.label}`}</span>
+                  <Shuffle className={`w-3 h-3 ${isRandom ? 'text-[#ffc174]' : 'text-[#a08e7a]/70'}`} />
+                  <span>{isRandom ? 'Random' : 'In Order'}</span>
                 </button>
-              )}
+
+                {filteredTracks.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={handlePlayActiveCategoryOrResults}
+                    title={isRandom ? "Play in random shuffled order" : "Play in normal sequential order"}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f59e0b] hover:bg-[#d97706] text-black text-[11px] font-semibold tracking-wide transition-all shadow-[0_0_12px_rgba(245,158,11,0.25)] active:scale-95 cursor-pointer shrink-0"
+                  >
+                    <Play className="w-3 h-3 fill-current" />
+                    <span>{searchQuery ? 'Play Results' : `Play ${activeCategory.label}`}</span>
+                  </button>
+                )}
+              </div>
             </div>
 
             {/* Scrollable Song List */}
@@ -911,7 +948,7 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
           <button
             type="button"
             onClick={(e) => handlePlayCategory(cat, e)}
-            title={`Play ${cat.label} shuffled`}
+            title={isRandom ? `Play ${cat.label} shuffled` : `Play ${cat.label} in order`}
             aria-label={`Play ${cat.label} category`}
             className={`w-5 h-5 rounded-full flex items-center justify-center transition-all cursor-pointer ${
               isCurrentlyPlayingCat
