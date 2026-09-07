@@ -106,7 +106,7 @@ const MainApp: React.FC = () => {
       */}
       <section
         aria-label="Music and Social Interaction"
-        className="absolute left-1/2 -translate-x-1/2 w-full max-w-[896px] px-3 sm:px-6 flex flex-col items-center pointer-events-auto z-20 bottom-[max(env(safe-area-inset-bottom,0px),12vh)] sm:bottom-[13vh] md:bottom-[14vh]"
+        className="absolute left-1/2 -translate-x-1/2 w-full max-w-[min(94vw,1260px)] px-3 sm:px-4 md:px-6 flex flex-col items-center pointer-events-auto z-20 bottom-[max(env(safe-area-inset-bottom,0px),12vh)] sm:bottom-[13vh] md:bottom-[14vh]"
       >
         {/* Social Row: WhatsApp | Live Chat | Instagram */}
         <div className="mb-2.5 xs:mb-3 sm:mb-3.5">

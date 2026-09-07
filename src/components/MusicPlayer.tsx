@@ -238,7 +238,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
         and click-only deterministic frame Lottie micro-interactions.
       */}
       <div
-        className="group relative w-full max-w-4xl bg-[#110e0a]/80 backdrop-blur-2xl border border-[#f59e0b]/20 hover:border-[#f59e0b]/35 shadow-[0_20px_45px_rgba(0,0,0,0.85)] rounded-2xl sm:rounded-3xl px-3 xs:px-3.5 sm:px-6 md:px-7 py-2 sm:py-3.5 grid grid-cols-[auto_1fr_auto] items-center gap-x-2 xs:gap-x-2.5 sm:gap-x-4 md:gap-x-6 gap-y-1 sm:gap-y-0.5 transition-all duration-300 select-none"
+        className="group relative w-full max-w-[min(94vw,1260px)] bg-[#110e0a]/80 backdrop-blur-2xl border border-[#f59e0b]/20 hover:border-[#f59e0b]/35 shadow-[0_20px_45px_rgba(0,0,0,0.85)] rounded-2xl sm:rounded-3xl px-3 xs:px-3.5 sm:px-4 md:px-5 lg:px-6 py-2 sm:py-3.5 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 xs:gap-x-2.5 sm:gap-x-3.5 md:gap-x-4 lg:gap-x-5 gap-y-1 sm:gap-y-0.5 transition-all duration-300 select-none"
       >
         {/* ── 1. MINI VINYL ART (Row 1 Col 1 on mobile, spans 2 rows on desktop) ── */}
         <div
@@ -288,7 +288,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
           {/* Desktop Metadata: Title, Movie • Year, Artist, Floating Player Badge inline */}
           <div className="hidden sm:flex items-baseline gap-1.5 sm:gap-2 min-w-0 max-w-full overflow-hidden">
             {/* 1. Title (Strongest) */}
-            <div className="max-w-[140px] sm:max-w-[180px] md:max-w-[240px] flex-shrink-0">
+            <div className="min-w-0 max-w-[140px] sm:max-w-[180px] md:max-w-[220px] lg:max-w-[300px] xl:max-w-[340px] shrink">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentTrack.id}
@@ -307,7 +307,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
 
             {/* 2. Movie/Album • Year (Secondary) */}
             {currentTrack.movie && (
-              <span className="inline-flex items-center text-[9.5px] sm:text-[11.5px] text-[#f59e0b]/85 truncate font-sans font-medium leading-tight shrink-0 max-w-[110px] sm:max-w-[170px] md:max-w-[220px]">
+              <span className="inline-flex items-center text-[9.5px] sm:text-[11.5px] text-[#f59e0b]/85 truncate font-sans font-medium leading-tight shrink min-w-0 max-w-[100px] sm:max-w-[130px] md:max-w-[180px] lg:max-w-[260px] xl:max-w-[300px]">
                 {currentTrack.movie}{currentTrack.year ? ` • ${currentTrack.year}` : ''}
               </span>
             )}
@@ -318,7 +318,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
             )}
 
             {/* 3. Artist (Tertiary) */}
-            <span className="hidden sm:inline-block text-[9px] sm:text-[11px] text-[#d8c3ad]/60 truncate font-sans leading-tight">
+            <span className="hidden sm:inline-block text-[9px] sm:text-[11px] text-[#d8c3ad]/60 truncate font-sans leading-tight shrink">
               {currentTrack.artist}
             </span>
 
@@ -333,7 +333,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
         </div>
 
         {/* ── 3. RIGHT REGION: CLICK-ONLY CONTROLS (Row 1 Col 3 on mobile, spans 2 rows on desktop) ── */}
-        <div className="col-start-3 row-start-1 sm:row-span-2 sm:self-center justify-self-end flex items-center gap-1 xs:gap-1.5 sm:gap-2 md:gap-3 flex-shrink-0">
+        <div className="col-start-3 row-start-1 sm:row-span-2 sm:self-center justify-self-end flex items-center gap-1 xs:gap-1.5 sm:gap-2 md:gap-2.5 lg:gap-3 flex-shrink-0">
           {/* 1. Previous Track (left arrow.json, click only, no hover animation) */}
           <button
             onClick={handlePrevClick}
@@ -479,7 +479,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
         </div>
 
         {/* ── 4. TIMELINE & SCRUBBER (Row 2 spanning Col 1-3 on mobile, Row 2 Col 2 on desktop) ── */}
-        <div className="col-span-3 sm:col-span-1 col-start-1 sm:col-start-2 row-start-2 w-full sm:w-auto flex items-center gap-1.5 xs:gap-2 sm:gap-2.5 sm:mt-1 select-none sm:self-start">
+        <div className="col-span-3 sm:col-span-1 col-start-1 sm:col-start-2 row-start-2 w-full sm:w-auto min-w-0 flex items-center gap-1.5 xs:gap-2 sm:gap-2.5 sm:mt-1 select-none sm:self-start overflow-hidden">
           {/* Elapsed Time */}
           <span
             className="font-mono text-[9px] sm:text-[10px] text-[#a08e7a] tracking-wider whitespace-nowrap tabular-nums flex-shrink-0 order-1 sm:order-2"
@@ -499,7 +499,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
               e.stopPropagation();
               e.preventDefault();
             }}
-            className="relative h-4 sm:h-3 flex-1 min-w-0 sm:flex-initial sm:w-44 md:w-56 flex items-center cursor-pointer group/bar touch-none select-none order-2 sm:order-1"
+            className="relative h-4 sm:h-3 flex-1 min-w-0 sm:flex-initial sm:w-36 md:w-40 lg:w-64 xl:w-72 flex items-center cursor-pointer group/bar touch-none select-none order-2 sm:order-1"
             role="slider"
             aria-label="Track progress"
             aria-valuemin={0}
