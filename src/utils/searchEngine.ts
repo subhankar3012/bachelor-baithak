@@ -109,8 +109,11 @@ export function createSearchIndex(tracks: Track[]): SearchableTrack[] {
     const titleCompact = compactText(track.title);
     const artistCompact = compactText(track.artist);
     const movieCompact = compactText(track.movie);
+    const ganeshTokens = track.isGaneshPuja
+      ? ['ganesh', 'ganpati', 'puja', 'bappa', 'morya', 'vinayak', 'vinayagar', 'vighnaharta', ...tokenize(track.ganeshCategory), ...tokenize(track.vibe)]
+      : [];
     const allCompact = compactText(
-      `${track.title} ${track.artist} ${track.movie || ''} ${track.album || ''} ${track.year || ''}`
+      `${track.title} ${track.artist} ${track.movie || ''} ${track.album || ''} ${track.year || ''} ${track.isGaneshPuja ? 'ganesh ganpati puja bappa morya' : ''}`
     );
 
     const titleTokens = tokenize(track.title);
@@ -121,9 +124,12 @@ export function createSearchIndex(tracks: Track[]): SearchableTrack[] {
         ...titleTokens,
         ...artistTokens,
         ...movieTokens,
+        orderStr,
+        paddedOrder,
         ...tokenize(track.album),
         ...tokenize(track.language),
         ...tokenize(track.version),
+        ...ganeshTokens,
       ]),
     ];
 
@@ -168,11 +174,13 @@ export function searchTracks(
     return candidates.map((item) => item.track);
   }
 
-  const queryNorm = normalizeText(trimmed);
-  const queryCompact = compactText(trimmed);
-  const queryTokens = tokenize(trimmed);
-  const isNumeric = /^\d+$/.test(trimmed);
-  const queryNum = isNumeric ? parseInt(trimmed, 10) : null;
+  const cleanedHash = trimmed.replace(/^#\s*/, '');
+  const isNumeric = /^\d+$/.test(cleanedHash);
+  const queryNum = isNumeric ? parseInt(cleanedHash, 10) : null;
+
+  const queryNorm = normalizeText(cleanedHash || trimmed);
+  const queryCompact = compactText(cleanedHash || trimmed);
+  const queryTokens = tokenize(cleanedHash || trimmed);
 
   const scored: { track: Track; score: number }[] = [];
 
@@ -187,6 +195,8 @@ export function searchTracks(
       langNorm,
       versionNorm,
       yearNorm,
+      orderStr,
+      paddedOrder,
       titleCompact,
       artistCompact,
       movieCompact,
@@ -197,10 +207,10 @@ export function searchTracks(
     // ── 1. Numeric / Track Number & Year Search ──
     if (isNumeric && queryNum !== null) {
       if (track.order === queryNum) {
-        // Exact track order match (#042, #1, #10) gets top priority
-        score += 1500;
+        // Exact track order match (#042, #1, #10, #205) gets top priority
+        score += 2000;
       }
-      if (yearNorm === trimmed) {
+      if (yearNorm === cleanedHash) {
         // Exact year match (e.g. "2025", "2024")
         score += 450;
       }
@@ -252,9 +262,9 @@ export function searchTracks(
           }
         }
 
-        // b. Typo / Fuzzy tolerance only on non-numeric tokens
-        if (bestTokenMatch === 0 && !isPureDigits && qTok.length >= 4) {
-          const maxAllowedDist = qTok.length >= 8 ? 2 : 1;
+        // b. Typo / Fuzzy tolerance only on non-numeric tokens (allows e.g. lal vs laal)
+        if (bestTokenMatch === 0 && !isPureDigits && qTok.length >= 3) {
+          const maxAllowedDist = qTok.length >= 7 ? 2 : 1;
           for (const tTok of allTokens) {
             if (Math.abs(tTok.length - qTok.length) <= maxAllowedDist) {
               const dist = levenshtein(qTok, tTok);

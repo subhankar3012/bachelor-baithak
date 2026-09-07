@@ -1,8 +1,20 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import { useAudio } from '../contexts/AudioPlayerContext';
 
 export const BackgroundScene: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
+  const { isGaneshPujaMode } = useAudio();
+
+  const mobileSrc = isGaneshPujaMode
+    ? '/backgrounds/ganesh-puja-mobile.webp'
+    : '/assets/room-mobile.webp';
+  const desktopSrc = isGaneshPujaMode
+    ? '/backgrounds/ganesh-puja-desktop.webp'
+    : '/assets/room-desktop.webp';
+  const altText = isGaneshPujaMode
+    ? 'Bachelor Baithak — Ganesh Puja Devotional Baithak'
+    : 'Bachelor Baithak — Late night bachelor room in India';
 
   return (
     <div
@@ -31,36 +43,40 @@ export const BackgroundScene: React.FC = () => {
         }}
       >
         {/* Responsive <picture>: desktop landscape (16:9) vs mobile portrait (9:16) */}
-        <picture className="block w-full h-full">
+        <picture key={isGaneshPujaMode ? 'ganesh' : 'normal'} className="block w-full h-full transition-opacity duration-700">
           {/* Mobile / Portrait: dedicated 9:16 vertical artwork */}
           <source
             media="(max-aspect-ratio: 3/4), (max-width: 767px) and (orientation: portrait)"
-            srcSet="/assets/room-mobile.webp"
+            srcSet={mobileSrc}
             type="image/webp"
           />
-          <source
-            media="(max-aspect-ratio: 3/4), (max-width: 767px) and (orientation: portrait)"
-            srcSet="/assets/room-mobile.jpg"
-            type="image/jpeg"
-          />
+          {!isGaneshPujaMode && (
+            <source
+              media="(max-aspect-ratio: 3/4), (max-width: 767px) and (orientation: portrait)"
+              srcSet="/assets/room-mobile.jpg"
+              type="image/jpeg"
+            />
+          )}
 
           {/* Desktop / Landscape: 16:9 cinematic horizontal artwork */}
           <source
             media="(min-aspect-ratio: 3/4), (min-width: 768px)"
-            srcSet="/assets/room-desktop.webp"
+            srcSet={desktopSrc}
             type="image/webp"
           />
-          <source
-            media="(min-aspect-ratio: 3/4), (min-width: 768px)"
-            srcSet="/assets/room-desktop.jpg"
-            type="image/jpeg"
-          />
+          {!isGaneshPujaMode && (
+            <source
+              media="(min-aspect-ratio: 3/4), (min-width: 768px)"
+              srcSet="/assets/room-desktop.jpg"
+              type="image/jpeg"
+            />
+          )}
 
           {/* Fallback */}
           <img
-            src="/assets/room-desktop.webp"
-            alt="Bachelor Baithak — Late night bachelor room in India"
-            className="w-full h-full object-cover"
+            src={desktopSrc}
+            alt={altText}
+            className="w-full h-full object-cover transition-opacity duration-700"
             style={{ objectPosition: 'center center' }}
             loading="eager"
             decoding="async"

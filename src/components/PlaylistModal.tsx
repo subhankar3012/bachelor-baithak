@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion } from 'motion/react';
-import { X, Search, ListMusic, Play, Volume2, Globe, TrendingUp, Calendar, Sparkles, Music } from 'lucide-react';
+import { X, Search, ListMusic, Play, Volume2, Globe, TrendingUp, Calendar, Sparkles, Music, Flame, ChevronDown, ChevronUp } from 'lucide-react';
 import { TRACKS, Track } from '../data/tracks';
 import { useAudio } from '../contexts/AudioPlayerContext';
 import { searchTracks, createSearchIndex } from '../utils/searchEngine';
@@ -11,7 +11,7 @@ interface PlaylistModalProps {
   onClose: () => void;
 }
 
-export type CategoryGroup = 'discover' | 'language' | 'popularity' | 'year';
+export type CategoryGroup = 'discover' | 'language' | 'popularity' | 'year' | 'ganesh';
 
 export interface CategoryDef {
   id: string;
@@ -19,90 +19,207 @@ export interface CategoryDef {
   label: string;
   shortLabel?: string;
   filter: (track: Track) => boolean;
+  isGanesh?: boolean;
 }
 
 const BASE_CATEGORIES: CategoryDef[] = [
-  // Discover
+  // Discover (Normal BB songs only)
   {
     id: 'all',
     group: 'discover',
     label: 'All Songs',
     shortLabel: 'All',
-    filter: () => true,
+    filter: (t) => !t.isGaneshPuja,
   },
-  // Language
+  // Language (Normal BB songs only)
   {
     id: 'lang-hindi',
     group: 'language',
     label: 'Hindi',
-    filter: (t) => t.language === 'Hindi',
+    filter: (t) => !t.isGaneshPuja && t.language === 'Hindi',
   },
   {
     id: 'lang-odia',
     group: 'language',
     label: 'Odia',
-    filter: (t) => t.language === 'Odia',
+    filter: (t) => !t.isGaneshPuja && t.language === 'Odia',
   },
   {
     id: 'lang-telugu',
     group: 'language',
     label: 'Telugu',
-    filter: (t) => t.language === 'Telugu',
+    filter: (t) => !t.isGaneshPuja && t.language === 'Telugu',
   },
   {
     id: 'lang-tamil',
     group: 'language',
     label: 'Tamil',
-    filter: (t) => t.language === 'Tamil',
+    filter: (t) => !t.isGaneshPuja && t.language === 'Tamil',
   },
   {
     id: 'lang-malayalam',
     group: 'language',
     label: 'Malayalam',
-    filter: (t) => t.language === 'Malayalam',
+    filter: (t) => !t.isGaneshPuja && t.language === 'Malayalam',
   },
   {
     id: 'lang-kannada',
     group: 'language',
     label: 'Kannada',
-    filter: (t) => t.language === 'Kannada',
+    filter: (t) => !t.isGaneshPuja && t.language === 'Kannada',
   },
   {
     id: 'lang-punjabi',
     group: 'language',
     label: 'Punjabi',
-    filter: (t) => t.language === 'Punjabi',
+    filter: (t) => !t.isGaneshPuja && t.language === 'Punjabi',
   },
-  // Popularity (Cumulative rankings)
+  // Popularity (Cumulative rankings - Normal BB songs only)
   {
     id: 'pop-top10',
     group: 'popularity',
     label: 'Top 10',
-    filter: (t) => t.rank <= 10,
+    filter: (t) => !t.isGaneshPuja && t.rank <= 10,
   },
   {
     id: 'pop-top20',
     group: 'popularity',
     label: 'Top 20',
-    filter: (t) => t.rank <= 20,
+    filter: (t) => !t.isGaneshPuja && t.rank <= 20,
   },
   {
     id: 'pop-top50',
     group: 'popularity',
     label: 'Top 50',
-    filter: (t) => t.rank <= 50,
+    filter: (t) => !t.isGaneshPuja && t.rank <= 50,
   },
   {
     id: 'pop-top75',
     group: 'popularity',
     label: 'Top 75',
-    filter: (t) => t.rank <= 75,
+    filter: (t) => !t.isGaneshPuja && t.rank <= 75,
   },
   {
     id: 'pop-all-ranked',
     group: 'popularity',
     label: 'All Ranked',
-    filter: (t) => t.rank <= 204,
+    filter: (t) => !t.isGaneshPuja && t.rank <= 204,
+  },
+];
+
+const GANESH_BASE_CATEGORIES: CategoryDef[] = [
+  {
+    id: 'ganesh-all',
+    group: 'ganesh',
+    label: 'All Ganesh Puja Songs',
+    shortLabel: 'All Puja',
+    filter: (t) => !!t.isGaneshPuja,
+    isGanesh: true,
+  },
+  {
+    id: 'ganesh-aarti',
+    group: 'ganesh',
+    label: 'Aarti & Mantra',
+    shortLabel: 'Aarti',
+    filter: (t) => !!t.isGaneshPuja && t.ganeshCategory === 'Aarti & Mantra',
+    isGanesh: true,
+  },
+  {
+    id: 'ganesh-bollywood',
+    group: 'ganesh',
+    label: 'Bollywood Ganpati',
+    shortLabel: 'Bollywood',
+    filter: (t) => !!t.isGaneshPuja && t.ganeshCategory === 'Bollywood',
+    isGanesh: true,
+  },
+  {
+    id: 'ganesh-marathi',
+    group: 'ganesh',
+    label: 'Marathi Utsav',
+    shortLabel: 'Marathi Utsav',
+    filter: (t) => !!t.isGaneshPuja && t.ganeshCategory === 'Marathi Utsav',
+    isGanesh: true,
+  },
+  {
+    id: 'ganesh-telugu',
+    group: 'ganesh',
+    label: 'Telugu Devotional',
+    shortLabel: 'Telugu Devotional',
+    filter: (t) => !!t.isGaneshPuja && t.ganeshCategory === 'Telugu',
+    isGanesh: true,
+  },
+  {
+    id: 'ganesh-south',
+    group: 'ganesh',
+    label: 'South & Other',
+    shortLabel: 'South & Other',
+    filter: (t) => !!t.isGaneshPuja && t.ganeshCategory === 'South & Other',
+    isGanesh: true,
+  },
+  {
+    id: 'ganesh-2026',
+    group: 'ganesh',
+    label: '2026 Current',
+    shortLabel: '2026 Current',
+    filter: (t) => !!t.isGaneshPuja && t.ganeshCategory === '2026 Current',
+    isGanesh: true,
+  },
+  // Language-specific Ganesh filters
+  {
+    id: 'ganesh-lang-hindi',
+    group: 'ganesh',
+    label: 'Hindi Ganesh',
+    shortLabel: 'Hindi',
+    filter: (t) => !!t.isGaneshPuja && t.language === 'Hindi',
+    isGanesh: true,
+  },
+  {
+    id: 'ganesh-lang-marathi',
+    group: 'ganesh',
+    label: 'Marathi Ganesh',
+    shortLabel: 'Marathi',
+    filter: (t) => !!t.isGaneshPuja && t.language === 'Marathi',
+    isGanesh: true,
+  },
+  {
+    id: 'ganesh-lang-telugu',
+    group: 'ganesh',
+    label: 'Telugu Ganesh',
+    shortLabel: 'Telugu',
+    filter: (t) => !!t.isGaneshPuja && t.language === 'Telugu',
+    isGanesh: true,
+  },
+  {
+    id: 'ganesh-lang-sanskrit',
+    group: 'ganesh',
+    label: 'Sanskrit Ganesh',
+    shortLabel: 'Sanskrit',
+    filter: (t) => !!t.isGaneshPuja && t.language === 'Sanskrit',
+    isGanesh: true,
+  },
+  {
+    id: 'ganesh-lang-tamil',
+    group: 'ganesh',
+    label: 'Tamil Ganesh',
+    shortLabel: 'Tamil',
+    filter: (t) => !!t.isGaneshPuja && t.language === 'Tamil',
+    isGanesh: true,
+  },
+  {
+    id: 'ganesh-lang-odia',
+    group: 'ganesh',
+    label: 'Odia Ganesh',
+    shortLabel: 'Odia',
+    filter: (t) => !!t.isGaneshPuja && t.language === 'Odia',
+    isGanesh: true,
+  },
+  {
+    id: 'ganesh-lang-kannada',
+    group: 'ganesh',
+    label: 'Kannada Ganesh',
+    shortLabel: 'Kannada',
+    filter: (t) => !!t.isGaneshPuja && t.language === 'Kannada',
+    isGanesh: true,
   },
 ];
 
@@ -127,6 +244,7 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
   const [mobileActiveGroup, setMobileActiveGroup] = useState<CategoryGroup>('discover');
   const [searchQuery, setSearchQuery] = useState('');
   const [isSuggestModalOpen, setIsSuggestModalOpen] = useState(false);
+  const [isGaneshExpanded, setIsGaneshExpanded] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const activeTrackRowRef = useRef<HTMLButtonElement | null>(null);
 
@@ -150,20 +268,27 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
     }
   }, [isOpen]);
 
-  // Dynamically extract year categories from TRACKS sorted descending
+  // Dynamically extract year categories from normal TRACKS sorted descending
   const allCategories: CategoryDef[] = useMemo(() => {
-    const years = Array.from(new Set(TRACKS.map((t) => t.year).filter(Boolean)))
+    const years = Array.from(new Set(TRACKS.filter((t) => !t.isGaneshPuja).map((t) => t.year).filter(Boolean)))
       .sort((a, b) => parseInt(b, 10) - parseInt(a, 10));
 
     const yearCats: CategoryDef[] = years.map((yr) => ({
       id: `year-${yr}`,
       group: 'year',
       label: yr,
-      filter: (t) => t.year === yr,
+      filter: (t) => !t.isGaneshPuja && t.year === yr,
     }));
 
-    return [...BASE_CATEGORIES, ...yearCats];
+    const populatedGanesh = GANESH_BASE_CATEGORIES.filter((cat) => {
+      return TRACKS.some(cat.filter);
+    });
+
+    return [...BASE_CATEGORIES, ...yearCats, ...populatedGanesh];
   }, []);
+
+  const normalSongsCount = useMemo(() => TRACKS.filter((t) => !t.isGaneshPuja).length, []);
+  const ganeshSongsCount = useMemo(() => TRACKS.filter((t) => t.isGaneshPuja).length, []);
 
   // Compute category counts
   const categoryCounts = useMemo(() => {
@@ -206,7 +331,7 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
 
     if (matchingIndices.length > 0) {
       setSelectedCategoryId(cat.id);
-      playCustomQueue(matchingIndices, undefined, cat.label);
+      playCustomQueue(matchingIndices, undefined, cat.label, cat.isGanesh);
     }
   };
 
@@ -215,7 +340,7 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
     if (filteredTracks.length === 0) return;
     const matchingIndices = filteredTracks.map((t) => TRACKS.findIndex((x) => x.id === t.id));
     const contextName = searchQuery.trim() ? `Search: "${searchQuery.trim()}"` : activeCategory.label;
-    playCustomQueue(matchingIndices, undefined, contextName);
+    playCustomQueue(matchingIndices, undefined, contextName, searchQuery.trim() ? undefined : activeCategory.isGanesh);
   };
 
   // Play a specific clicked track within the category/search context
@@ -223,7 +348,8 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
     const matchingIndices = filteredTracks.map((t) => TRACKS.findIndex((x) => x.id === t.id));
     const trackGlobalIndex = TRACKS.findIndex((t) => t.id === track.id);
     const contextName = searchQuery.trim() ? `Search: "${searchQuery.trim()}"` : activeCategory.label;
-    playCustomQueue(matchingIndices, trackGlobalIndex, contextName);
+    const enableGanesh = searchQuery.trim() ? undefined : activeCategory.isGanesh;
+    playCustomQueue(matchingIndices, trackGlobalIndex, contextName, enableGanesh);
   };
 
   // Categorized definitions for groups
@@ -231,6 +357,7 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
   const languageCategories = useMemo(() => allCategories.filter((c) => c.group === 'language'), [allCategories]);
   const popularityCategories = useMemo(() => allCategories.filter((c) => c.group === 'popularity'), [allCategories]);
   const yearCategories = useMemo(() => allCategories.filter((c) => c.group === 'year'), [allCategories]);
+  const ganeshCategories = useMemo(() => allCategories.filter((c) => c.group === 'ganesh'), [allCategories]);
 
   // Mobile categories for the active group tab
   const mobileGroupItems = useMemo(() => {
@@ -241,11 +368,13 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
         return popularityCategories;
       case 'year':
         return yearCategories;
+      case 'ganesh':
+        return ganeshCategories;
       case 'discover':
       default:
         return discoverCategories;
     }
-  }, [mobileActiveGroup, languageCategories, popularityCategories, yearCategories, discoverCategories]);
+  }, [mobileActiveGroup, languageCategories, popularityCategories, yearCategories, ganeshCategories, discoverCategories]);
 
   if (!isOpen) return null;
 
@@ -285,7 +414,7 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
                 Playlist Library
               </h2>
               <span className="text-[10.5px] sm:text-[11px] font-mono text-[#a08e7a] tracking-wider uppercase mt-0.5 inline-block">
-                {TRACKS.length} Songs • Multi-Lingual Library
+                {normalSongsCount} Songs • Multi-Lingual Library • {ganeshSongsCount} Ganesh Puja
               </span>
             </div>
           </div>
@@ -295,7 +424,7 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
             {queueContext && (
               <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f59e0b]/10 border border-[#f59e0b]/25 text-[10.5px] font-mono text-[#ffc174]">
                 <span className={`w-1.5 h-1.5 rounded-full bg-[#f59e0b] ${isPlaying ? 'animate-pulse' : ''}`} />
-                <span>Queue: {queueContext} ({queueTotal || TRACKS.length})</span>
+                <span>Queue: {queueContext} ({queueTotal || normalSongsCount})</span>
               </div>
             )}
 
@@ -319,7 +448,7 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by song # (e.g. 42, 042), title, artist, movie, year (2025)..."
+              placeholder="Search by song # (e.g. 42, 042, 205), title, artist, movie, year..."
               aria-label="Search playlist"
               className="w-full bg-[#241e19]/70 border border-[#534434]/40 hover:border-[#534434]/70 focus:border-[#f59e0b]/50 rounded-xl pl-9 pr-8 py-1.5 text-xs text-[#eae1da] placeholder-[#a08e7a]/60 focus:outline-none transition-all font-sans"
             />
@@ -335,7 +464,7 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
           </div>
 
           <div className="text-[11px] font-mono text-[#a08e7a] whitespace-nowrap hidden sm:block">
-            {filteredTracks.length} of {categoryCounts[activeCategory.id] || TRACKS.length}
+            {filteredTracks.length} of {categoryCounts[activeCategory.id] || (activeCategory.isGanesh ? ganeshSongsCount : normalSongsCount)}
           </div>
         </div>
 
@@ -349,6 +478,7 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
                 { group: 'language', label: 'Language', icon: Globe },
                 { group: 'popularity', label: 'Popularity', icon: TrendingUp },
                 { group: 'year', label: 'Year', icon: Calendar },
+                { group: 'ganesh', label: '🪔 Ganesh', icon: Flame },
               ] as const
             ).map((tab) => {
               const isActiveGroup = mobileActiveGroup === tab.group;
@@ -360,6 +490,8 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
                     setMobileActiveGroup(tab.group);
                     if (tab.group === 'discover') {
                       setSelectedCategoryId('all');
+                    } else if (tab.group === 'ganesh') {
+                      setSelectedCategoryId('ganesh-all');
                     }
                   }}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-medium flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
@@ -440,6 +572,84 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
               <span>Release Year</span>
             </span>
             {yearCategories.map((cat) => renderSidebarCategory(cat))}
+
+            {/* 5. 🪔 Ganesh Puja Special Collection — Collapsible Dropdown */}
+            <div className="my-2 border-t border-[#f59e0b]/20" />
+            {/* Main Ganesh Puja Row: Icon + Label + Count + Play + Dropdown */}
+            <div className="flex items-center justify-between px-2.5 py-2 rounded-xl group/ganesh transition-all hover:bg-white/[0.03]">
+              {/* Left: Icon + Label */}
+              <button
+                type="button"
+                onClick={() => setIsGaneshExpanded((prev) => !prev)}
+                className="flex items-center gap-1.5 min-w-0 cursor-pointer focus:outline-none"
+                aria-expanded={isGaneshExpanded}
+                aria-label={isGaneshExpanded ? 'Collapse Ganesh Puja subcategories' : 'Expand Ganesh Puja subcategories'}
+              >
+                <span className="text-[9.5px] font-mono uppercase tracking-widest text-[#ffc174] font-bold select-none flex items-center gap-1.5">
+                  <span>🪔</span>
+                  <span>Ganesh Puja</span>
+                </span>
+              </button>
+
+              {/* Right: Count + Play + Chevron */}
+              <div className="flex items-center gap-1.5 flex-shrink-0">
+                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-[#f59e0b]/20 text-[#ffc174] border border-[#f59e0b]/30">
+                  {ganeshSongsCount}
+                </span>
+                {/* Play All Ganesh Puja button */}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    const allGaneshCat: CategoryDef = {
+                      id: 'ganesh-all',
+                      group: 'ganesh',
+                      label: 'All Ganesh Puja Songs',
+                      filter: (t) => !!t.isGaneshPuja,
+                      isGanesh: true,
+                    };
+                    handlePlayCategory(allGaneshCat, e);
+                  }}
+                  title="Play all Ganesh Puja songs shuffled"
+                  aria-label="Play all Ganesh Puja songs"
+                  className={`w-5 h-5 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                    queueContext === 'All Ganesh Puja Songs'
+                      ? 'bg-[#f59e0b] text-black shadow-[0_0_8px_rgba(245,158,11,0.4)]'
+                      : 'hover:bg-[#f59e0b]/30 text-[#ffc174] bg-white/[0.06]'
+                  }`}
+                >
+                  {queueContext === 'All Ganesh Puja Songs' && isPlaying ? (
+                    <Volume2 className="w-2.5 h-2.5 animate-pulse" />
+                  ) : (
+                    <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
+                  )}
+                </button>
+                {/* Expand / Collapse chevron */}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsGaneshExpanded((prev) => !prev);
+                  }}
+                  title={isGaneshExpanded ? 'Collapse Ganesh Puja subcategories' : 'Expand Ganesh Puja subcategories'}
+                  aria-label={isGaneshExpanded ? 'Collapse Ganesh Puja subcategories' : 'Expand Ganesh Puja subcategories'}
+                  className="w-5 h-5 rounded-full flex items-center justify-center text-[#a08e7a] hover:text-[#ffc174] hover:bg-white/[0.06] transition-all cursor-pointer"
+                >
+                  {isGaneshExpanded ? (
+                    <ChevronUp className="w-3.5 h-3.5" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* Collapsible Ganesh Puja Subcategories */}
+            {isGaneshExpanded && (
+              <div className="pl-2 pt-0.5 pb-1 space-y-0.5">
+                {ganeshCategories.map((cat) => renderSidebarCategory(cat))}
+              </div>
+            )}
 
             {/* Sidebar Bottom note */}
             <div className="mt-auto pt-3 px-2 border-t border-white/[0.06] text-[10px] text-[#a08e7a]/60 leading-relaxed font-sans select-none">
@@ -615,6 +825,14 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
                           <span>{track.year}</span>
                           <span>•</span>
                           <span className="text-[#d8c3ad]/80">{track.language}</span>
+                          {track.isGaneshPuja && (
+                            <>
+                              <span>•</span>
+                              <span className="inline-flex items-center px-1.5 py-0.5 rounded-full bg-[#f97316]/20 text-[9px] font-sans text-[#fdba74] border border-[#f97316]/35 shrink-0 font-medium shadow-[0_0_8px_rgba(249,115,22,0.2)]">
+                                🪔 Ganesh Puja
+                              </span>
+                            </>
+                          )}
                         </div>
                       </div>
 

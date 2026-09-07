@@ -55,8 +55,12 @@ function isValidQueue(q: unknown, maxTrackCount: number): q is number[] {
   return true;
 }
 
+// Canonical indices for normal Bachelor Baithak library (strictly excludes restricted collections)
+export const NORMAL_TRACK_INDICES: number[] = TRACKS.map((t, idx) => (t.isGaneshPuja ? -1 : idx)).filter((i) => i !== -1);
+export const GANESH_PUJA_INDICES: number[] = TRACKS.map((t, idx) => (t.isGaneshPuja ? idx : -1)).filter((i) => i !== -1);
+
 function getInitialPlayback(): InitialPlaybackState {
-  const defaultQueue = generateShuffledQueue(TRACKS.length);
+  const defaultQueue = shuffleArray(NORMAL_TRACK_INDICES);
   const fallback: InitialPlaybackState = {
     initialIndex: defaultQueue[0],
     initialTime: 0,
@@ -82,11 +86,27 @@ function getInitialPlayback(): InitialPlaybackState {
       return fallback;
     }
 
+    const isGaneshTrack = !!TRACKS[foundIdx].isGaneshPuja;
+    const queueContext = typeof data.queueContext === 'string' && data.queueContext ? data.queueContext : 'All Songs';
+    const isGaneshContext = queueContext.includes('Ganesh');
+
+    // Strict zero-leakage guard: if restored track is Ganesh Puja, but context was NOT Ganesh Puja, revert to fallback
+    if (!isGaneshContext && isGaneshTrack) {
+      return fallback;
+    }
+
     let queue = isValidQueue(data.queue, TRACKS.length) ? [...data.queue] : null;
     let queueIdx = 0;
-    const queueContext = typeof data.queueContext === 'string' && data.queueContext ? data.queueContext : 'All Songs';
 
     if (queue) {
+      // If normal queue context, strip any restricted tracks that might have entered
+      if (!isGaneshContext) {
+        queue = queue.filter((idx) => !TRACKS[idx]?.isGaneshPuja);
+        if (queue.length === 0) {
+          queue = shuffleArray(NORMAL_TRACK_INDICES);
+        }
+      }
+
       if (typeof data.queueIndex === 'number' && data.queueIndex >= 0 && data.queueIndex < queue.length) {
         queueIdx = data.queueIndex;
       }
@@ -100,7 +120,7 @@ function getInitialPlayback(): InitialPlaybackState {
         }
       }
     } else {
-      queue = generateShuffledQueue(TRACKS.length);
+      queue = isGaneshContext ? shuffleArray(GANESH_PUJA_INDICES) : shuffleArray(NORMAL_TRACK_INDICES);
       const targetPos = queue.indexOf(foundIdx);
       if (targetPos !== -1 && targetPos !== 0) {
         [queue[0], queue[targetPos]] = [queue[targetPos], queue[0]];
@@ -160,6 +180,13 @@ export function useAudioPlayer() {
   const [currentTime, setCurrentTime] = useState(initial.initialTime);
   const [volume, setVolumeState] = useState(initial.initialVolume);
   const [isMuted, setIsMuted] = useState(initial.initialMuted);
+  const [isGaneshPujaMode, setIsGaneshPujaMode] = useState<boolean>(() => {
+    return (initial.initialQueueContext || '').includes('Ganesh') || !!TRACKS[initial.initialIndex]?.isGaneshPuja;
+  });
+  const isGaneshPujaModeRef = useRef(isGaneshPujaMode);
+  useEffect(() => {
+    isGaneshPujaModeRef.current = isGaneshPujaMode;
+  }, [isGaneshPujaMode]);
 
   // Dual-audio references for ping-pong continuous playback
   const audioRefA = useRef<HTMLAudioElement | null>(null);
@@ -516,16 +543,30 @@ export function useAudioPlayer() {
       [nextQ[currentQIdx], nextQ[targetQPos]] = [nextQ[targetQPos], nextQ[currentQIdx]];
     } else {
       // User picked a track outside the active category queue:
-      // Re-initialize queue to All Songs with targetIndex at index 0
-      nextQ = generateShuffledQueue(TRACKS.length);
-      const pos = nextQ.indexOf(targetIndex);
-      if (pos !== -1 && pos !== 0) {
-        [nextQ[0], nextQ[pos]] = [nextQ[pos], nextQ[0]];
+      const isTargetGanesh = !!TRACKS[targetIndex].isGaneshPuja;
+      if (isTargetGanesh) {
+        nextQ = shuffleArray(GANESH_PUJA_INDICES);
+        const pos = nextQ.indexOf(targetIndex);
+        if (pos !== -1 && pos !== 0) {
+          [nextQ[0], nextQ[pos]] = [nextQ[pos], nextQ[0]];
+        }
+        nextQIdx = 0;
+        nextCtx = 'Ganesh Puja';
+        setQueueContext('Ganesh Puja');
+        queueContextRef.current = 'Ganesh Puja';
+      } else {
+        // Re-initialize queue to All Songs (strictly non-Ganesh tracks) with targetIndex at index 0
+        nextQ = shuffleArray(NORMAL_TRACK_INDICES);
+        const pos = nextQ.indexOf(targetIndex);
+        if (pos !== -1 && pos !== 0) {
+          [nextQ[0], nextQ[pos]] = [nextQ[pos], nextQ[0]];
+        }
+        nextQIdx = 0;
+        nextCtx = 'All Songs';
+        setQueueContext('All Songs');
+        queueContextRef.current = 'All Songs';
+        setIsGaneshPujaMode(false);
       }
-      nextQIdx = 0;
-      nextCtx = 'All Songs';
-      setQueueContext('All Songs');
-      queueContextRef.current = 'All Songs';
     }
 
     setPlaybackQueue(nextQ);
@@ -572,12 +613,24 @@ export function useAudioPlayer() {
   }, [getActiveAudio, getStandbyAudio, savePlaybackState]);
 
   // Play a specific subset of tracks (category, language, year, or search results) in randomized order
-  const playCustomQueue = useCallback((indices: number[], startTrackIndex?: number, contextName = 'All Songs') => {
+  const playCustomQueue = useCallback((indices: number[], startTrackIndex?: number, contextName = 'All Songs', enableGaneshMode?: boolean) => {
     if (!indices || indices.length === 0) return;
 
     // Filter valid unique track indices
     const uniqueValid = Array.from(new Set(indices)).filter((idx) => idx >= 0 && idx < TRACKS.length);
     if (uniqueValid.length === 0) return;
+
+    // Update Ganesh Puja mode:
+    const isGaneshContext = enableGaneshMode !== undefined
+      ? enableGaneshMode
+      : (contextName.includes('Ganesh') || uniqueValid.every((idx) => TRACKS[idx]?.isGaneshPuja));
+
+    // Only turn off Ganesh mode if explicitly leaving Ganesh mode (not in neutral search context)
+    if (!contextName.startsWith('Search:') && !isGaneshContext) {
+      setIsGaneshPujaMode(false);
+    } else if (isGaneshContext) {
+      setIsGaneshPujaMode(true);
+    }
 
     // Shuffle the subset using Fisher-Yates
     const newQ = shuffleArray(uniqueValid);
@@ -1014,5 +1067,7 @@ export function useAudioPlayer() {
     prevTrack: goToPrev,
     playTrack,
     playCustomQueue,
+    isGaneshPujaMode,
+    setIsGaneshPujaMode,
   };
 }

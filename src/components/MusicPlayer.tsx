@@ -322,6 +322,13 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
               {currentTrack.artist}
             </span>
 
+            {/* Ganesh Puja Devotional Badge */}
+            {currentTrack.isGaneshPuja && (
+              <span className="inline-flex items-center gap-1 text-[8.5px] text-[#fdba74] bg-[#f97316]/20 px-1.5 py-0.5 rounded-full border border-[#f97316]/35 font-medium select-none shrink-0 shadow-[0_0_8px_rgba(249,115,22,0.2)]">
+                🪔 Ganesh Puja
+              </span>
+            )}
+
             {/* Floating Player Active Badge */}
             {isFloating && (
               <span className="hidden md:inline-flex items-center gap-1 text-[8.5px] text-[#f59e0b] bg-[#f59e0b]/15 px-1.5 py-0.5 rounded-full border border-[#f59e0b]/30 font-medium select-none ml-1">
