@@ -88,8 +88,8 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
         // Request a compact native always-on-top OS window
         // @ts-expect-error - documentPictureInPicture is standard in modern Chromium
         const win = await window.documentPictureInPicture.requestWindow({
-          width: 320,
-          height: 420,
+          width: 480,
+          height: 110,
         });
 
         copyStylesToPipWindow(win.document);

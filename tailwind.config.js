@@ -19,6 +19,9 @@ export default {
           amber: '#F59E0B',
         }
       },
+      screens: {
+        '2xl': '1440px',
+      },
     },
   },
   plugins: [],
