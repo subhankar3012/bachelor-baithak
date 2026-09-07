@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { X, Search, ListMusic, Play, Volume2 } from 'lucide-react';
+import { motion } from 'motion/react';
+import { X, Search, ListMusic, Play, Volume2, Globe, TrendingUp, Calendar, Sparkles } from 'lucide-react';
 import { TRACKS, Track } from '../data/tracks';
 import { useAudio } from '../contexts/AudioPlayerContext';
 
@@ -9,32 +9,99 @@ interface PlaylistModalProps {
   onClose: () => void;
 }
 
-type CategoryKey =
-  | 'all'
-  | 'top15'
-  | 'rank16_30'
-  | 'rank31_50'
-  | 'rank51_75'
-  | 'rank76_100'
-  | 'rank101_150'
-  | 'rank151_204';
+export type CategoryGroup = 'discover' | 'language' | 'popularity' | 'year';
 
-interface CategoryItem {
-  key: CategoryKey;
+export interface CategoryDef {
+  id: string;
+  group: CategoryGroup;
   label: string;
-  minOrder: number;
-  maxOrder: number;
+  shortLabel?: string;
+  filter: (track: Track) => boolean;
 }
 
-const CATEGORIES: CategoryItem[] = [
-  { key: 'all', label: 'All Songs', minOrder: 1, maxOrder: 1000 },
-  { key: 'top15', label: 'Top 15', minOrder: 1, maxOrder: 15 },
-  { key: 'rank16_30', label: 'Rank 16–30', minOrder: 16, maxOrder: 30 },
-  { key: 'rank31_50', label: 'Rank 31–50', minOrder: 31, maxOrder: 50 },
-  { key: 'rank51_75', label: 'Rank 51–75', minOrder: 51, maxOrder: 75 },
-  { key: 'rank76_100', label: 'Rank 76–100', minOrder: 76, maxOrder: 100 },
-  { key: 'rank101_150', label: 'Rank 101–150', minOrder: 101, maxOrder: 150 },
-  { key: 'rank151_204', label: 'Rank 151–204', minOrder: 151, maxOrder: 204 },
+const BASE_CATEGORIES: CategoryDef[] = [
+  // Discover
+  {
+    id: 'all',
+    group: 'discover',
+    label: 'All Songs',
+    shortLabel: 'All',
+    filter: () => true,
+  },
+  // Language
+  {
+    id: 'lang-hindi',
+    group: 'language',
+    label: 'Hindi',
+    filter: (t) => t.language === 'Hindi',
+  },
+  {
+    id: 'lang-odia',
+    group: 'language',
+    label: 'Odia',
+    filter: (t) => t.language === 'Odia',
+  },
+  {
+    id: 'lang-telugu',
+    group: 'language',
+    label: 'Telugu',
+    filter: (t) => t.language === 'Telugu',
+  },
+  {
+    id: 'lang-tamil',
+    group: 'language',
+    label: 'Tamil',
+    filter: (t) => t.language === 'Tamil',
+  },
+  {
+    id: 'lang-malayalam',
+    group: 'language',
+    label: 'Malayalam',
+    filter: (t) => t.language === 'Malayalam',
+  },
+  {
+    id: 'lang-kannada',
+    group: 'language',
+    label: 'Kannada',
+    filter: (t) => t.language === 'Kannada',
+  },
+  {
+    id: 'lang-punjabi',
+    group: 'language',
+    label: 'Punjabi',
+    filter: (t) => t.language === 'Punjabi',
+  },
+  // Popularity (Cumulative rankings)
+  {
+    id: 'pop-top10',
+    group: 'popularity',
+    label: 'Top 10',
+    filter: (t) => t.rank <= 10,
+  },
+  {
+    id: 'pop-top20',
+    group: 'popularity',
+    label: 'Top 20',
+    filter: (t) => t.rank <= 20,
+  },
+  {
+    id: 'pop-top50',
+    group: 'popularity',
+    label: 'Top 50',
+    filter: (t) => t.rank <= 50,
+  },
+  {
+    id: 'pop-top75',
+    group: 'popularity',
+    label: 'Top 75',
+    filter: (t) => t.rank <= 75,
+  },
+  {
+    id: 'pop-all-ranked',
+    group: 'popularity',
+    label: 'All Ranked',
+    filter: (t) => t.rank <= 204,
+  },
 ];
 
 function formatTime(seconds: number): string {
@@ -45,8 +112,17 @@ function formatTime(seconds: number): string {
 }
 
 export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose }) => {
-  const { currentTrack, currentTrackIndex, isPlaying, playTrack } = useAudio();
-  const [selectedCategory, setSelectedCategory] = useState<CategoryKey>('all');
+  const {
+    currentTrack,
+    currentTrackIndex,
+    isPlaying,
+    playCustomQueue,
+    queueContext,
+    queueTotal,
+  } = useAudio();
+
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string>('all');
+  const [mobileActiveGroup, setMobileActiveGroup] = useState<CategoryGroup>('discover');
   const [searchQuery, setSearchQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
   const activeTrackRowRef = useRef<HTMLButtonElement | null>(null);
@@ -71,55 +147,157 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
     }
   }, [isOpen]);
 
-  // Compute category count map
-  const categoryCounts = useMemo(() => {
-    const counts: Record<CategoryKey, number> = {
-      all: TRACKS.length,
-      top15: 0,
-      rank16_30: 0,
-      rank31_50: 0,
-      rank51_75: 0,
-      rank76_100: 0,
-      rank101_150: 0,
-      rank151_204: 0,
-    };
+  // Dynamically extract year categories from TRACKS sorted descending
+  const allCategories: CategoryDef[] = useMemo(() => {
+    const years = Array.from(new Set(TRACKS.map((t) => t.year).filter(Boolean)))
+      .sort((a, b) => parseInt(b, 10) - parseInt(a, 10));
 
-    TRACKS.forEach((track) => {
-      const order = track.order;
-      if (order >= 1 && order <= 15) counts.top15++;
-      else if (order >= 16 && order <= 30) counts.rank16_30++;
-      else if (order >= 31 && order <= 50) counts.rank31_50++;
-      else if (order >= 51 && order <= 75) counts.rank51_75++;
-      else if (order >= 76 && order <= 100) counts.rank76_100++;
-      else if (order >= 101 && order <= 150) counts.rank101_150++;
-      else if (order >= 151 && order <= 204) counts.rank151_204++;
-    });
+    const yearCats: CategoryDef[] = years.map((yr) => ({
+      id: `year-${yr}`,
+      group: 'year',
+      label: yr,
+      filter: (t) => t.year === yr,
+    }));
 
-    return counts;
+    return [...BASE_CATEGORIES, ...yearCats];
   }, []);
 
-  // Filtered tracks based on selected category AND search query
-  const filteredTracks = useMemo(() => {
-    const activeCat = CATEGORIES.find((c) => c.key === selectedCategory) || CATEGORIES[0];
-    const q = searchQuery.trim().toLowerCase();
+  // Compute category counts
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    allCategories.forEach((cat) => {
+      counts[cat.id] = TRACKS.filter(cat.filter).length;
+    });
+    return counts;
+  }, [allCategories]);
+
+  // Active category object
+  const activeCategory = useMemo(() => {
+    return allCategories.find((c) => c.id === selectedCategoryId) || allCategories[0];
+  }, [allCategories, selectedCategoryId]);
+
+  // Global search matches across entire library (used for fallback helper)
+  const globalSearchMatches = useMemo(() => {
+    const trimmed = searchQuery.trim();
+    if (!trimmed) return [];
+    const qLower = trimmed.toLowerCase();
+    const isNumeric = /^\d+$/.test(trimmed);
+    const searchNum = isNumeric ? parseInt(trimmed, 10) : null;
 
     return TRACKS.filter((track) => {
-      // 1. Category range check
-      const inCategory = track.order >= activeCat.minOrder && track.order <= activeCat.maxOrder;
-      if (!inCategory) return false;
-
-      // 2. Search query check
-      if (!q) return true;
-
-      const titleMatch = track.title?.toLowerCase().includes(q);
-      const artistMatch = track.artist?.toLowerCase().includes(q);
-      const movieMatch = track.movie?.toLowerCase().includes(q);
-      const albumMatch = track.album?.toLowerCase().includes(q);
-      const yearMatch = track.year?.toLowerCase().includes(q);
-
-      return titleMatch || artistMatch || movieMatch || albumMatch || yearMatch;
+      if (isNumeric && searchNum !== null) {
+        if (track.order === searchNum) return true;
+        if (track.year?.includes(trimmed)) return true;
+      }
+      return (
+        track.title?.toLowerCase().includes(qLower) ||
+        track.artist?.toLowerCase().includes(qLower) ||
+        track.movie?.toLowerCase().includes(qLower) ||
+        track.album?.toLowerCase().includes(qLower) ||
+        track.language?.toLowerCase().includes(qLower) ||
+        track.version?.toLowerCase().includes(qLower) ||
+        track.year?.toLowerCase().includes(qLower)
+      );
     });
-  }, [selectedCategory, searchQuery]);
+  }, [searchQuery]);
+
+  // Filtered tracks for the current view
+  const filteredTracks = useMemo(() => {
+    const trimmed = searchQuery.trim();
+    const qLower = trimmed.toLowerCase();
+    const isNumeric = /^\d+$/.test(trimmed);
+    const searchNum = isNumeric ? parseInt(trimmed, 10) : null;
+
+    // Filter within current category
+    const categoryTracks = TRACKS.filter(activeCategory.filter);
+
+    if (!trimmed) {
+      return categoryTracks;
+    }
+
+    const matched = categoryTracks.filter((track) => {
+      if (isNumeric && searchNum !== null) {
+        // Exact order match e.g. 42, 042, 0042 matches track.order 42
+        if (track.order === searchNum) return true;
+        // Year search match e.g. 2025 matches track.year
+        if (track.year?.includes(trimmed)) return true;
+      }
+
+      const titleMatch = track.title?.toLowerCase().includes(qLower);
+      const artistMatch = track.artist?.toLowerCase().includes(qLower);
+      const movieMatch = track.movie?.toLowerCase().includes(qLower);
+      const albumMatch = track.album?.toLowerCase().includes(qLower);
+      const langMatch = track.language?.toLowerCase().includes(qLower);
+      const versionMatch = track.version?.toLowerCase().includes(qLower);
+      const yearMatch = track.year?.toLowerCase().includes(qLower);
+
+      return titleMatch || artistMatch || movieMatch || albumMatch || langMatch || versionMatch || yearMatch;
+    });
+
+    // If numeric search, prioritize exact order match at the top
+    if (isNumeric && searchNum !== null) {
+      matched.sort((a, b) => {
+        if (a.order === searchNum && b.order !== searchNum) return -1;
+        if (b.order === searchNum && a.order !== searchNum) return 1;
+        return a.order - b.order;
+      });
+    }
+
+    return matched;
+  }, [activeCategory, searchQuery]);
+
+  // Play category directly (shuffled queue of all category tracks)
+  const handlePlayCategory = (cat: CategoryDef, e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    const matchingIndices: number[] = [];
+    TRACKS.forEach((t, idx) => {
+      if (cat.filter(t)) {
+        matchingIndices.push(idx);
+      }
+    });
+
+    if (matchingIndices.length > 0) {
+      setSelectedCategoryId(cat.id);
+      playCustomQueue(matchingIndices, undefined, cat.label);
+    }
+  };
+
+  // Play current view: filtered tracks or full active category
+  const handlePlayActiveCategoryOrResults = () => {
+    if (filteredTracks.length === 0) return;
+    const matchingIndices = filteredTracks.map((t) => TRACKS.findIndex((x) => x.id === t.id));
+    const contextName = searchQuery.trim() ? `Search: "${searchQuery.trim()}"` : activeCategory.label;
+    playCustomQueue(matchingIndices, undefined, contextName);
+  };
+
+  // Play a specific clicked track within the category/search context
+  const handleTrackClick = (track: Track) => {
+    const matchingIndices = filteredTracks.map((t) => TRACKS.findIndex((x) => x.id === t.id));
+    const trackGlobalIndex = TRACKS.findIndex((t) => t.id === track.id);
+    const contextName = searchQuery.trim() ? `Search: "${searchQuery.trim()}"` : activeCategory.label;
+    playCustomQueue(matchingIndices, trackGlobalIndex, contextName);
+  };
+
+  // Categorized definitions for groups
+  const discoverCategories = useMemo(() => allCategories.filter((c) => c.group === 'discover'), [allCategories]);
+  const languageCategories = useMemo(() => allCategories.filter((c) => c.group === 'language'), [allCategories]);
+  const popularityCategories = useMemo(() => allCategories.filter((c) => c.group === 'popularity'), [allCategories]);
+  const yearCategories = useMemo(() => allCategories.filter((c) => c.group === 'year'), [allCategories]);
+
+  // Mobile categories for the active group tab
+  const mobileGroupItems = useMemo(() => {
+    switch (mobileActiveGroup) {
+      case 'language':
+        return languageCategories;
+      case 'popularity':
+        return popularityCategories;
+      case 'year':
+        return yearCategories;
+      case 'discover':
+      default:
+        return discoverCategories;
+    }
+  }, [mobileActiveGroup, languageCategories, popularityCategories, yearCategories, discoverCategories]);
 
   if (!isOpen) return null;
 
@@ -128,7 +306,7 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
       role="dialog"
       aria-modal="true"
       aria-label="Playlist Library"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 select-none"
     >
       {/* Backdrop */}
       <motion.div
@@ -146,30 +324,30 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 10 }}
         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-        className="relative w-full max-w-3xl max-h-[88vh] flex flex-col rounded-3xl overflow-hidden pointer-events-auto bg-[#1c1815]/96 border border-[#f59e0b]/25 shadow-[0_25px_60px_rgba(0,0,0,0.95)] backdrop-blur-2xl text-[#eae1da]"
+        className="relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-3xl overflow-hidden pointer-events-auto bg-[#1c1815]/96 border border-[#f59e0b]/25 shadow-[0_25px_60px_rgba(0,0,0,0.95)] backdrop-blur-2xl text-[#eae1da]"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-white/[0.08] bg-[#1c1815]/90 flex-shrink-0">
+        <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 border-b border-white/[0.08] bg-[#1c1815]/95 flex-shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-full bg-[#f59e0b]/15 border border-[#f59e0b]/30 flex items-center justify-center text-[#ffc174] shadow-[0_0_12px_rgba(245,158,11,0.2)]">
               <ListMusic className="w-4 h-4" />
             </div>
             <div>
               <h2 className="text-base sm:text-lg font-serif font-medium text-[#f3ece2] tracking-wide leading-none">
-                Playlist
+                Playlist Library
               </h2>
-              <span className="text-[10px] sm:text-[11px] font-mono text-[#a08e7a] tracking-wider uppercase mt-0.5 inline-block">
-                {TRACKS.length} Songs In Library
+              <span className="text-[10.5px] sm:text-[11px] font-mono text-[#a08e7a] tracking-wider uppercase mt-0.5 inline-block">
+                {TRACKS.length} Songs • Multi-Lingual Library
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            {/* Playing Status Pill */}
-            {isPlaying && (
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            {/* Active Queue Status Pill */}
+            {queueContext && (
               <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f59e0b]/10 border border-[#f59e0b]/25 text-[10.5px] font-mono text-[#ffc174]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#f59e0b] animate-pulse" />
-                <span>Playing: #{currentTrack.order || (currentTrackIndex + 1)}</span>
+                <span className={`w-1.5 h-1.5 rounded-full bg-[#f59e0b] ${isPlaying ? 'animate-pulse' : ''}`} />
+                <span>Queue: {queueContext} ({queueTotal || TRACKS.length})</span>
               </div>
             )}
 
@@ -184,8 +362,8 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
           </div>
         </div>
 
-        {/* Search Bar Row (Global for both Desktop and Mobile) */}
-        <div className="px-5 sm:px-6 py-2.5 border-b border-white/[0.06] bg-[#17130f]/60 flex items-center gap-3 flex-shrink-0">
+        {/* Search Bar Row (Global) */}
+        <div className="px-4 sm:px-6 py-2.5 border-b border-white/[0.06] bg-[#17130f]/70 flex items-center gap-3 flex-shrink-0">
           <div className="relative flex-1 flex items-center">
             <Search className="w-3.5 h-3.5 text-[#a08e7a] absolute left-3 pointer-events-none" />
             <input
@@ -193,7 +371,7 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search songs, artists, movies, albums..."
+              placeholder="Search by song # (e.g. 42, 042), title, artist, movie, year (2025)..."
               aria-label="Search playlist"
               className="w-full bg-[#241e19]/70 border border-[#534434]/40 hover:border-[#534434]/70 focus:border-[#f59e0b]/50 rounded-xl pl-9 pr-8 py-1.5 text-xs text-[#eae1da] placeholder-[#a08e7a]/60 focus:outline-none transition-all font-sans"
             />
@@ -209,210 +387,354 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
           </div>
 
           <div className="text-[11px] font-mono text-[#a08e7a] whitespace-nowrap hidden sm:block">
-            {filteredTracks.length} of {TRACKS.length}
+            {filteredTracks.length} of {categoryCounts[activeCategory.id] || TRACKS.length}
           </div>
         </div>
 
-        {/* Mobile Horizontal Category Bar (Visible only on < sm screens) */}
-        <div className="sm:hidden px-4 py-2 border-b border-white/[0.06] bg-[#17130f]/40 flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [-webkit-overflow-scrolling:touch] flex-shrink-0">
-          {CATEGORIES.map((cat) => {
-            const isSelected = selectedCategory === cat.key;
-            return (
-              <button
-                key={cat.key}
-                onClick={() => setSelectedCategory(cat.key)}
-                className={`px-3 py-1 rounded-full text-[11px] font-medium whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer flex-shrink-0 ${
-                  isSelected
-                    ? 'bg-[#f59e0b]/25 text-[#ffc174] border border-[#f59e0b]/40 shadow-[0_0_8px_rgba(245,158,11,0.2)]'
-                    : 'text-[#d8c3ad]/70 hover:text-[#eae1da] bg-white/[0.03] border border-transparent'
-                }`}
-              >
-                <span>{cat.label}</span>
-                <span
-                  className={`text-[9.5px] font-mono px-1 rounded-full ${
-                    isSelected ? 'bg-[#f59e0b]/30 text-[#ffc174]' : 'bg-black/30 text-[#a08e7a]'
-                  }`}
-                >
-                  {categoryCounts[cat.key]}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Body Container: Two columns on Desktop (Sidebar + List), Single column on Mobile */}
-        <div className="flex-1 flex overflow-hidden min-h-0">
-          {/* Desktop Left Sidebar (Hidden on < sm screens) */}
-          <nav
-            aria-label="Playlist Categories"
-            className="hidden sm:flex flex-col w-48 sm:w-52 border-r border-white/[0.08] p-3.5 gap-1 flex-shrink-0 bg-[#17130f]/40 overflow-y-auto"
-          >
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#a08e7a]/70 px-2.5 mb-1.5 select-none">
-              Rank Categories
-            </span>
-            {CATEGORIES.map((cat) => {
-              const isSelected = selectedCategory === cat.key;
+        {/* Mobile Category Controls (Visible on < sm screens) */}
+        <div className="sm:hidden border-b border-white/[0.06] bg-[#17130f]/60 flex flex-col flex-shrink-0">
+          {/* Row 1: Group Tabs */}
+          <div className="px-3 pt-2 pb-1.5 flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none]">
+            {(
+              [
+                { group: 'discover', label: 'All', icon: Sparkles },
+                { group: 'language', label: 'Language', icon: Globe },
+                { group: 'popularity', label: 'Popularity', icon: TrendingUp },
+                { group: 'year', label: 'Year', icon: Calendar },
+              ] as const
+            ).map((tab) => {
+              const isActiveGroup = mobileActiveGroup === tab.group;
+              const TabIcon = tab.icon;
               return (
                 <button
-                  key={cat.key}
-                  onClick={() => setSelectedCategory(cat.key)}
-                  className={`w-full text-left px-3 py-2 rounded-xl text-xs font-medium transition-all flex items-center justify-between cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/60 ${
-                    isSelected
-                      ? 'bg-[#f59e0b]/18 text-[#ffc174] font-semibold border-l-2 border-[#f59e0b] shadow-[0_0_10px_rgba(245,158,11,0.15)]'
-                      : 'text-[#d8c3ad]/75 hover:text-[#eae1da] hover:bg-white/[0.03]'
+                  key={tab.group}
+                  onClick={() => {
+                    setMobileActiveGroup(tab.group);
+                    if (tab.group === 'discover') {
+                      setSelectedCategoryId('all');
+                    }
+                  }}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-medium flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+                    isActiveGroup
+                      ? 'bg-[#f59e0b]/20 text-[#ffc174] border border-[#f59e0b]/35 shadow-[0_0_8px_rgba(245,158,11,0.2)]'
+                      : 'text-[#d8c3ad]/70 hover:text-[#eae1da] bg-white/[0.02]'
                   }`}
                 >
-                  <span>{cat.label}</span>
-                  <span
-                    className={`text-[10px] font-mono px-1.5 py-0.5 rounded-md ${
-                      isSelected ? 'bg-[#f59e0b]/30 text-[#ffc174]' : 'bg-black/40 text-[#a08e7a]'
-                    }`}
-                  >
-                    {categoryCounts[cat.key]}
-                  </span>
+                  <TabIcon className="w-3 h-3" />
+                  <span>{tab.label}</span>
                 </button>
               );
             })}
+          </div>
 
-            {/* Baithak vibe footer note in sidebar */}
-            <div className="mt-auto pt-4 px-2.5 border-t border-white/[0.06] text-[10px] text-[#a08e7a]/60 leading-relaxed font-sans select-none">
-              A curated 64-track loop. Click any song to listen directly.
+          {/* Row 2: Sub-chips for active group */}
+          {mobileActiveGroup !== 'discover' && (
+            <div className="px-3 py-1.5 border-t border-white/[0.04] flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] bg-black/20">
+              {mobileGroupItems.map((cat) => {
+                const isSelected = selectedCategoryId === cat.id;
+                const count = categoryCounts[cat.id] || 0;
+                return (
+                  <button
+                    key={cat.id}
+                    onClick={() => setSelectedCategoryId(cat.id)}
+                    className={`px-2.5 py-0.5 rounded-full text-[10.5px] font-medium whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer flex-shrink-0 ${
+                      isSelected
+                        ? 'bg-[#f59e0b]/25 text-[#ffc174] border border-[#f59e0b]/40 font-semibold'
+                        : 'text-[#d8c3ad]/75 hover:text-[#eae1da] bg-white/[0.03] border border-transparent'
+                    }`}
+                  >
+                    <span>{cat.label}</span>
+                    <span
+                      className={`text-[9px] font-mono px-1 rounded-full ${
+                        isSelected ? 'bg-[#f59e0b]/30 text-[#ffc174]' : 'bg-black/35 text-[#a08e7a]'
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Body Container */}
+        <div className="flex-1 flex overflow-hidden min-h-0">
+          {/* Desktop Left Sidebar */}
+          <nav
+            aria-label="Playlist Categories"
+            className="hidden sm:flex flex-col w-56 sm:w-60 border-r border-white/[0.08] p-3 gap-0.5 flex-shrink-0 bg-[#17130f]/50 overflow-y-auto [scrollbar-width:thin] [scrollbar-color:#534434_transparent]"
+          >
+            {/* 1. Discover */}
+            <span className="text-[9.5px] font-mono uppercase tracking-widest text-[#a08e7a]/70 px-2.5 pt-1.5 pb-1 select-none flex items-center gap-1.5">
+              <Sparkles className="w-3 h-3 text-[#f59e0b]" />
+              <span>Discover</span>
+            </span>
+            {discoverCategories.map((cat) => renderSidebarCategory(cat))}
+
+            {/* 2. Language */}
+            <span className="text-[9.5px] font-mono uppercase tracking-widest text-[#a08e7a]/70 px-2.5 pt-3 pb-1 select-none flex items-center gap-1.5">
+              <Globe className="w-3 h-3 text-[#f59e0b]" />
+              <span>Language</span>
+            </span>
+            {languageCategories.map((cat) => renderSidebarCategory(cat))}
+
+            {/* 3. Popularity */}
+            <span className="text-[9.5px] font-mono uppercase tracking-widest text-[#a08e7a]/70 px-2.5 pt-3 pb-1 select-none flex items-center gap-1.5">
+              <TrendingUp className="w-3 h-3 text-[#f59e0b]" />
+              <span>Popularity</span>
+            </span>
+            {popularityCategories.map((cat) => renderSidebarCategory(cat))}
+
+            {/* 4. Release Year */}
+            <span className="text-[9.5px] font-mono uppercase tracking-widest text-[#a08e7a]/70 px-2.5 pt-3 pb-1 select-none flex items-center gap-1.5">
+              <Calendar className="w-3 h-3 text-[#f59e0b]" />
+              <span>Release Year</span>
+            </span>
+            {yearCategories.map((cat) => renderSidebarCategory(cat))}
+
+            {/* Sidebar Bottom note */}
+            <div className="mt-auto pt-3 px-2 border-t border-white/[0.06] text-[10px] text-[#a08e7a]/60 leading-relaxed font-sans select-none">
+              Click any category or song to listen. Use <span className="text-[#ffc174] font-mono">▶</span> to play shuffled.
             </div>
           </nav>
 
-          {/* Right Main Area: Scrollable Song List */}
-          <div className="flex-1 overflow-y-auto p-3 sm:p-4 [scrollbar-width:thin] [scrollbar-color:#534434_transparent] space-y-1">
-            {filteredTracks.length === 0 ? (
-              <div className="py-16 text-center text-[#a08e7a] flex flex-col items-center justify-center">
-                <Search className="w-8 h-8 opacity-40 mb-3" />
-                <p className="text-sm text-[#d8c3ad] font-medium">No matching songs found</p>
-                <p className="text-xs text-[#a08e7a]/80 mt-1 max-w-xs">
-                  Try checking the spelling or clear your search to browse all {categoryCounts[selectedCategory]} songs in this category.
-                </p>
-                {searchQuery && (
-                  <button
-                    onClick={() => setSearchQuery('')}
-                    className="mt-3.5 px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-xs text-[#ffc174] transition-colors cursor-pointer"
-                  >
-                    Clear Search Query
-                  </button>
+          {/* Right Main Area */}
+          <div className="flex-1 flex flex-col min-w-0 overflow-hidden bg-[#1c1815]/50">
+            {/* Category Header Bar with Play Action */}
+            <div className="px-3.5 sm:px-5 py-2.5 bg-[#17130f]/60 border-b border-white/[0.06] flex items-center justify-between gap-3 flex-shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="text-xs sm:text-sm font-serif font-medium text-[#f3ece2] truncate">
+                  {searchQuery ? `Search: "${searchQuery}"` : activeCategory.label}
+                </span>
+                <span className="text-[10px] font-mono text-[#a08e7a] bg-black/40 px-2 py-0.5 rounded-full shrink-0 border border-white/[0.04]">
+                  {filteredTracks.length} {filteredTracks.length === 1 ? 'song' : 'songs'}
+                </span>
+                {queueContext === activeCategory.label && !searchQuery && (
+                  <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#f59e0b]/15 border border-[#f59e0b]/30 text-[9.5px] font-mono text-[#ffc174]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#f59e0b] animate-pulse" />
+                    <span>Active Queue</span>
+                  </span>
                 )}
               </div>
-            ) : (
-              filteredTracks.map((track) => {
-                const isCurrent = currentTrack?.id === track.id;
-                // Formatted 3-digit order: 001, 010, 064
-                const orderFormatted = String(track.order).padStart(3, '0');
-                // Calculate original index in canonical TRACKS array
-                const originalIndex = TRACKS.findIndex((t) => t.id === track.id);
 
-                return (
-                  <button
-                    key={track.id}
-                    ref={isCurrent ? activeTrackRowRef : undefined}
-                    onClick={() => playTrack(originalIndex)}
-                    aria-label={`Play ${track.title} by ${track.artist}`}
-                    className={`w-full text-left p-2 sm:p-2.5 rounded-2xl transition-all duration-150 flex items-center gap-2.5 sm:gap-3.5 group cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/60 ${
-                      isCurrent
-                        ? 'bg-[#f59e0b]/15 border border-[#f59e0b]/35 shadow-[0_0_14px_rgba(245,158,11,0.18)]'
-                        : 'hover:bg-white/[0.04] border border-transparent'
-                    }`}
-                  >
-                    {/* Rank / Order Number */}
-                    <span
-                      className={`font-mono text-[11px] sm:text-xs tracking-wider w-7 sm:w-8 flex-shrink-0 text-right tabular-nums ${
-                        isCurrent ? 'text-[#ffc174] font-bold' : 'text-[#a08e7a]/75 group-hover:text-[#d8c3ad]'
+              {filteredTracks.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handlePlayActiveCategoryOrResults}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f59e0b] hover:bg-[#d97706] text-black text-[11px] font-semibold tracking-wide transition-all shadow-[0_0_12px_rgba(245,158,11,0.25)] active:scale-95 cursor-pointer shrink-0"
+                >
+                  <Play className="w-3 h-3 fill-current" />
+                  <span>{searchQuery ? 'Play Results' : `Play ${activeCategory.label}`}</span>
+                </button>
+              )}
+            </div>
+
+            {/* Scrollable Song List */}
+            <div className="flex-1 overflow-y-auto p-2.5 sm:p-3.5 [scrollbar-width:thin] [scrollbar-color:#534434_transparent] space-y-1">
+              {filteredTracks.length === 0 ? (
+                <div className="py-14 sm:py-16 text-center text-[#a08e7a] flex flex-col items-center justify-center px-4">
+                  <Search className="w-8 h-8 opacity-40 mb-3" />
+                  <p className="text-sm text-[#d8c3ad] font-medium">No matching songs found</p>
+                  <p className="text-xs text-[#a08e7a]/80 mt-1 max-w-sm">
+                    {searchQuery
+                      ? `No tracks matching "${searchQuery}" in ${activeCategory.label}.`
+                      : `No songs found in ${activeCategory.label}.`}
+                  </p>
+
+                  {/* If query has matches across other categories, offer 1-click switch */}
+                  {searchQuery && globalSearchMatches.length > 0 && activeCategory.id !== 'all' && (
+                    <button
+                      onClick={() => setSelectedCategoryId('all')}
+                      className="mt-3 px-3.5 py-1.5 rounded-xl bg-[#f59e0b]/20 hover:bg-[#f59e0b]/30 border border-[#f59e0b]/30 text-xs text-[#ffc174] transition-all cursor-pointer font-medium"
+                    >
+                      Search All Songs ({globalSearchMatches.length} matches)
+                    </button>
+                  )}
+
+                  {searchQuery && (
+                    <button
+                      onClick={() => setSearchQuery('')}
+                      className="mt-2.5 px-3 py-1 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-xs text-[#d8c3ad] transition-colors cursor-pointer"
+                    >
+                      Clear Search Query
+                    </button>
+                  )}
+                </div>
+              ) : (
+                filteredTracks.map((track) => {
+                  const isCurrent = currentTrack?.id === track.id;
+                  const orderFormatted = String(track.order).padStart(3, '0');
+
+                  return (
+                    <button
+                      key={track.id}
+                      ref={isCurrent ? activeTrackRowRef : undefined}
+                      onClick={() => handleTrackClick(track)}
+                      aria-label={`Play ${track.title} by ${track.artist}`}
+                      className={`w-full text-left p-2 sm:p-2.5 rounded-2xl transition-all duration-150 flex items-center gap-2.5 sm:gap-3 group cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/60 ${
+                        isCurrent
+                          ? 'bg-[#f59e0b]/15 border border-[#f59e0b]/35 shadow-[0_0_14px_rgba(245,158,11,0.18)]'
+                          : 'hover:bg-white/[0.04] border border-transparent'
                       }`}
                     >
-                      {orderFormatted}
-                    </span>
-
-                    {/* Cover Thumbnail with Fallback */}
-                    <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden flex-shrink-0 bg-[#2b2520] border border-[#534434]/50 shadow-sm">
-                      <img
-                        src={track.cover || track.artwork || '/favicon-512x512.png'}
-                        alt={`${track.title} album artwork`}
-                        loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-                        onError={(e) => {
-                          // Fallback icon on broken image
-                          (e.currentTarget as HTMLImageElement).src = '/favicon-512x512.png';
-                        }}
-                      />
-                      {isCurrent && (
-                        <div className="absolute inset-0 bg-black/40 flex items-center justify-center pointer-events-none">
-                          <span className="w-2 h-2 rounded-full bg-[#f59e0b] shadow-[0_0_6px_#f59e0b] animate-pulse" />
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Middle Info: Title + (Movie • Artist) */}
-                    <div className="flex-1 min-w-0 pr-1">
-                      <div className="flex items-center gap-1.5">
-                        <span
-                          className={`text-xs sm:text-[13.5px] font-sans font-semibold truncate leading-snug ${
-                            isCurrent ? 'text-[#ffc174]' : 'text-[#eae1da] group-hover:text-white'
-                          }`}
-                        >
-                          {track.title}
-                        </span>
-                        {isCurrent && (
-                          <span className="inline-flex items-center px-1.5 py-0.2 rounded-full bg-[#f59e0b]/20 text-[9px] font-mono text-[#ffc174] border border-[#f59e0b]/30 shrink-0 font-medium">
-                            Now
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-[#a08e7a] font-sans truncate mt-0.5">
-                        {track.movie && (
-                          <span className="text-[#d8c3ad]/90 truncate font-medium">
-                            {track.movie}
-                          </span>
-                        )}
-                        {track.movie && track.artist && <span>•</span>}
-                        <span className="truncate text-[#a08e7a]">
-                          {track.artist}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Right Info: Duration & Status */}
-                    <div className="flex items-center gap-2 flex-shrink-0 pr-1">
-                      {isCurrent ? (
-                        <span className="w-5 h-5 rounded-full bg-[#f59e0b]/20 border border-[#f59e0b]/40 flex items-center justify-center text-[#ffc174]">
-                          {isPlaying ? (
-                            <Volume2 className="w-3 h-3 animate-pulse" />
-                          ) : (
-                            <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
-                          )}
-                        </span>
-                      ) : (
-                        <span className="w-5 h-5 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-80 text-[#d8c3ad] transition-opacity">
-                          <Play className="w-3 h-3 fill-current ml-0.5" />
-                        </span>
-                      )}
-
-                      <span className="font-mono text-[10px] sm:text-xs text-[#a08e7a] tabular-nums tracking-wide">
-                        {formatTime(track.duration)}
+                      {/* Rank / Order Number */}
+                      <span
+                        className={`font-mono text-[11px] sm:text-xs tracking-wider w-7 sm:w-8 flex-shrink-0 text-right tabular-nums ${
+                          isCurrent ? 'text-[#ffc174] font-bold' : 'text-[#a08e7a]/75 group-hover:text-[#d8c3ad]'
+                        }`}
+                      >
+                        {orderFormatted}
                       </span>
-                    </div>
-                  </button>
-                );
-              })
-            )}
+
+                      {/* Cover Thumbnail with Fallback */}
+                      <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden flex-shrink-0 bg-[#2b2520] border border-[#534434]/50 shadow-sm">
+                        <img
+                          src={track.cover || track.artwork || '/assets/room-desktop.webp'}
+                          alt={`${track.title} album artwork`}
+                          loading="lazy"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                          onError={(e) => {
+                            (e.currentTarget as HTMLImageElement).src = '/assets/room-desktop.webp';
+                          }}
+                        />
+                        {isCurrent && (
+                          <div className="absolute inset-0 bg-black/40 flex items-center justify-center pointer-events-none">
+                            <span className="w-2 h-2 rounded-full bg-[#f59e0b] shadow-[0_0_6px_#f59e0b] animate-pulse" />
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Middle Info */}
+                      <div className="flex-1 min-w-0 pr-1">
+                        <div className="flex items-center gap-1.5 flex-wrap sm:flex-nowrap">
+                          <span
+                            className={`text-xs sm:text-[13.5px] font-sans font-semibold truncate leading-snug ${
+                              isCurrent ? 'text-[#ffc174]' : 'text-[#eae1da] group-hover:text-white'
+                            }`}
+                          >
+                            {track.title}
+                          </span>
+                          {track.version && track.version !== 'Original' && (
+                            <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[9.5px] font-mono font-medium bg-[#f59e0b]/15 text-[#ffc174] border border-[#f59e0b]/25 shrink-0">
+                              {track.version}
+                            </span>
+                          )}
+                          {isCurrent && (
+                            <span className="inline-flex items-center px-1.5 py-0.2 rounded-full bg-[#f59e0b]/20 text-[9px] font-mono text-[#ffc174] border border-[#f59e0b]/30 shrink-0 font-medium">
+                              Now
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Artist & Movie */}
+                        <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-[#a08e7a] font-sans truncate mt-0.5">
+                          <span className="truncate text-[#d8c3ad]/90 font-medium">
+                            {track.artist}
+                          </span>
+                          {track.movie && <span>•</span>}
+                          {track.movie && (
+                            <span className="text-[#a08e7a] truncate">
+                              {track.movie}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Rich Metadata Badges: #042 • 2025 • Hindi */}
+                        <div className="flex items-center gap-1.5 text-[9.5px] font-mono text-[#a08e7a]/70 mt-0.5">
+                          <span>#{orderFormatted}</span>
+                          <span>•</span>
+                          <span>{track.year}</span>
+                          <span>•</span>
+                          <span className="text-[#d8c3ad]/80">{track.language}</span>
+                        </div>
+                      </div>
+
+                      {/* Right Info: Duration & Status */}
+                      <div className="flex items-center gap-2 flex-shrink-0 pr-1">
+                        {isCurrent ? (
+                          <span className="w-5 h-5 rounded-full bg-[#f59e0b]/20 border border-[#f59e0b]/40 flex items-center justify-center text-[#ffc174]">
+                            {isPlaying ? (
+                              <Volume2 className="w-3 h-3 animate-pulse" />
+                            ) : (
+                              <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
+                            )}
+                          </span>
+                        ) : (
+                          <span className="w-5 h-5 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-80 text-[#d8c3ad] transition-opacity">
+                            <Play className="w-3 h-3 fill-current ml-0.5" />
+                          </span>
+                        )}
+
+                        <span className="font-mono text-[10px] sm:text-xs text-[#a08e7a] tabular-nums tracking-wide">
+                          {formatTime(track.duration)}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })
+              )}
+            </div>
           </div>
         </div>
 
         {/* Modal Bottom Bar */}
-        <div className="px-5 sm:px-6 py-2.5 border-t border-white/[0.06] bg-[#17130f]/90 flex items-center justify-between text-[11px] text-[#a08e7a] flex-shrink-0">
-          <div className="font-mono text-[10px] sm:text-[11px]">
-            {filteredTracks.length} tracks shown
+        <div className="px-5 sm:px-6 py-2 border-t border-white/[0.06] bg-[#17130f]/95 flex items-center justify-between text-[10.5px] text-[#a08e7a] flex-shrink-0">
+          <div className="font-mono">
+            {filteredTracks.length} of {TRACKS.length} tracks shown
           </div>
-          <div className="text-[10px] sm:text-[11px] font-sans">
+          <div className="font-sans">
             Press <kbd className="px-1.5 py-0.5 bg-white/[0.08] rounded text-[#d8c3ad] font-mono text-[9.5px]">ESC</kbd> to close
           </div>
         </div>
       </motion.div>
     </div>
   );
+
+  // Helper renderer for desktop sidebar items
+  function renderSidebarCategory(cat: CategoryDef) {
+    const isSelected = selectedCategoryId === cat.id;
+    const isCurrentlyPlayingCat = queueContext === cat.label;
+    const count = categoryCounts[cat.id] || 0;
+
+    return (
+      <div
+        key={cat.id}
+        onClick={() => setSelectedCategoryId(cat.id)}
+        className={`group w-full text-left px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all flex items-center justify-between cursor-pointer ${
+          isSelected
+            ? 'bg-[#f59e0b]/18 text-[#ffc174] font-semibold border-l-2 border-[#f59e0b] shadow-[0_0_10px_rgba(245,158,11,0.12)]'
+            : 'text-[#d8c3ad]/75 hover:text-[#eae1da] hover:bg-white/[0.03]'
+        }`}
+      >
+        <span className="truncate pr-1">{cat.label}</span>
+        <div className="flex items-center gap-1.5 flex-shrink-0">
+          <span
+            className={`text-[10px] font-mono px-1.5 py-0.5 rounded-md ${
+              isSelected ? 'bg-[#f59e0b]/30 text-[#ffc174]' : 'bg-black/40 text-[#a08e7a]'
+            }`}
+          >
+            {count}
+          </span>
+          <button
+            type="button"
+            onClick={(e) => handlePlayCategory(cat, e)}
+            title={`Play ${cat.label} shuffled`}
+            aria-label={`Play ${cat.label} category`}
+            className={`w-5 h-5 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+              isCurrentlyPlayingCat
+                ? 'bg-[#f59e0b] text-black shadow-[0_0_8px_rgba(245,158,11,0.4)]'
+                : 'opacity-0 group-hover:opacity-100 hover:bg-[#f59e0b]/30 text-[#ffc174] bg-white/[0.06]'
+            }`}
+          >
+            {isCurrentlyPlayingCat && isPlaying ? (
+              <Volume2 className="w-2.5 h-2.5 animate-pulse" />
+            ) : (
+              <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
+            )}
+          </button>
+        </div>
+      </div>
+    );
+  }
 };
