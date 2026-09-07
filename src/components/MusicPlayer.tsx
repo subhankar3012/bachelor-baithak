@@ -124,6 +124,13 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
   const effectiveVolume = isMuted ? 0 : volume;
   const progressPercent = duration > 0 ? Math.min(100, Math.max(0, (currentTime / duration) * 100)) : 0;
 
+  // Permanent canonical library number (e.g. 42 -> "042")
+  const permanentNumber = currentTrack?.order != null
+    ? String(currentTrack.order).padStart(3, '0')
+    : String((currentTrackIndex ?? 0) + 1).padStart(3, '0');
+  const currentQueuePos = queuePosition || (currentTrackIndex + 1);
+  const currentQueueTotal = queueTotal || totalTracks;
+
   // Track progress interaction
   const handleProgressInteraction = useCallback(
     (clientX: number, isDragging = false) => {
@@ -559,15 +566,21 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
             •
           </span>
 
-          {/* Dynamic Queue Position Counter (e.g. 5 / 20 or 10 / 204) */}
+          {/* Dynamic Permanent Library # and Queue Position Counter (e.g. #042 · 5/20) */}
           <button
             onClick={onOpenPlaylist}
             type="button"
-            title={`Queue ${queuePosition || (currentTrackIndex + 1)} of ${queueTotal || totalTracks} [${queueContext || 'All Songs'}] (Track #${currentTrack.order || (currentTrackIndex + 1)}) — click to browse playlist library`}
-            aria-label={`Queue position ${queuePosition || (currentTrackIndex + 1)} of ${queueTotal || totalTracks}`}
-            className="inline-flex items-center font-mono text-[9px] sm:text-[10px] text-[#f59e0b]/90 hover:text-[#ffc174] pl-1.5 border-l border-[#534434]/60 tracking-wider whitespace-nowrap tabular-nums flex-shrink-0 font-medium transition-colors cursor-pointer order-4 sm:order-4"
+            title={`Song #${permanentNumber} in library • Position ${currentQueuePos} of ${currentQueueTotal} in [${queueContext || 'All Songs'}] queue — click to browse playlist library`}
+            aria-label={`Permanent library song number #${permanentNumber}, queue position ${currentQueuePos} of ${currentQueueTotal}`}
+            className="inline-flex items-center gap-1 sm:gap-1.5 font-mono text-[9px] sm:text-[10px] pl-1.5 sm:pl-2 border-l border-[#534434]/60 tracking-wider whitespace-nowrap tabular-nums flex-shrink-0 transition-colors cursor-pointer order-4 sm:order-4 group/pos"
           >
-            {queuePosition || (currentTrackIndex + 1)} / {queueTotal || totalTracks}
+            <span className="text-[#ffc174] font-semibold tracking-normal group-hover/pos:text-[#f59e0b] transition-colors">
+              #{permanentNumber}
+            </span>
+            <span className="text-[#534434] select-none">·</span>
+            <span className="text-[#a08e7a] group-hover/pos:text-[#d8c3ad] font-medium transition-colors">
+              {currentQueuePos}/{currentQueueTotal}
+            </span>
           </button>
         </div>
       </div>

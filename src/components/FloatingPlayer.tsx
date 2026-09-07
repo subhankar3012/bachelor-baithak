@@ -17,6 +17,10 @@ function formatTime(seconds: number): string {
 export const FloatingPlayer: React.FC = () => {
   const {
     currentTrack,
+    currentTrackIndex,
+    queuePosition,
+    queueTotal,
+    totalTracks,
     isPlaying,
     currentTime,
     duration,
@@ -41,6 +45,13 @@ export const FloatingPlayer: React.FC = () => {
   const isDraggingRef = useRef(false);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const volumeContainerRef = useRef<HTMLDivElement>(null);
+
+  // Permanent canonical library number (e.g. 42 -> "042")
+  const permanentNumber = currentTrack?.order != null
+    ? String(currentTrack.order).padStart(3, '0')
+    : String((currentTrackIndex ?? 0) + 1).padStart(3, '0');
+  const currentQueuePos = queuePosition || (currentTrackIndex + 1);
+  const currentQueueTotal = queueTotal || totalTracks;
 
   // Floating Player is strictly desktop only (breakpoint 768px)
   const [isDesktop, setIsDesktop] = useState(
@@ -292,6 +303,11 @@ export const FloatingPlayer: React.FC = () => {
 
           <div className="flex justify-between items-center px-0.5 text-[9.5px] font-mono text-[#a08e7a] tabular-nums">
             <span>{formatTime(currentTime)}</span>
+            <span className="inline-flex items-center gap-1 font-medium">
+              <span className="text-[#ffc174] font-semibold">#{permanentNumber}</span>
+              <span className="text-[#534434] select-none">·</span>
+              <span className="text-[#a08e7a]">{currentQueuePos}/{currentQueueTotal}</span>
+            </span>
             <span>{formatTime(duration)}</span>
           </div>
         </div>
