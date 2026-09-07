@@ -19,7 +19,7 @@ export interface Track {
 /**
  * Canonical Bachelor Baithak Multi-Lingual Music Library with Rich Metadata
  * Deterministic sequence 001 -> 204
- * Covers served statically from /covers/ (when available) or /assets/room-desktop.webp
+ * 100% of covers stored locally in /covers/ (verified authentic artwork)
  * Audio served statically from /music/
  */
 export const TRACKS: Track[] = [
@@ -417,11 +417,11 @@ export const TRACKS: Track[] = [
     "language": "Telugu",
     "rank": 25,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/025-inkem-inkem-inkem-kaavaale.webp",
     "src": "/music/025-inkem-inkem-inkem-kaavaale.mp3",
     "duration": 267,
     "album": "Geetha Govindam (2018)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/025-inkem-inkem-inkem-kaavaale.webp"
   },
   {
     "id": "bb-026",
@@ -577,11 +577,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 35,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/035-tum-kya-mile.webp",
     "src": "/music/035-tum-kya-mile.mp3",
     "duration": 278,
     "album": "Rocky Aur Rani Kii Prem Kahaani (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/035-tum-kya-mile.webp"
   },
   {
     "id": "bb-036",
@@ -689,11 +689,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 42,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/042-makhna.webp",
     "src": "/music/042-makhna.mp3",
     "duration": 194,
     "album": "Drive (2019)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/042-makhna.webp"
   },
   {
     "id": "bb-043",
@@ -1057,11 +1057,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 65,
     "version": "Remix",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/065-kalyani-remix.webp",
     "src": "/music/065-kalyani-remix.mp3",
     "duration": 287,
     "album": "Single (2026)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/065-kalyani-remix.webp"
   },
   {
     "id": "bb-066",
@@ -1073,11 +1073,11 @@ export const TRACKS: Track[] = [
     "language": "Telugu",
     "rank": 66,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/066-oo-antava-oo-oo-antava.webp",
     "src": "/music/066-oo-antava-oo-oo-antava.mp3",
     "duration": 229,
     "album": "Pushpa: The Rise (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/066-oo-antava-oo-oo-antava.webp"
   },
   {
     "id": "bb-067",
@@ -1089,11 +1089,11 @@ export const TRACKS: Track[] = [
     "language": "Telugu",
     "rank": 67,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/067-saami-saami.webp",
     "src": "/music/067-saami-saami.mp3",
     "duration": 229,
     "album": "Pushpa: The Rise (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/067-saami-saami.webp"
   },
   {
     "id": "bb-068",
@@ -1105,11 +1105,11 @@ export const TRACKS: Track[] = [
     "language": "Telugu",
     "rank": 68,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/068-srivalli.webp",
     "src": "/music/068-srivalli.mp3",
     "duration": 224,
     "album": "Pushpa: The Rise (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/068-srivalli.webp"
   },
   {
     "id": "bb-069",
@@ -1121,11 +1121,11 @@ export const TRACKS: Track[] = [
     "language": "Telugu",
     "rank": 69,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/069-bullet-song.webp",
     "src": "/music/069-bullet-song.mp3",
     "duration": 237,
     "album": "The Warriorr (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/069-bullet-song.webp"
   },
   {
     "id": "bb-070",
@@ -1137,11 +1137,11 @@ export const TRACKS: Track[] = [
     "language": "Telugu",
     "rank": 70,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/070-dosti.webp",
     "src": "/music/070-dosti.mp3",
     "duration": 305,
     "album": "RRR (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/070-dosti.webp"
   },
   {
     "id": "bb-071",
@@ -1153,11 +1153,11 @@ export const TRACKS: Track[] = [
     "language": "Telugu",
     "rank": 71,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/071-komuram-bheemudo.webp",
     "src": "/music/071-komuram-bheemudo.mp3",
     "duration": 254,
     "album": "RRR (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/071-komuram-bheemudo.webp"
   },
   {
     "id": "bb-072",
@@ -1169,11 +1169,11 @@ export const TRACKS: Track[] = [
     "language": "Telugu",
     "rank": 72,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/072-naatu-naatu.webp",
     "src": "/music/072-naatu-naatu.mp3",
     "duration": 214,
     "album": "RRR (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/072-naatu-naatu.webp"
   },
   {
     "id": "bb-073",
@@ -1185,11 +1185,11 @@ export const TRACKS: Track[] = [
     "language": "Telugu",
     "rank": 73,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/073-aradhya.webp",
     "src": "/music/073-aradhya.mp3",
     "duration": 295,
     "album": "Kushi (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/073-aradhya.webp"
   },
   {
     "id": "bb-074",
@@ -1201,11 +1201,11 @@ export const TRACKS: Track[] = [
     "language": "Telugu",
     "rank": 74,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/074-gundellonaa.webp",
     "src": "/music/074-gundellonaa.mp3",
     "duration": 211,
     "album": "Ori Devuda (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/074-gundellonaa.webp"
   },
   {
     "id": "bb-075",
@@ -1217,11 +1217,11 @@ export const TRACKS: Track[] = [
     "language": "Telugu",
     "rank": 75,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/075-kushi-title-song.webp",
     "src": "/music/075-kushi-title-song.mp3",
     "duration": 224,
     "album": "Kushi (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/075-kushi-title-song.webp"
   },
   {
     "id": "bb-076",
@@ -1233,11 +1233,11 @@ export const TRACKS: Track[] = [
     "language": "Telugu",
     "rank": 76,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/076-na-roja-nuvve.webp",
     "src": "/music/076-na-roja-nuvve.mp3",
     "duration": 258,
     "album": "Kushi (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/076-na-roja-nuvve.webp"
   },
   {
     "id": "bb-077",
@@ -1249,11 +1249,11 @@ export const TRACKS: Track[] = [
     "language": "Telugu",
     "rank": 77,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/077-pulsar-bike.webp",
     "src": "/music/077-pulsar-bike.mp3",
     "duration": 171,
     "album": "Viral / regional circulation (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/077-pulsar-bike.webp"
   },
   {
     "id": "bb-078",
@@ -1265,11 +1265,11 @@ export const TRACKS: Track[] = [
     "language": "Telugu",
     "rank": 78,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/078-ayudha-pooja.webp",
     "src": "/music/078-ayudha-pooja.mp3",
     "duration": 174,
     "album": "Devara: Part 1 (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/078-ayudha-pooja.webp"
   },
   {
     "id": "bb-079",
@@ -1281,11 +1281,11 @@ export const TRACKS: Track[] = [
     "language": "Telugu",
     "rank": 79,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/079-fear-song.webp",
     "src": "/music/079-fear-song.mp3",
     "duration": 197,
     "album": "Devara: Part 1 (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/079-fear-song.webp"
   },
   {
     "id": "bb-080",
@@ -1297,11 +1297,11 @@ export const TRACKS: Track[] = [
     "language": "Telugu",
     "rank": 80,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/080-kissik.webp",
     "src": "/music/080-kissik.mp3",
     "duration": 252,
     "album": "Pushpa 2: The Rule (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/080-kissik.webp"
   },
   {
     "id": "bb-081",
@@ -1313,11 +1313,11 @@ export const TRACKS: Track[] = [
     "language": "Telugu",
     "rank": 81,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/081-pushpa-pushpa.webp",
     "src": "/music/081-pushpa-pushpa.mp3",
     "duration": 256,
     "album": "Pushpa 2: The Rule (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/081-pushpa-pushpa.webp"
   },
   {
     "id": "bb-082",
@@ -1329,11 +1329,11 @@ export const TRACKS: Track[] = [
     "language": "Telugu",
     "rank": 82,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/082-sooseki.webp",
     "src": "/music/082-sooseki.mp3",
     "duration": 265,
     "album": "Pushpa 2: The Rule (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/082-sooseki.webp"
   },
   {
     "id": "bb-083",
@@ -1345,11 +1345,11 @@ export const TRACKS: Track[] = [
     "language": "Tamil",
     "rank": 83,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/083-chellamma.webp",
     "src": "/music/083-chellamma.mp3",
     "duration": 236,
     "album": "Doctor (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/083-chellamma.webp"
   },
   {
     "id": "bb-084",
@@ -1361,11 +1361,11 @@ export const TRACKS: Track[] = [
     "language": "Tamil",
     "rank": 84,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/084-enjoy-enjaami.webp",
     "src": "/music/084-enjoy-enjaami.mp3",
     "duration": 280,
     "album": "Single (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/084-enjoy-enjaami.webp"
   },
   {
     "id": "bb-085",
@@ -1377,11 +1377,11 @@ export const TRACKS: Track[] = [
     "language": "Tamil",
     "rank": 85,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/085-kutti-story.webp",
     "src": "/music/085-kutti-story.mp3",
     "duration": 299,
     "album": "Master (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/085-kutti-story.webp"
   },
   {
     "id": "bb-086",
@@ -1393,11 +1393,11 @@ export const TRACKS: Track[] = [
     "language": "Tamil",
     "rank": 86,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/086-vaathi-coming.webp",
     "src": "/music/086-vaathi-coming.mp3",
     "duration": 234,
     "album": "Master (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/086-vaathi-coming.webp"
   },
   {
     "id": "bb-087",
@@ -1409,11 +1409,11 @@ export const TRACKS: Track[] = [
     "language": "Tamil",
     "rank": 87,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/087-mallipoo.webp",
     "src": "/music/087-mallipoo.mp3",
     "duration": 257,
     "album": "Vendhu Thanindhathu Kaadu (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/087-mallipoo.webp"
   },
   {
     "id": "bb-088",
@@ -1425,11 +1425,11 @@ export const TRACKS: Track[] = [
     "language": "Tamil",
     "rank": 88,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/088-megham-karukatha.webp",
     "src": "/music/088-megham-karukatha.mp3",
     "duration": 282,
     "album": "Thiruchitrambalam (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/088-megham-karukatha.webp"
   },
   {
     "id": "bb-089",
@@ -1441,11 +1441,11 @@ export const TRACKS: Track[] = [
     "language": "Tamil",
     "rank": 89,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/089-naan-pizhai.webp",
     "src": "/music/089-naan-pizhai.mp3",
     "duration": 244,
     "album": "Kaathuvaakula Rendu Kaadhal (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/089-naan-pizhai.webp"
   },
   {
     "id": "bb-090",
@@ -1457,11 +1457,11 @@ export const TRACKS: Track[] = [
     "language": "Tamil",
     "rank": 90,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/090-ranjithame.webp",
     "src": "/music/090-ranjithame.mp3",
     "duration": 287,
     "album": "Varisu (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/090-ranjithame.webp"
   },
   {
     "id": "bb-091",
@@ -1473,11 +1473,11 @@ export const TRACKS: Track[] = [
     "language": "Tamil",
     "rank": 91,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/091-thee-thalapathy.webp",
     "src": "/music/091-thee-thalapathy.mp3",
     "duration": 255,
     "album": "Varisu (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/091-thee-thalapathy.webp"
   },
   {
     "id": "bb-092",
@@ -1489,11 +1489,11 @@ export const TRACKS: Track[] = [
     "language": "Tamil",
     "rank": 92,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/092-badass.webp",
     "src": "/music/092-badass.mp3",
     "duration": 236,
     "album": "Leo (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/092-badass.webp"
   },
   {
     "id": "bb-093",
@@ -1505,11 +1505,11 @@ export const TRACKS: Track[] = [
     "language": "Tamil",
     "rank": 93,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/093-hukum.webp",
     "src": "/music/093-hukum.mp3",
     "duration": 208,
     "album": "Jailer (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/093-hukum.webp"
   },
   {
     "id": "bb-094",
@@ -1521,11 +1521,11 @@ export const TRACKS: Track[] = [
     "language": "Tamil",
     "rank": 94,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/094-naa-ready.webp",
     "src": "/music/094-naa-ready.mp3",
     "duration": 256,
     "album": "Leo (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/094-naa-ready.webp"
   },
   {
     "id": "bb-095",
@@ -1537,11 +1537,11 @@ export const TRACKS: Track[] = [
     "language": "Tamil",
     "rank": 95,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/095-achacho.webp",
     "src": "/music/095-achacho.mp3",
     "duration": 192,
     "album": "Aranmanai 4 (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/095-achacho.webp"
   },
   {
     "id": "bb-096",
@@ -1553,11 +1553,11 @@ export const TRACKS: Track[] = [
     "language": "Tamil",
     "rank": 96,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/096-katchi-sera.webp",
     "src": "/music/096-katchi-sera.mp3",
     "duration": 185,
     "album": "Single (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/096-katchi-sera.webp"
   },
   {
     "id": "bb-097",
@@ -1569,11 +1569,11 @@ export const TRACKS: Track[] = [
     "language": "Tamil",
     "rank": 97,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/097-manasilaayo.webp",
     "src": "/music/097-manasilaayo.mp3",
     "duration": 363,
     "album": "Vettaiyan (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/097-manasilaayo.webp"
   },
   {
     "id": "bb-098",
@@ -1585,11 +1585,11 @@ export const TRACKS: Track[] = [
     "language": "Tamil",
     "rank": 98,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/098-water-packet.webp",
     "src": "/music/098-water-packet.mp3",
     "duration": 246,
     "album": "Raayan (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/098-water-packet.webp"
   },
   {
     "id": "bb-099",
@@ -1601,11 +1601,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 99,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/099-ferichi-faguna.webp",
     "src": "/music/099-ferichi-faguna.mp3",
     "duration": 453,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/099-ferichi-faguna.webp"
   },
   {
     "id": "bb-100",
@@ -1617,11 +1617,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 100,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/100-prema-mo-jae-sari.webp",
     "src": "/music/100-prema-mo-jae-sari.mp3",
     "duration": 339,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/100-prema-mo-jae-sari.webp"
   },
   {
     "id": "bb-101",
@@ -1633,11 +1633,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 101,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/101-to-aakhi-mo-aaina.webp",
     "src": "/music/101-to-aakhi-mo-aaina.mp3",
     "duration": 353,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/101-to-aakhi-mo-aaina.webp"
   },
   {
     "id": "bb-102",
@@ -1649,11 +1649,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 102,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/102-tu-mora-janu-mun.webp",
     "src": "/music/102-tu-mora-janu-mun.mp3",
     "duration": 283,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/102-tu-mora-janu-mun.webp"
   },
   {
     "id": "bb-103",
@@ -1665,11 +1665,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 103,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/103-mun-to-pain.webp",
     "src": "/music/103-mun-to-pain.mp3",
     "duration": 265,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/103-mun-to-pain.webp"
   },
   {
     "id": "bb-104",
@@ -1681,11 +1681,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 104,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/104-tora-mora-prema-kahani.webp",
     "src": "/music/104-tora-mora-prema-kahani.mp3",
     "duration": 218,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/104-tora-mora-prema-kahani.webp"
   },
   {
     "id": "bb-105",
@@ -1697,11 +1697,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 105,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/105-a-rupabati.webp",
     "src": "/music/105-a-rupabati.mp3",
     "duration": 225,
     "album": "Love in London (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/105-a-rupabati.webp"
   },
   {
     "id": "bb-106",
@@ -1713,11 +1713,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 106,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/106-dhulia-janda.webp",
     "src": "/music/106-dhulia-janda.mp3",
     "duration": 299,
     "album": "Malyagiri (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/106-dhulia-janda.webp"
   },
   {
     "id": "bb-107",
@@ -1729,11 +1729,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 107,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/107-jhalamala.webp",
     "src": "/music/107-jhalamala.mp3",
     "duration": 232,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/107-jhalamala.webp"
   },
   {
     "id": "bb-108",
@@ -1745,11 +1745,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 108,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/108-rasia.webp",
     "src": "/music/108-rasia.mp3",
     "duration": 388,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/108-rasia.webp"
   },
   {
     "id": "bb-109",
@@ -1761,11 +1761,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 109,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/109-chameli-hai-hai-2-0.webp",
     "src": "/music/109-chameli-hai-hai-2-0.mp3",
     "duration": 242,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/109-chameli-hai-hai-2-0.webp"
   },
   {
     "id": "bb-110",
@@ -1777,11 +1777,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 110,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/110-chiring-chiring.webp",
     "src": "/music/110-chiring-chiring.mp3",
     "duration": 284,
     "album": "Karma (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/110-chiring-chiring.webp"
   },
   {
     "id": "bb-111",
@@ -1793,11 +1793,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 111,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/111-guri-aa-re.webp",
     "src": "/music/111-guri-aa-re.mp3",
     "duration": 217,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/111-guri-aa-re.webp"
   },
   {
     "id": "bb-112",
@@ -1809,11 +1809,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 112,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/112-kana-hela-re.webp",
     "src": "/music/112-kana-hela-re.mp3",
     "duration": 274,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/112-kana-hela-re.webp"
   },
   {
     "id": "bb-113",
@@ -1825,11 +1825,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 113,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/113-krushnachuda-rangara-nali-odhani.webp",
     "src": "/music/113-krushnachuda-rangara-nali-odhani.mp3",
     "duration": 256,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/113-krushnachuda-rangara-nali-odhani.webp"
   },
   {
     "id": "bb-114",
@@ -1841,11 +1841,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 114,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/114-lal-taha-taha.webp",
     "src": "/music/114-lal-taha-taha.mp3",
     "duration": 277,
     "album": "Pabar (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/114-lal-taha-taha.webp"
   },
   {
     "id": "bb-115",
@@ -1857,11 +1857,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 115,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/115-mahua-pani-saturi-tanka-aatheni.webp",
     "src": "/music/115-mahua-pani-saturi-tanka-aatheni.mp3",
     "duration": 329,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/115-mahua-pani-saturi-tanka-aatheni.webp"
   },
   {
     "id": "bb-116",
@@ -1873,11 +1873,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 116,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/116-mana-sikuli.webp",
     "src": "/music/116-mana-sikuli.mp3",
     "duration": 518,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/116-mana-sikuli.webp"
   },
   {
     "id": "bb-117",
@@ -1889,11 +1889,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 117,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/117-abhimana.webp",
     "src": "/music/117-abhimana.mp3",
     "duration": 250,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/117-abhimana.webp"
   },
   {
     "id": "bb-118",
@@ -1905,11 +1905,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 118,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/118-bhijei-dei-jaa-2-0.webp",
     "src": "/music/118-bhijei-dei-jaa-2-0.mp3",
     "duration": 390,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/118-bhijei-dei-jaa-2-0.webp"
   },
   {
     "id": "bb-119",
@@ -1921,11 +1921,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 119,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/119-chhi-chhi-chhi-re-nani.webp",
     "src": "/music/119-chhi-chhi-chhi-re-nani.mp3",
     "duration": 261,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/119-chhi-chhi-chhi-re-nani.webp"
   },
   {
     "id": "bb-120",
@@ -1937,11 +1937,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 120,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/120-dekha-hela-to-sathire-gaon-melare.webp",
     "src": "/music/120-dekha-hela-to-sathire-gaon-melare.mp3",
     "duration": 438,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/120-dekha-hela-to-sathire-gaon-melare.webp"
   },
   {
     "id": "bb-121",
@@ -1953,11 +1953,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 121,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/121-dungu-thili.webp",
     "src": "/music/121-dungu-thili.mp3",
     "duration": 269,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/121-dungu-thili.webp"
   },
   {
     "id": "bb-122",
@@ -1969,11 +1969,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 122,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/122-kaha-re-kaha-re.webp",
     "src": "/music/122-kaha-re-kaha-re.mp3",
     "duration": 426,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/122-kaha-re-kaha-re.webp"
   },
   {
     "id": "bb-123",
@@ -1985,11 +1985,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 123,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/123-kanji-torani.webp",
     "src": "/music/123-kanji-torani.mp3",
     "duration": 316,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/123-kanji-torani.webp"
   },
   {
     "id": "bb-124",
@@ -2001,11 +2001,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 124,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/124-laguchi-bodhe-hei-gala.webp",
     "src": "/music/124-laguchi-bodhe-hei-gala.mp3",
     "duration": 837,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/124-laguchi-bodhe-hei-gala.webp"
   },
   {
     "id": "bb-125",
@@ -2017,11 +2017,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 125,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/125-oda-lage.webp",
     "src": "/music/125-oda-lage.mp3",
     "duration": 241,
     "album": "Bou Buttu Bhuta (2025)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/125-oda-lage.webp"
   },
   {
     "id": "bb-126",
@@ -2033,11 +2033,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 126,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/126-othare-to-naa.webp",
     "src": "/music/126-othare-to-naa.mp3",
     "duration": 388,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/126-othare-to-naa.webp"
   },
   {
     "id": "bb-127",
@@ -2049,11 +2049,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 127,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/127-raja-pabana.webp",
     "src": "/music/127-raja-pabana.mp3",
     "duration": 297,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/127-raja-pabana.webp"
   },
   {
     "id": "bb-128",
@@ -2065,11 +2065,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 128,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/128-rasagola.webp",
     "src": "/music/128-rasagola.mp3",
     "duration": 244,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/128-rasagola.webp"
   },
   {
     "id": "bb-129",
@@ -2081,11 +2081,11 @@ export const TRACKS: Track[] = [
     "language": "Odia",
     "rank": 129,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/129-rasia-maguchi-gela.webp",
     "src": "/music/129-rasia-maguchi-gela.mp3",
     "duration": 307,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/129-rasia-maguchi-gela.webp"
   },
   {
     "id": "bb-130",
@@ -2097,11 +2097,11 @@ export const TRACKS: Track[] = [
     "language": "Malayalam",
     "rank": 130,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/130-darshana.webp",
     "src": "/music/130-darshana.mp3",
     "duration": 291,
     "album": "Hridayam (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/130-darshana.webp"
   },
   {
     "id": "bb-131",
@@ -2113,11 +2113,11 @@ export const TRACKS: Track[] = [
     "language": "Malayalam",
     "rank": 131,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/131-onakka-munthiri.webp",
     "src": "/music/131-onakka-munthiri.mp3",
     "duration": 135,
     "album": "Hridayam (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/131-onakka-munthiri.webp"
   },
   {
     "id": "bb-132",
@@ -2129,11 +2129,11 @@ export const TRACKS: Track[] = [
     "language": "Malayalam",
     "rank": 132,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/132-puthiyoru-lokam.webp",
     "src": "/music/132-puthiyoru-lokam.mp3",
     "duration": 202,
     "album": "Hridayam (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/132-puthiyoru-lokam.webp"
   },
   {
     "id": "bb-133",
@@ -2145,11 +2145,11 @@ export const TRACKS: Track[] = [
     "language": "Malayalam",
     "rank": 133,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/133-parayuvaan.webp",
     "src": "/music/133-parayuvaan.mp3",
     "duration": 208,
     "album": "Ishq (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/133-parayuvaan.webp"
   },
   {
     "id": "bb-134",
@@ -2161,11 +2161,11 @@ export const TRACKS: Track[] = [
     "language": "Malayalam",
     "rank": 134,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/134-kalapakkaara.webp",
     "src": "/music/134-kalapakkaara.mp3",
     "duration": 251,
     "album": "King of Kotha (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/134-kalapakkaara.webp"
   },
   {
     "id": "bb-135",
@@ -2177,11 +2177,11 @@ export const TRACKS: Track[] = [
     "language": "Malayalam",
     "rank": 135,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/135-galatta.webp",
     "src": "/music/135-galatta.mp3",
     "duration": 148,
     "album": "Aavesham (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/135-galatta.webp"
   },
   {
     "id": "bb-136",
@@ -2193,11 +2193,11 @@ export const TRACKS: Track[] = [
     "language": "Malayalam",
     "rank": 136,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/136-kuthanthram.webp",
     "src": "/music/136-kuthanthram.mp3",
     "duration": 127,
     "album": "Aavesham (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/136-kuthanthram.webp"
   },
   {
     "id": "bb-137",
@@ -2209,11 +2209,11 @@ export const TRACKS: Track[] = [
     "language": "Kannada",
     "rank": 137,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/137-ra-ra-rakkamma.webp",
     "src": "/music/137-ra-ra-rakkamma.mp3",
     "duration": 218,
     "album": "Vikrant Rona (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/137-ra-ra-rakkamma.webp"
   },
   {
     "id": "bb-138",
@@ -2225,11 +2225,11 @@ export const TRACKS: Track[] = [
     "language": "Kannada",
     "rank": 138,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/138-singara-siriye.webp",
     "src": "/music/138-singara-siriye.mp3",
     "duration": 282,
     "album": "Kantara (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/138-singara-siriye.webp"
   },
   {
     "id": "bb-139",
@@ -2241,11 +2241,11 @@ export const TRACKS: Track[] = [
     "language": "Kannada",
     "rank": 139,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/139-varaha-roopam.webp",
     "src": "/music/139-varaha-roopam.mp3",
     "duration": 271,
     "album": "Kantara (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/139-varaha-roopam.webp"
   },
   {
     "id": "bb-140",
@@ -2257,11 +2257,11 @@ export const TRACKS: Track[] = [
     "language": "Kannada",
     "rank": 140,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/140-sapta-sagaradaache-ello.webp",
     "src": "/music/140-sapta-sagaradaache-ello.mp3",
     "duration": 168,
     "album": "Sapta Sagaradaache Ello (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/140-sapta-sagaradaache-ello.webp"
   },
   {
     "id": "bb-141",
@@ -2273,11 +2273,11 @@ export const TRACKS: Track[] = [
     "language": "Kannada",
     "rank": 141,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/141-dwapara.webp",
     "src": "/music/141-dwapara.mp3",
     "duration": 298,
     "album": "Krishnam Pranaya Sakhi (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/141-dwapara.webp"
   },
   {
     "id": "bb-142",
@@ -2289,59 +2289,59 @@ export const TRACKS: Track[] = [
     "language": "Kannada",
     "rank": 142,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/142-sojugada-sooju-mallige.webp",
     "src": "/music/142-sojugada-sooju-mallige.mp3",
     "duration": 364,
     "album": "Kannada folk (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/142-sojugada-sooju-mallige.webp"
   },
   {
     "id": "bb-143",
     "order": 143,
     "title": "Dil Dooba (Dil Le Le Dil De De)",
-    "movie": "Single",
+    "movie": "Khakee",
     "artist": "Sonu Nigam, Alka Yagnik",
-    "year": "2024",
+    "year": "2004",
     "language": "Hindi",
     "rank": 143,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/143-dil-dooba.webp",
     "src": "/music/143-dil-dooba-dil-le-le-dil-de-de.mp3",
     "duration": 267,
-    "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "album": "Khakee (2004)",
+    "artwork": "/covers/143-dil-dooba.webp"
   },
   {
     "id": "bb-144",
     "order": 144,
     "title": "Dil Dooba",
-    "movie": "Single",
+    "movie": "Khakee",
     "artist": "Sonu Nigam, Shreya Ghoshal",
-    "year": "2024",
+    "year": "2004",
     "language": "Hindi",
     "rank": 144,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/144-dil-dooba.webp",
     "src": "/music/144-dil-dooba.mp3",
     "duration": 291,
-    "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "album": "Khakee (2004)",
+    "artwork": "/covers/144-dil-dooba.webp"
   },
   {
     "id": "bb-145",
     "order": 145,
     "title": "Beedi Jalaile",
-    "movie": "Single",
+    "movie": "Omkara",
     "artist": "Sunidhi Chauhan, Sukhwinder Singh",
-    "year": "2024",
+    "year": "2006",
     "language": "Hindi",
     "rank": 145,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/145-beedi-jalaile.webp",
     "src": "/music/145-beedi-jalaile.mp3",
     "duration": 348,
-    "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "album": "Omkara (2006)",
+    "artwork": "/covers/145-beedi-jalaile.webp"
   },
   {
     "id": "bb-146",
@@ -2353,11 +2353,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 146,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/146-udd-gaye.webp",
     "src": "/music/146-udd-gaye.mp3",
     "duration": 180,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/146-udd-gaye.webp"
   },
   {
     "id": "bb-147",
@@ -2369,11 +2369,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 147,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/147-liggi.webp",
     "src": "/music/147-liggi.mp3",
     "duration": 181,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/147-liggi.webp"
   },
   {
     "id": "bb-148",
@@ -2385,11 +2385,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 148,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/148-sage.webp",
     "src": "/music/148-sage.mp3",
     "duration": 244,
     "album": "Single",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/148-sage.webp"
   },
   {
     "id": "bb-149",
@@ -2401,11 +2401,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 149,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/149-aabaad-barbaad.webp",
     "src": "/music/149-aabaad-barbaad.mp3",
     "duration": 323,
     "album": "Ludo (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/149-aabaad-barbaad.webp"
   },
   {
     "id": "bb-150",
@@ -2417,11 +2417,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 150,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/150-baarish-ki-jaaye.webp",
     "src": "/music/150-baarish-ki-jaaye.mp3",
     "duration": 251,
     "album": "Single (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/150-baarish-ki-jaaye.webp"
   },
   {
     "id": "bb-151",
@@ -2433,11 +2433,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 151,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/151-chaka-chak.webp",
     "src": "/music/151-chaka-chak.mp3",
     "duration": 271,
     "album": "Atrangi Re (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/151-chaka-chak.webp"
   },
   {
     "id": "bb-152",
@@ -2449,11 +2449,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 152,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/152-filhaal-2-mohabbat.webp",
     "src": "/music/152-filhaal-2-mohabbat.mp3",
     "duration": 325,
     "album": "Single (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/152-filhaal-2-mohabbat.webp"
   },
   {
     "id": "bb-153",
@@ -2465,11 +2465,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 153,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/153-is-qadar.webp",
     "src": "/music/153-is-qadar.mp3",
     "duration": 226,
     "album": "Single (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/153-is-qadar.webp"
   },
   {
     "id": "bb-154",
@@ -2481,11 +2481,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 154,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/154-jee-ni-karda.webp",
     "src": "/music/154-jee-ni-karda.mp3",
     "duration": 201,
     "album": "Shiddat (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/154-jee-ni-karda.webp"
   },
   {
     "id": "bb-155",
@@ -2497,11 +2497,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 155,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/155-jugnu.webp",
     "src": "/music/155-jugnu.mp3",
     "duration": 226,
     "album": "Single (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/155-jugnu.webp"
   },
   {
     "id": "bb-156",
@@ -2513,11 +2513,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 156,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/156-maanike-mage-hithe.webp",
     "src": "/music/156-maanike-mage-hithe.mp3",
     "duration": 138,
     "album": "Single (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/156-maanike-mage-hithe.webp"
   },
   {
     "id": "bb-157",
@@ -2529,11 +2529,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 157,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/157-meri-jaan.webp",
     "src": "/music/157-meri-jaan.mp3",
     "duration": 238,
     "album": "Gangubai Kathiawadi (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/157-meri-jaan.webp"
   },
   {
     "id": "bb-158",
@@ -2545,11 +2545,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 158,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/158-mujhe-pyaar-pyaar-hai.webp",
     "src": "/music/158-mujhe-pyaar-pyaar-hai.mp3",
     "duration": 298,
     "album": "Bhoot Police (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/158-mujhe-pyaar-pyaar-hai.webp"
   },
   {
     "id": "bb-159",
@@ -2561,11 +2561,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 159,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/159-paani-paani.webp",
     "src": "/music/159-paani-paani.mp3",
     "duration": 192,
     "album": "Single (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/159-paani-paani.webp"
   },
   {
     "id": "bb-160",
@@ -2577,11 +2577,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 160,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/160-param-sundari.webp",
     "src": "/music/160-param-sundari.mp3",
     "duration": 203,
     "album": "Mimi (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/160-param-sundari.webp"
   },
   {
     "id": "bb-161",
@@ -2593,11 +2593,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 161,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/161-raataan-lambiyan.webp",
     "src": "/music/161-raataan-lambiyan.mp3",
     "duration": 234,
     "album": "Shershaah (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/161-raataan-lambiyan.webp"
   },
   {
     "id": "bb-162",
@@ -2609,11 +2609,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 162,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/162-ranjha.webp",
     "src": "/music/162-ranjha.mp3",
     "duration": 193,
     "album": "Shershaah (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/162-ranjha.webp"
   },
   {
     "id": "bb-163",
@@ -2625,11 +2625,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 163,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/163-shor-machega.webp",
     "src": "/music/163-shor-machega.mp3",
     "duration": 219,
     "album": "Mumbai Saga (2021)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/163-shor-machega.webp"
   },
   {
     "id": "bb-164",
@@ -2641,11 +2641,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 164,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/164-dance-ka-bhoot.webp",
     "src": "/music/164-dance-ka-bhoot.mp3",
     "duration": 248,
     "album": "Brahmāstra (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/164-dance-ka-bhoot.webp"
   },
   {
     "id": "bb-165",
@@ -2657,11 +2657,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 165,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/165-deva-deva.webp",
     "src": "/music/165-deva-deva.mp3",
     "duration": 375,
     "album": "Brahmāstra (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/165-deva-deva.webp"
   },
   {
     "id": "bb-166",
@@ -2673,11 +2673,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 166,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/166-dholida.webp",
     "src": "/music/166-dholida.mp3",
     "duration": 167,
     "album": "Gangubai Kathiawadi (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/166-dholida.webp"
   },
   {
     "id": "bb-167",
@@ -2689,11 +2689,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 167,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/167-jehda-nasha.webp",
     "src": "/music/167-jehda-nasha.mp3",
     "duration": 234,
     "album": "An Action Hero (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/167-jehda-nasha.webp"
   },
   {
     "id": "bb-168",
@@ -2705,11 +2705,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 168,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/168-kesariya.webp",
     "src": "/music/168-kesariya.mp3",
     "duration": 268,
     "album": "Brahmāstra (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/168-kesariya.webp"
   },
   {
     "id": "bb-169",
@@ -2721,11 +2721,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 169,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/169-nacho-nacho.webp",
     "src": "/music/169-nacho-nacho.mp3",
     "duration": 275,
     "album": "RRR (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/169-nacho-nacho.webp"
   },
   {
     "id": "bb-170",
@@ -2737,11 +2737,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 170,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/170-rasiya.webp",
     "src": "/music/170-rasiya.mp3",
     "duration": 74,
     "album": "Brahmāstra (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/170-rasiya.webp"
   },
   {
     "id": "bb-171",
@@ -2753,11 +2753,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 171,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/171-the-punjaabban-song.webp",
     "src": "/music/171-the-punjaabban-song.mp3",
     "duration": 199,
     "album": "JugJugg Jeeyo (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/171-the-punjaabban-song.webp"
   },
   {
     "id": "bb-172",
@@ -2769,11 +2769,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 172,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/172-thumkeshwari.webp",
     "src": "/music/172-thumkeshwari.mp3",
     "duration": 163,
     "album": "Bhediya (2022)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/172-thumkeshwari.webp"
   },
   {
     "id": "bb-173",
@@ -2785,11 +2785,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 173,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/173-arjan-vailly.webp",
     "src": "/music/173-arjan-vailly.mp3",
     "duration": 182,
     "album": "Animal (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/173-arjan-vailly.webp"
   },
   {
     "id": "bb-174",
@@ -2801,11 +2801,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 174,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/174-besharam-rang.webp",
     "src": "/music/174-besharam-rang.mp3",
     "duration": 259,
     "album": "Pathaan (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/174-besharam-rang.webp"
   },
   {
     "id": "bb-175",
@@ -2817,11 +2817,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 175,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/175-husn.webp",
     "src": "/music/175-husn.mp3",
     "duration": 218,
     "album": "Single (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/175-husn.webp"
   },
   {
     "id": "bb-176",
@@ -2833,11 +2833,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 176,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/176-jhoome-jo-pathaan.webp",
     "src": "/music/176-jhoome-jo-pathaan.mp3",
     "duration": 203,
     "album": "Pathaan (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/176-jhoome-jo-pathaan.webp"
   },
   {
     "id": "bb-177",
@@ -2849,11 +2849,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 177,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/177-not-ramaiya-vastavaiya.webp",
     "src": "/music/177-not-ramaiya-vastavaiya.mp3",
     "duration": 203,
     "album": "Jawan (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/177-not-ramaiya-vastavaiya.webp"
   },
   {
     "id": "bb-178",
@@ -2865,11 +2865,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 178,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/178-o-bedardeya.webp",
     "src": "/music/178-o-bedardeya.mp3",
     "duration": 313,
     "album": "Tu Jhoothi Main Makkaar (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/178-o-bedardeya.webp"
   },
   {
     "id": "bb-179",
@@ -2881,11 +2881,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 179,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/179-pehle-bhi-main.webp",
     "src": "/music/179-pehle-bhi-main.mp3",
     "duration": 250,
     "album": "Animal (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/179-pehle-bhi-main.webp"
   },
   {
     "id": "bb-180",
@@ -2897,11 +2897,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 180,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/180-satranga.webp",
     "src": "/music/180-satranga.mp3",
     "duration": 302,
     "album": "Animal (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/180-satranga.webp"
   },
   {
     "id": "bb-181",
@@ -2913,11 +2913,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 181,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/181-what-jhumka.webp",
     "src": "/music/181-what-jhumka.mp3",
     "duration": 223,
     "album": "Rocky Aur Rani Kii Prem Kahaani (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/181-what-jhumka.webp"
   },
   {
     "id": "bb-182",
@@ -2929,11 +2929,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 182,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/182-zinda-banda.webp",
     "src": "/music/182-zinda-banda.mp3",
     "duration": 264,
     "album": "Jawan (2023)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/182-zinda-banda.webp"
   },
   {
     "id": "bb-183",
@@ -2945,11 +2945,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 183,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/183-aayi-nai.webp",
     "src": "/music/183-aayi-nai.mp3",
     "duration": 198,
     "album": "Stree 2 (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/183-aayi-nai.webp"
   },
   {
     "id": "bb-184",
@@ -2961,11 +2961,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 184,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/184-ishq-jaisa-kuch.webp",
     "src": "/music/184-ishq-jaisa-kuch.mp3",
     "duration": 194,
     "album": "Fighter (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/184-ishq-jaisa-kuch.webp"
   },
   {
     "id": "bb-185",
@@ -2977,11 +2977,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 185,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/185-laal-peeli-akhiyaan.webp",
     "src": "/music/185-laal-peeli-akhiyaan.mp3",
     "duration": 188,
     "album": "Teri Baaton Mein Aisa Uljha Jiya (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/185-laal-peeli-akhiyaan.webp"
   },
   {
     "id": "bb-186",
@@ -2993,11 +2993,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 186,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/186-naina.webp",
     "src": "/music/186-naina.mp3",
     "duration": 173,
     "album": "Crew (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/186-naina.webp"
   },
   {
     "id": "bb-187",
@@ -3009,11 +3009,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 187,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/187-soni-soni.webp",
     "src": "/music/187-soni-soni.mp3",
     "duration": 176,
     "album": "Ishq Vishk Rebound (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/187-soni-soni.webp"
   },
   {
     "id": "bb-188",
@@ -3025,11 +3025,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 188,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/188-tauba-tauba.webp",
     "src": "/music/188-tauba-tauba.mp3",
     "duration": 222,
     "album": "Bad Newz (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/188-tauba-tauba.webp"
   },
   {
     "id": "bb-189",
@@ -3041,11 +3041,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 189,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/189-ve-haaniyaan.webp",
     "src": "/music/189-ve-haaniyaan.mp3",
     "duration": 205,
     "album": "Single (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/189-ve-haaniyaan.webp"
   },
   {
     "id": "bb-190",
@@ -3057,11 +3057,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 190,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/190-yimmy-yimmy.webp",
     "src": "/music/190-yimmy-yimmy.mp3",
     "duration": 57,
     "album": "Single (2024)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/190-yimmy-yimmy.webp"
   },
   {
     "id": "bb-191",
@@ -3073,11 +3073,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 191,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/191-afsos.webp",
     "src": "/music/191-afsos.mp3",
     "duration": 192,
     "album": "Single (2025)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/191-afsos.webp"
   },
   {
     "id": "bb-192",
@@ -3089,11 +3089,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 192,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/192-barbaad.webp",
     "src": "/music/192-barbaad.mp3",
     "duration": 155,
     "album": "Saiyaara (2025)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/192-barbaad.webp"
   },
   {
     "id": "bb-193",
@@ -3105,11 +3105,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 193,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/193-dhun.webp",
     "src": "/music/193-dhun.mp3",
     "duration": 272,
     "album": "Saiyaara (2025)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/193-dhun.webp"
   },
   {
     "id": "bb-194",
@@ -3121,11 +3121,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 194,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/194-finding-her.webp",
     "src": "/music/194-finding-her.mp3",
     "duration": 2189,
     "album": "Single (2025)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/194-finding-her.webp"
   },
   {
     "id": "bb-195",
@@ -3137,11 +3137,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 195,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/195-ishq-hai.webp",
     "src": "/music/195-ishq-hai.mp3",
     "duration": 313,
     "album": "Single (2025)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/195-ishq-hai.webp"
   },
   {
     "id": "bb-196",
@@ -3153,11 +3153,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 196,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/196-raanjhan.webp",
     "src": "/music/196-raanjhan.mp3",
     "duration": 253,
     "album": "Do Patti (2025)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/196-raanjhan.webp"
   },
   {
     "id": "bb-197",
@@ -3169,11 +3169,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 197,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/197-saiyaara.webp",
     "src": "/music/197-saiyaara.mp3",
     "duration": 248,
     "album": "Saiyaara (2025)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/197-saiyaara.webp"
   },
   {
     "id": "bb-198",
@@ -3185,11 +3185,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 198,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/198-uyi-amma.webp",
     "src": "/music/198-uyi-amma.mp3",
     "duration": 184,
     "album": "Tera Kya Hoga Lovely (2025)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/198-uyi-amma.webp"
   },
   {
     "id": "bb-199",
@@ -3201,11 +3201,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 199,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/199-water.webp",
     "src": "/music/199-water.mp3",
     "duration": 194,
     "album": "Single (2025)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/199-water.webp"
   },
   {
     "id": "bb-200",
@@ -3217,11 +3217,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 200,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/200-arz-kiya-hai.webp",
     "src": "/music/200-arz-kiya-hai.mp3",
     "duration": 295,
     "album": "Single (2026)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/200-arz-kiya-hai.webp"
   },
   {
     "id": "bb-201",
@@ -3233,11 +3233,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 201,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/201-bairan-banjaare.webp",
     "src": "/music/201-bairan-banjaare.mp3",
     "duration": 150,
     "album": "Single (2026)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/201-bairan-banjaare.webp"
   },
   {
     "id": "bb-202",
@@ -3249,11 +3249,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 202,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/202-jaiye-sajana.webp",
     "src": "/music/202-jaiye-sajana.mp3",
     "duration": 200,
     "album": "Single (2026)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/202-jaiye-sajana.webp"
   },
   {
     "id": "bb-203",
@@ -3265,11 +3265,11 @@ export const TRACKS: Track[] = [
     "language": "Hindi",
     "rank": 203,
     "version": "Original",
-    "cover": "/assets/room-desktop.webp",
+    "cover": "/covers/203-raga-of-revenge.webp",
     "src": "/music/203-raga-of-revenge.mp3",
     "duration": 212,
     "album": "Single (2026)",
-    "artwork": "/assets/room-desktop.webp"
+    "artwork": "/covers/203-raga-of-revenge.webp"
   },
   {
     "id": "bb-204",
