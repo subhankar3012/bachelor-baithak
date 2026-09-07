@@ -40,7 +40,7 @@ export const SongSuggestionModal: React.FC<SongSuggestionModalProps> = ({ isOpen
       role="dialog"
       aria-modal="true"
       aria-label="Suggest a Song"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 select-none"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 select-none"
     >
       {/* Dimmed Room Backdrop */}
       <motion.div

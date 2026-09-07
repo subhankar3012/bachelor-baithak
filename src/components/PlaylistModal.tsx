@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion } from 'motion/react';
-import { X, Search, ListMusic, Play, Volume2, Globe, TrendingUp, Calendar, Sparkles } from 'lucide-react';
+import { X, Search, ListMusic, Play, Volume2, Globe, TrendingUp, Calendar, Sparkles, Music } from 'lucide-react';
 import { TRACKS, Track } from '../data/tracks';
 import { useAudio } from '../contexts/AudioPlayerContext';
+import { searchTracks, createSearchIndex } from '../utils/searchEngine';
+import { SongSuggestionModal } from './SongSuggestionModal';
 
 interface PlaylistModalProps {
   isOpen: boolean;
@@ -124,6 +126,7 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>('all');
   const [mobileActiveGroup, setMobileActiveGroup] = useState<CategoryGroup>('discover');
   const [searchQuery, setSearchQuery] = useState('');
+  const [isSuggestModalOpen, setIsSuggestModalOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const activeTrackRowRef = useRef<HTMLButtonElement | null>(null);
 
@@ -176,75 +179,20 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
     return allCategories.find((c) => c.id === selectedCategoryId) || allCategories[0];
   }, [allCategories, selectedCategoryId]);
 
+  // Precomputed search index for instant, intent-driven, typo-tolerant search
+  const searchIndex = useMemo(() => createSearchIndex(TRACKS), []);
+
   // Global search matches across entire library (used for fallback helper)
   const globalSearchMatches = useMemo(() => {
     const trimmed = searchQuery.trim();
     if (!trimmed) return [];
-    const qLower = trimmed.toLowerCase();
-    const isNumeric = /^\d+$/.test(trimmed);
-    const searchNum = isNumeric ? parseInt(trimmed, 10) : null;
+    return searchTracks(searchIndex, trimmed);
+  }, [searchIndex, searchQuery]);
 
-    return TRACKS.filter((track) => {
-      if (isNumeric && searchNum !== null) {
-        if (track.order === searchNum) return true;
-        if (track.year?.includes(trimmed)) return true;
-      }
-      return (
-        track.title?.toLowerCase().includes(qLower) ||
-        track.artist?.toLowerCase().includes(qLower) ||
-        track.movie?.toLowerCase().includes(qLower) ||
-        track.album?.toLowerCase().includes(qLower) ||
-        track.language?.toLowerCase().includes(qLower) ||
-        track.version?.toLowerCase().includes(qLower) ||
-        track.year?.toLowerCase().includes(qLower)
-      );
-    });
-  }, [searchQuery]);
-
-  // Filtered tracks for the current view
+  // Filtered tracks for the current view (category filtered + tolerant search ranked)
   const filteredTracks = useMemo(() => {
-    const trimmed = searchQuery.trim();
-    const qLower = trimmed.toLowerCase();
-    const isNumeric = /^\d+$/.test(trimmed);
-    const searchNum = isNumeric ? parseInt(trimmed, 10) : null;
-
-    // Filter within current category
-    const categoryTracks = TRACKS.filter(activeCategory.filter);
-
-    if (!trimmed) {
-      return categoryTracks;
-    }
-
-    const matched = categoryTracks.filter((track) => {
-      if (isNumeric && searchNum !== null) {
-        // Exact order match e.g. 42, 042, 0042 matches track.order 42
-        if (track.order === searchNum) return true;
-        // Year search match e.g. 2025 matches track.year
-        if (track.year?.includes(trimmed)) return true;
-      }
-
-      const titleMatch = track.title?.toLowerCase().includes(qLower);
-      const artistMatch = track.artist?.toLowerCase().includes(qLower);
-      const movieMatch = track.movie?.toLowerCase().includes(qLower);
-      const albumMatch = track.album?.toLowerCase().includes(qLower);
-      const langMatch = track.language?.toLowerCase().includes(qLower);
-      const versionMatch = track.version?.toLowerCase().includes(qLower);
-      const yearMatch = track.year?.toLowerCase().includes(qLower);
-
-      return titleMatch || artistMatch || movieMatch || albumMatch || langMatch || versionMatch || yearMatch;
-    });
-
-    // If numeric search, prioritize exact order match at the top
-    if (isNumeric && searchNum !== null) {
-      matched.sort((a, b) => {
-        if (a.order === searchNum && b.order !== searchNum) return -1;
-        if (b.order === searchNum && a.order !== searchNum) return 1;
-        return a.order - b.order;
-      });
-    }
-
-    return matched;
-  }, [activeCategory, searchQuery]);
+    return searchTracks(searchIndex, searchQuery, activeCategory.filter);
+  }, [searchIndex, searchQuery, activeCategory]);
 
   // Play category directly (shuffled queue of all category tracks)
   const handlePlayCategory = (cat: CategoryDef, e?: React.MouseEvent) => {
@@ -534,19 +482,38 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
             <div className="flex-1 overflow-y-auto p-2.5 sm:p-3.5 [scrollbar-width:thin] [scrollbar-color:#534434_transparent] space-y-1">
               {filteredTracks.length === 0 ? (
                 <div className="py-14 sm:py-16 text-center text-[#a08e7a] flex flex-col items-center justify-center px-4">
-                  <Search className="w-8 h-8 opacity-40 mb-3" />
-                  <p className="text-sm text-[#d8c3ad] font-medium">No matching songs found</p>
-                  <p className="text-xs text-[#a08e7a]/80 mt-1 max-w-sm">
-                    {searchQuery
-                      ? `No tracks matching "${searchQuery}" in ${activeCategory.label}.`
-                      : `No songs found in ${activeCategory.label}.`}
+                  <div className="w-12 h-12 rounded-2xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center mb-3 text-[#ffc174]/70 shadow-inner">
+                    <Search className="w-6 h-6" />
+                  </div>
+                  <p className="text-sm sm:text-base text-[#eae1da] font-medium font-sans">
+                    {searchQuery ? (
+                      <>
+                        No songs found for <span className="text-[#ffc174] font-semibold">&ldquo;{searchQuery}&rdquo;</span>
+                      </>
+                    ) : (
+                      `No songs found in ${activeCategory.label}`
+                    )}
                   </p>
+                  <p className="text-xs text-[#a08e7a] mt-1.5 max-w-sm font-sans leading-relaxed">
+                    Can&apos;t find what you&apos;re looking for? Suggest it for the Baithak.
+                  </p>
+
+                  {/* Suggest a Song Button */}
+                  <button
+                    type="button"
+                    onClick={() => setIsSuggestModalOpen(true)}
+                    className="mt-4 px-4 py-2 rounded-xl bg-gradient-to-r from-[#d97706] to-[#b45309] hover:from-[#f59e0b] hover:to-[#d97706] text-black font-semibold text-xs transition-all shadow-[0_0_16px_rgba(245,158,11,0.3)] hover:shadow-[0_0_20px_rgba(245,158,11,0.5)] active:scale-95 cursor-pointer inline-flex items-center gap-2"
+                  >
+                    <Music className="w-3.5 h-3.5 fill-current" />
+                    <span>Suggest a Song</span>
+                  </button>
 
                   {/* If query has matches across other categories, offer 1-click switch */}
                   {searchQuery && globalSearchMatches.length > 0 && activeCategory.id !== 'all' && (
                     <button
+                      type="button"
                       onClick={() => setSelectedCategoryId('all')}
-                      className="mt-3 px-3.5 py-1.5 rounded-xl bg-[#f59e0b]/20 hover:bg-[#f59e0b]/30 border border-[#f59e0b]/30 text-xs text-[#ffc174] transition-all cursor-pointer font-medium"
+                      className="mt-3 px-3.5 py-1.5 rounded-xl bg-[#f59e0b]/15 hover:bg-[#f59e0b]/25 border border-[#f59e0b]/30 text-xs text-[#ffc174] transition-all cursor-pointer font-medium"
                     >
                       Search All Songs ({globalSearchMatches.length} matches)
                     </button>
@@ -554,8 +521,9 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
 
                   {searchQuery && (
                     <button
+                      type="button"
                       onClick={() => setSearchQuery('')}
-                      className="mt-2.5 px-3 py-1 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-xs text-[#d8c3ad] transition-colors cursor-pointer"
+                      className="mt-2.5 px-3 py-1 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-xs text-[#d8c3ad] transition-colors cursor-pointer"
                     >
                       Clear Search Query
                     </button>
@@ -688,6 +656,12 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
           </div>
         </div>
       </motion.div>
+
+      {/* Song Suggestion Modal (Opens seamlessly on top of Playlist) */}
+      <SongSuggestionModal
+        isOpen={isSuggestModalOpen}
+        onClose={() => setIsSuggestModalOpen(false)}
+      />
     </div>
   );
 
