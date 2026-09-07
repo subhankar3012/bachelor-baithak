@@ -9,6 +9,8 @@ export interface PlaybackMemory {
   updatedAt: number;
   volume?: number;
   muted?: boolean;
+  queue?: number[];
+  queueIndex?: number;
 }
 
 interface InitialPlaybackState {
@@ -16,14 +18,45 @@ interface InitialPlaybackState {
   initialTime: number;
   initialVolume: number;
   initialMuted: boolean;
+  initialQueue: number[];
+  initialQueueIndex: number;
+}
+
+// Fisher-Yates shuffle generator with optional first-track avoidance for seamless looping
+function generateShuffledQueue(length: number, avoidFirstTrack?: number): number[] {
+  const arr = Array.from({ length }, (_, i) => i);
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  if (avoidFirstTrack !== undefined && length > 1 && arr[0] === avoidFirstTrack) {
+    const swapIdx = 1 + Math.floor(Math.random() * (length - 1));
+    [arr[0], arr[swapIdx]] = [arr[swapIdx], arr[0]];
+  }
+  return arr;
+}
+
+function isValidQueue(q: unknown, length: number): q is number[] {
+  if (!Array.isArray(q) || q.length !== length) return false;
+  const seen = new Set<number>();
+  for (const item of q) {
+    if (typeof item !== 'number' || item < 0 || item >= length || seen.has(item)) {
+      return false;
+    }
+    seen.add(item);
+  }
+  return true;
 }
 
 function getInitialPlayback(): InitialPlaybackState {
+  const defaultQueue = generateShuffledQueue(TRACKS.length);
   const fallback: InitialPlaybackState = {
-    initialIndex: 0,
+    initialIndex: defaultQueue[0],
     initialTime: 0,
     initialVolume: 0.8,
     initialMuted: false,
+    initialQueue: defaultQueue,
+    initialQueueIndex: 0,
   };
 
   if (typeof window === 'undefined') return fallback;
@@ -41,6 +74,31 @@ function getInitialPlayback(): InitialPlaybackState {
       return fallback;
     }
 
+    let queue = isValidQueue(data.queue, TRACKS.length) ? [...data.queue] : null;
+    let queueIdx = 0;
+
+    if (queue) {
+      if (typeof data.queueIndex === 'number' && data.queueIndex >= 0 && data.queueIndex < TRACKS.length) {
+        queueIdx = data.queueIndex;
+      }
+      // Check if queue[queueIdx] matches foundIdx
+      if (queue[queueIdx] !== foundIdx) {
+        const actualPos = queue.indexOf(foundIdx);
+        if (actualPos !== -1) {
+          queueIdx = actualPos;
+        } else {
+          queue[queueIdx] = foundIdx;
+        }
+      }
+    } else {
+      queue = generateShuffledQueue(TRACKS.length);
+      const targetPos = queue.indexOf(foundIdx);
+      if (targetPos !== -1 && targetPos !== 0) {
+        [queue[0], queue[targetPos]] = [queue[targetPos], queue[0]];
+      }
+      queueIdx = 0;
+    }
+
     const track = TRACKS[foundIdx];
     const dur = track.duration || 210;
     let pos = typeof data.position === 'number' && isFinite(data.position) ? data.position : 0;
@@ -49,13 +107,16 @@ function getInitialPlayback(): InitialPlaybackState {
     if (pos < 0 || isNaN(pos)) {
       pos = 0;
     } else if (pos >= Math.max(0, dur - 2.0)) {
-      // Extremely close to the end -> advance to next track at position 0
-      const nextIdx = (foundIdx + 1) % TRACKS.length;
+      // Extremely close to the end -> advance to next track in queue at position 0
+      queueIdx = (queueIdx + 1) % TRACKS.length;
+      const nextIdx = queue[queueIdx];
       return {
         initialIndex: nextIdx,
         initialTime: 0,
         initialVolume: typeof data.volume === 'number' && data.volume >= 0 && data.volume <= 1 ? data.volume : 0.8,
         initialMuted: typeof data.muted === 'boolean' ? data.muted : false,
+        initialQueue: queue,
+        initialQueueIndex: queueIdx,
       };
     }
 
@@ -64,6 +125,8 @@ function getInitialPlayback(): InitialPlaybackState {
       initialTime: Math.max(0, Math.min(pos, dur)),
       initialVolume: typeof data.volume === 'number' && data.volume >= 0 && data.volume <= 1 ? data.volume : 0.8,
       initialMuted: typeof data.muted === 'boolean' ? data.muted : false,
+      initialQueue: queue,
+      initialQueueIndex: queueIdx,
     };
   } catch {
     // Malformed JSON or storage access blocked
@@ -79,6 +142,8 @@ export function useAudioPlayer() {
   const initial = initialRef.current;
 
   const [currentTrackIndex, setCurrentTrackIndex] = useState(initial.initialIndex);
+  const [playbackQueue, setPlaybackQueue] = useState<number[]>(initial.initialQueue);
+  const [queueIndex, setQueueIndex] = useState<number>(initial.initialQueueIndex);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(initial.initialTime);
   const [volume, setVolumeState] = useState(initial.initialVolume);
@@ -94,6 +159,8 @@ export function useAudioPlayer() {
 
   // Keep refs for state to avoid stale closures in event listeners
   const currentTrackIndexRef = useRef(initial.initialIndex);
+  const playbackQueueRef = useRef<number[]>(initial.initialQueue);
+  const queueIndexRef = useRef<number>(initial.initialQueueIndex);
   const currentTimeRef = useRef(initial.initialTime);
   const isPlayingRef = useRef(false);
   const volumeRef = useRef(initial.initialVolume);
@@ -114,6 +181,14 @@ export function useAudioPlayer() {
   useEffect(() => {
     currentTrackIndexRef.current = currentTrackIndex;
   }, [currentTrackIndex]);
+
+  useEffect(() => {
+    playbackQueueRef.current = playbackQueue;
+  }, [playbackQueue]);
+
+  useEffect(() => {
+    queueIndexRef.current = queueIndex;
+  }, [queueIndex]);
 
   useEffect(() => {
     currentTimeRef.current = currentTime;
@@ -140,8 +215,8 @@ export function useAudioPlayer() {
     return activeAudioRoleRef.current === 'A' ? audioRefB.current : audioRefA.current;
   }, []);
 
-  // Centralized throttled persistence mechanism
-  const savePlaybackState = useCallback((trackIdx: number, pos: number, force = false) => {
+  // Centralized throttled persistence mechanism with queue state
+  const savePlaybackState = useCallback((trackIdx: number, pos: number, force = false, qIdx?: number, qArr?: number[]) => {
     if (typeof window === 'undefined') return;
 
     const now = Date.now();
@@ -153,6 +228,9 @@ export function useAudioPlayer() {
     const track = TRACKS[trackIdx];
     if (!track) return;
 
+    const currentQ = qArr || playbackQueueRef.current;
+    const currentQIdx = qIdx !== undefined ? qIdx : queueIndexRef.current;
+
     try {
       const payload: PlaybackMemory = {
         trackId: track.id,
@@ -160,12 +238,36 @@ export function useAudioPlayer() {
         updatedAt: now,
         volume: volumeRef.current,
         muted: isMutedRef.current,
+        queue: currentQ,
+        queueIndex: currentQIdx,
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       lastSavedTimeRef.current = now;
       lastSavedPosRef.current = pos;
     } catch {
       // LocalStorage quota or restricted mode
+    }
+  }, []);
+
+  // Compute next queue target (or start new shuffled cycle avoiding last played)
+  const getNextQueueTarget = useCallback(() => {
+    const q = playbackQueueRef.current;
+    const qIdx = queueIndexRef.current;
+    if (qIdx + 1 < q.length) {
+      return {
+        nextQueueIndex: qIdx + 1,
+        nextTrackIndex: q[qIdx + 1],
+        newQueue: q,
+      };
+    } else {
+      // Cycle complete, generate new cycle avoiding the last track played
+      const lastTrack = q[qIdx];
+      const newQ = generateShuffledQueue(q.length, lastTrack);
+      return {
+        nextQueueIndex: 0,
+        nextTrackIndex: newQ[0],
+        newQueue: newQ,
+      };
     }
   }, []);
 
@@ -208,14 +310,20 @@ export function useAudioPlayer() {
     }
   }, [getStandbyAudio]);
 
-  // Advance to next track (seamlessly swapping audio elements if preloaded)
+  // Advance to next track in the randomized shuffle queue
   const advanceToNext = useCallback((isAutomatic = false) => {
     if (isTransitioningRef.current) return;
     isTransitioningRef.current = true;
 
-    const currentIdx = currentTrackIndexRef.current;
-    const nextIdx = (currentIdx + 1) % TRACKS.length;
-    const nextTrackData = TRACKS[nextIdx];
+    const { nextQueueIndex, nextTrackIndex, newQueue } = getNextQueueTarget();
+    const nextTrackData = TRACKS[nextTrackIndex];
+
+    if (newQueue !== playbackQueueRef.current) {
+      setPlaybackQueue(newQueue);
+      playbackQueueRef.current = newQueue;
+    }
+    setQueueIndex(nextQueueIndex);
+    queueIndexRef.current = nextQueueIndex;
 
     const currentActive = getActiveAudio();
     const currentStandby = getStandbyAudio();
@@ -224,7 +332,7 @@ export function useAudioPlayer() {
       currentActive.pause();
     }
 
-    const wasPreloaded = preloadedTrackIndexRef.current === nextIdx && currentStandby && currentStandby.src.includes(encodeURI(nextTrackData.src).split('/').pop() || nextTrackData.src);
+    const wasPreloaded = preloadedTrackIndexRef.current === nextTrackIndex && currentStandby && currentStandby.src.includes(encodeURI(nextTrackData.src).split('/').pop() || nextTrackData.src);
 
     if (wasPreloaded && currentStandby) {
       // Standby is already primed: switch roles!
@@ -232,8 +340,8 @@ export function useAudioPlayer() {
       preloadedTrackIndexRef.current = null;
 
       currentStandby.volume = isMutedRef.current ? 0 : volumeRef.current;
-      setCurrentTrackIndex(nextIdx);
-      currentTrackIndexRef.current = nextIdx;
+      setCurrentTrackIndex(nextTrackIndex);
+      currentTrackIndexRef.current = nextTrackIndex;
       setCurrentTime(0);
 
       if (isFinite(currentStandby.duration) && currentStandby.duration > 0) {
@@ -266,8 +374,8 @@ export function useAudioPlayer() {
         currentActive.volume = isMutedRef.current ? 0 : volumeRef.current;
         currentActive.load();
 
-        setCurrentTrackIndex(nextIdx);
-        currentTrackIndexRef.current = nextIdx;
+        setCurrentTrackIndex(nextTrackIndex);
+        currentTrackIndexRef.current = nextTrackIndex;
         setCurrentTime(0);
         setDuration(nextTrackData.duration || 210);
 
@@ -279,21 +387,42 @@ export function useAudioPlayer() {
     }
 
     // Persist new track position immediately at 0
-    savePlaybackState(nextIdx, 0, true);
+    savePlaybackState(nextTrackIndex, 0, true, nextQueueIndex, newQueue);
 
     setTimeout(() => {
       isTransitioningRef.current = false;
     }, 150);
-  }, [getActiveAudio, getStandbyAudio, savePlaybackState]);
+  }, [getActiveAudio, getNextQueueTarget, getStandbyAudio, savePlaybackState]);
 
-  // Go to previous track
+  // Go to previous track: if played > 3s, replay current song; otherwise previous song in shuffle queue
   const goToPrev = useCallback(() => {
     if (isTransitioningRef.current) return;
+
+    const active = getActiveAudio();
+    const currentPos = active && isFinite(active.currentTime) ? active.currentTime : currentTimeRef.current;
+
+    // If current track has played for > 3 seconds, replay current song from beginning
+    if (currentPos > 3.0) {
+      if (active) {
+        active.currentTime = 0;
+      }
+      setCurrentTime(0);
+      currentTimeRef.current = 0;
+      savePlaybackState(currentTrackIndexRef.current, 0, true);
+      return;
+    }
+
     isTransitioningRef.current = true;
 
-    const currentIdx = currentTrackIndexRef.current;
-    const prevIdx = (currentIdx - 1 + TRACKS.length) % TRACKS.length;
-    const prevTrackData = TRACKS[prevIdx];
+    // Otherwise go to previous song in randomized queue
+    const q = playbackQueueRef.current;
+    const qIdx = queueIndexRef.current;
+    const prevQueueIndex = (qIdx - 1 + q.length) % q.length;
+    const prevTrackIndex = q[prevQueueIndex];
+    const prevTrackData = TRACKS[prevTrackIndex];
+
+    setQueueIndex(prevQueueIndex);
+    queueIndexRef.current = prevQueueIndex;
 
     const currentActive = getActiveAudio();
     const currentStandby = getStandbyAudio();
@@ -313,8 +442,8 @@ export function useAudioPlayer() {
       currentActive.volume = isMutedRef.current ? 0 : volumeRef.current;
       currentActive.load();
 
-      setCurrentTrackIndex(prevIdx);
-      currentTrackIndexRef.current = prevIdx;
+      setCurrentTrackIndex(prevTrackIndex);
+      currentTrackIndexRef.current = prevTrackIndex;
       setCurrentTime(0);
       setDuration(prevTrackData.duration || 210);
 
@@ -323,15 +452,14 @@ export function useAudioPlayer() {
       }
     }
 
-    // Persist new track position immediately at 0
-    savePlaybackState(prevIdx, 0, true);
+    savePlaybackState(prevTrackIndex, 0, true, prevQueueIndex, q);
 
     setTimeout(() => {
       isTransitioningRef.current = false;
     }, 150);
   }, [getActiveAudio, getStandbyAudio, savePlaybackState]);
 
-  // Play specific track by index or track ID
+  // Play specific track by index or track ID (aligning shuffle queue seamlessly)
   const playTrack = useCallback((target: number | string) => {
     const targetIndex = typeof target === 'number'
       ? target
@@ -355,6 +483,20 @@ export function useAudioPlayer() {
 
     if (isTransitioningRef.current) return;
     isTransitioningRef.current = true;
+
+    // Align the shuffle queue: place targetIndex at current queue position
+    const newQueue = [...playbackQueueRef.current];
+    const currentQIdx = queueIndexRef.current;
+    const targetQPos = newQueue.indexOf(targetIndex);
+
+    if (targetQPos !== -1) {
+      [newQueue[currentQIdx], newQueue[targetQPos]] = [newQueue[targetQPos], newQueue[currentQIdx]];
+    } else {
+      newQueue[currentQIdx] = targetIndex;
+    }
+
+    setPlaybackQueue(newQueue);
+    playbackQueueRef.current = newQueue;
 
     const nextTrackData = TRACKS[targetIndex];
     const currentActive = getActiveAudio();
@@ -387,7 +529,7 @@ export function useAudioPlayer() {
     }
 
     // Persist new track position immediately at 0
-    savePlaybackState(targetIndex, 0, true);
+    savePlaybackState(targetIndex, 0, true, currentQIdx, newQueue);
 
     setTimeout(() => {
       isTransitioningRef.current = false;
@@ -451,8 +593,8 @@ export function useAudioPlayer() {
 
           // Target ~3.5s lead time for next-track preloading
           if (remaining <= 3.5 && remaining > 0 && isPlayingRef.current) {
-            const nextIdx = (currentTrackIndexRef.current + 1) % TRACKS.length;
-            prepareNextTrack(nextIdx);
+            const { nextTrackIndex } = getNextQueueTarget();
+            prepareNextTrack(nextTrackIndex);
           }
 
           // Throttled periodic save while playing
@@ -502,7 +644,7 @@ export function useAudioPlayer() {
       audioRefA.current = null;
       audioRefB.current = null;
     };
-  }, [prepareNextTrack, advanceToNext, savePlaybackState]);
+  }, [prepareNextTrack, advanceToNext, savePlaybackState, getNextQueueTarget]);
 
   // Page lifecycle persistence: save before unload and when page becomes hidden
   useEffect(() => {
@@ -588,8 +730,8 @@ export function useAudioPlayer() {
 
       const remaining = dur - clamped;
       if (remaining <= 3.5 && isPlayingRef.current) {
-        const nextIdx = (currentTrackIndexRef.current + 1) % TRACKS.length;
-        prepareNextTrack(nextIdx);
+        const { nextTrackIndex } = getNextQueueTarget();
+        prepareNextTrack(nextTrackIndex);
       }
 
       // Save persisted position when user finishes dragging or clicks
@@ -597,7 +739,7 @@ export function useAudioPlayer() {
         savePlaybackState(currentTrackIndexRef.current, clamped, true);
       }
     },
-    [duration, currentTrack.duration, getActiveAudio, cancelPreloadIfFar, prepareNextTrack, savePlaybackState]
+    [duration, currentTrack.duration, getActiveAudio, cancelPreloadIfFar, prepareNextTrack, getNextQueueTarget, savePlaybackState]
   );
 
   // Volume control
@@ -754,6 +896,9 @@ export function useAudioPlayer() {
   return {
     currentTrack,
     currentTrackIndex,
+    queueIndex,
+    queuePosition: queueIndex + 1,
+    playbackQueue,
     totalTracks: TRACKS.length,
     isPlaying,
     currentTime,

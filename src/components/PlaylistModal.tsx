@@ -9,7 +9,15 @@ interface PlaylistModalProps {
   onClose: () => void;
 }
 
-type CategoryKey = 'all' | 'top15' | 'rank16_30' | 'rank31_50' | 'rank51_75';
+type CategoryKey =
+  | 'all'
+  | 'top15'
+  | 'rank16_30'
+  | 'rank31_50'
+  | 'rank51_75'
+  | 'rank76_100'
+  | 'rank101_150'
+  | 'rank151_204';
 
 interface CategoryItem {
   key: CategoryKey;
@@ -24,6 +32,9 @@ const CATEGORIES: CategoryItem[] = [
   { key: 'rank16_30', label: 'Rank 16–30', minOrder: 16, maxOrder: 30 },
   { key: 'rank31_50', label: 'Rank 31–50', minOrder: 31, maxOrder: 50 },
   { key: 'rank51_75', label: 'Rank 51–75', minOrder: 51, maxOrder: 75 },
+  { key: 'rank76_100', label: 'Rank 76–100', minOrder: 76, maxOrder: 100 },
+  { key: 'rank101_150', label: 'Rank 101–150', minOrder: 101, maxOrder: 150 },
+  { key: 'rank151_204', label: 'Rank 151–204', minOrder: 151, maxOrder: 204 },
 ];
 
 function formatTime(seconds: number): string {
@@ -68,6 +79,9 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
       rank16_30: 0,
       rank31_50: 0,
       rank51_75: 0,
+      rank76_100: 0,
+      rank101_150: 0,
+      rank151_204: 0,
     };
 
     TRACKS.forEach((track) => {
@@ -76,6 +90,9 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({ isOpen, onClose })
       else if (order >= 16 && order <= 30) counts.rank16_30++;
       else if (order >= 31 && order <= 50) counts.rank31_50++;
       else if (order >= 51 && order <= 75) counts.rank51_75++;
+      else if (order >= 76 && order <= 100) counts.rank76_100++;
+      else if (order >= 101 && order <= 150) counts.rank101_150++;
+      else if (order >= 151 && order <= 204) counts.rank151_204++;
     });
 
     return counts;

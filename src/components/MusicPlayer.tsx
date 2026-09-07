@@ -93,6 +93,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
     currentTrack,
     currentTrackIndex,
     totalTracks,
+    queuePosition,
     isPlaying,
     currentTime,
     duration,
@@ -556,15 +557,15 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
             •
           </span>
 
-          {/* Dynamic Track Position Counter (e.g. 10 / 64) */}
+          {/* Dynamic Queue Position Counter (e.g. 10 / 204) */}
           <button
             onClick={onOpenPlaylist}
             type="button"
-            title={`Track ${currentTrack.order || (currentTrackIndex + 1)} of ${totalTracks} — click to browse playlist library`}
-            aria-label={`Track ${currentTrack.order || (currentTrackIndex + 1)} of ${totalTracks}`}
+            title={`Queue ${queuePosition || (currentTrackIndex + 1)} of ${totalTracks} (Track #${currentTrack.order || (currentTrackIndex + 1)}) — click to browse playlist library`}
+            aria-label={`Queue position ${queuePosition || (currentTrackIndex + 1)} of ${totalTracks}`}
             className="inline-flex items-center font-mono text-[9px] sm:text-[10px] text-[#f59e0b]/90 hover:text-[#ffc174] pl-1.5 border-l border-[#534434]/60 tracking-wider whitespace-nowrap tabular-nums flex-shrink-0 font-medium transition-colors cursor-pointer order-4 sm:order-4"
           >
-            {currentTrack.order || (currentTrackIndex + 1)} / {totalTracks}
+            {queuePosition || (currentTrackIndex + 1)} / {totalTracks}
           </button>
         </div>
       </div>
