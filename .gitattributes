@@ -1,0 +1,6 @@
+﻿# Binary files - disable delta compression and line-ending conversions
+*.mp3 binary -delta
+*.webp binary -delta
+*.png binary -delta
+*.jpg binary -delta
+*.jpeg binary -delta
