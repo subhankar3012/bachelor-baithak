@@ -78,8 +78,8 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
   }, []);
 
   const openFloatingPlayer = useCallback(async () => {
-    // Floating player is strictly desktop only (breakpoint 768px)
-    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+    // Floating player is supported on all desktop, tablet, and mobile viewports down to 360px
+    if (typeof window !== 'undefined' && window.innerWidth < 360) {
       return;
     }
 
@@ -89,7 +89,7 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
         // @ts-expect-error - documentPictureInPicture is standard in modern Chromium
         const win = await window.documentPictureInPicture.requestWindow({
           width: 480,
-          height: 110,
+          height: 120,
         });
 
         copyStylesToPipWindow(win.document);
@@ -138,10 +138,10 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
     }
   }, [isFloating, closeFloatingPlayer, openFloatingPlayer]);
 
-  // Auto-dock if browser is resized to mobile (< 768px)
+  // Auto-dock if browser is resized below minimum supported size (< 360px)
   useEffect(() => {
     const handleResize = () => {
-      if (typeof window !== 'undefined' && window.innerWidth < 768 && isFloating) {
+      if (typeof window !== 'undefined' && window.innerWidth < 360 && isFloating) {
         closeFloatingPlayer();
       }
     };
