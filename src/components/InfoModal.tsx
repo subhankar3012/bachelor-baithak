@@ -35,7 +35,12 @@ const FAQS: FaqItem[] = [
   {
     id: 'how-music-works',
     q: 'How does the music library work here?',
-    a: "Bachelor Baithak features a curated library of 64 songs that play sequentially in a continuous loop. It is not an on-demand streaming service like Spotify — you don't search millions of songs or make personal playlists. Think of it like tuning into a friend's private cassette deck.",
+    a: 'Bachelor Baithak features a curated library of 273 Indian songs that play sequentially in a continuous loop or on shuffle. Beyond the live room, you can explore the entire catalog under Explore — with full search across songs, singers, soundtracks, and languages, plus handpicked playlists for late-night listening.',
+  },
+  {
+    id: 'languages-genres',
+    q: 'What languages and genres are available?',
+    a: 'The collection features 273 tracks across 9 Indian languages — predominantly Hindi, alongside Odia, Telugu, Tamil, Malayalam, Kannada, Punjabi, Marathi, and sacred Sanskrit devotional songs. You will find Bollywood soundtracks, nostalgic 2000s melodies, acoustic ballads, highway road-trip hits, and festive Ganpati aartis.',
   },
   {
     id: 'playback-memory',
@@ -64,13 +69,18 @@ const FAQS: FaqItem[] = [
   },
   {
     id: 'song-requests',
-    q: 'Can I request a song?',
-    a: 'Not currently. The 64 tracks are part of a curated static collection. There is no automated request queue or search system right now.',
+    q: 'Can I request or suggest a song?',
+    a: 'Yes! While the active room queue is curated, you can submit song recommendations directly through the Music Suggestion modal in the room. You can also search the full 273-song catalog under Explore to discover existing tracks, singers, and film soundtracks already in the collection.',
   },
   {
     id: 'instagram-share',
     q: 'How does Instagram sharing work?',
     a: 'Clicking the Instagram button opens Instagram in a new tab and simultaneously copies a short, friendly invitation message containing the website link to your clipboard so you can paste it into a DM or story.',
+  },
+  {
+    id: 'can-i-download',
+    q: 'Can I download songs for offline listening?',
+    a: 'Yes! Every song detail page in the Explore catalogue has a dedicated Download page where you can get the full MP3 audio file directly to your device for personal offline listening.',
   },
   {
     id: 'how-to-support',
@@ -214,7 +224,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({ activeTab, onClose, onSele
                     <Music className="w-4 h-4 text-[#f59e0b] flex-shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-[#eae1da] font-medium">Listen to curated music:</strong>{' '}
-                      64 handpicked tracks playing in a continuous loop — from nostalgic Bollywood melodies to breezy acoustic pop and late-night energy.
+                      273 handpicked Indian songs playing in a continuous loop or on shuffle — from nostalgic Bollywood melodies to regional acoustics and late-night ballads.
                     </div>
                   </li>
                   <li className="flex items-start gap-2.5">

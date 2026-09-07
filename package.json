@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build:sitemap": "node scripts/generate-sitemap.mjs",
+    "build": "npm run build:sitemap && tsc && vite build",
     "preview": "vite preview",
     "presence:start": "node presence-server/server.js"
   },

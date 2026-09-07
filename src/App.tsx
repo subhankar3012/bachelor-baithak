@@ -17,6 +17,73 @@ import { PlaylistModal } from './components/PlaylistModal';
 import { FloatingPlayer } from './components/FloatingPlayer';
 import { AudioPlayerProvider } from './contexts/AudioPlayerContext';
 import { useLiveRoom } from './hooks/useLiveRoom';
+import { RouterProvider, useRouter, Link } from './router/Router';
+import { ExploreLayout } from './components/explore/ExploreLayout';
+import { ExploreLandingPage } from './pages/explore/ExploreLandingPage';
+import { SongsIndexPage } from './pages/explore/SongsIndexPage';
+import { SongDetailPage } from './pages/explore/SongDetailPage';
+import { SongDownloadPage } from './pages/explore/SongDownloadPage';
+import { ArtistsIndexPage } from './pages/explore/ArtistsIndexPage';
+import { ArtistDetailPage } from './pages/explore/ArtistDetailPage';
+import { MoviesIndexPage } from './pages/explore/MoviesIndexPage';
+import { MovieDetailPage } from './pages/explore/MovieDetailPage';
+import { PlaylistsIndexPage } from './pages/explore/PlaylistsIndexPage';
+import { PlaylistDetailPage } from './pages/explore/PlaylistDetailPage';
+import { GenresIndexPage } from './pages/explore/GenresIndexPage';
+import { GenreDetailPage } from './pages/explore/GenreDetailPage';
+import { LanguagesIndexPage } from './pages/explore/LanguagesIndexPage';
+import { LanguageDetailPage } from './pages/explore/LanguageDetailPage';
+import { SearchPage } from './pages/explore/SearchPage';
+import { AboutPage } from './pages/AboutPage';
+import { FaqPage } from './pages/FaqPage';
+import { CookiePreferencesPage } from './pages/CookiePreferencesPage';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
+import { updateSeo } from './utils/seo';
+
+const ExploreNotFound: React.FC = () => {
+  useEffect(() => {
+    updateSeo({
+      title: 'Page Not Found | Bachelor Baithak',
+      description: 'The requested section was not found in Bachelor Baithak.',
+      noIndex: true,
+    });
+  }, []);
+
+  return (
+    <div className="max-w-xl mx-auto border border-stone-800 bg-[#14100c] p-8 sm:p-12 text-center space-y-4 my-8">
+      <Link href="/" className="inline-flex items-center gap-2.5 justify-center group focus:outline-none" aria-label="Bachelor Baithak Home">
+        <picture className="shrink-0">
+          <source srcSet="/assets/bb_initials.webp" type="image/webp" />
+          <img
+            src="/assets/bb_initials.png"
+            alt="Bachelor Baithak"
+            className="h-10 w-auto object-contain mx-auto"
+            width={48}
+            height={36}
+          />
+        </picture>
+      </Link>
+      <h1 className="font-display text-2xl text-stone-100">Page Not Found</h1>
+      <p className="text-xs font-sans text-stone-400">
+        The requested music section could not be found in Bachelor Baithak.
+      </p>
+      <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+        <Link
+          href="/explore"
+          className="inline-block px-5 py-2.5 bg-amber-500 text-stone-950 font-sans font-medium text-xs hover:bg-amber-400 transition-colors"
+        >
+          ← Return to Music Discovery
+        </Link>
+        <Link
+          href="/"
+          className="inline-block px-5 py-2.5 border border-stone-700 text-stone-300 hover:text-white text-xs font-sans font-medium transition-colors"
+        >
+          Open Baithak
+        </Link>
+      </div>
+    </div>
+  );
+};
 
 const MainApp: React.FC = () => {
   const {
@@ -179,10 +246,141 @@ const MainApp: React.FC = () => {
   );
 };
 
+const AppContent: React.FC = () => {
+  const { path } = useRouter();
+
+  // Conditionally manage document scrolling:
+  // - Homepage ("/"): Strict cinematic viewport lock preserved (overflow-hidden, select-none)
+  // - Explore ("/explore/*"): Normal unconstrained vertical document scrolling enabled
+  useEffect(() => {
+    const isEditorialPage = path.startsWith('/explore') || ['/about', '/faq', '/cookies'].includes(path);
+    if (isEditorialPage) {
+      document.documentElement.classList.add('explore-active');
+      document.body.classList.add('explore-active');
+      document.body.classList.remove('overflow-hidden', 'select-none');
+    } else {
+      document.documentElement.classList.remove('explore-active');
+      document.body.classList.remove('explore-active');
+      document.body.classList.add('overflow-hidden', 'select-none');
+    }
+  }, [path]);
+
+  // Sacred homepage rule: render MainApp untouched on "/"
+  if (path === '/') {
+    return <MainApp />;
+  }
+
+  // Standalone Editorial Pages
+  if (path === '/about') {
+    return (
+      <ExploreLayout>
+        <AboutPage />
+      </ExploreLayout>
+    );
+  }
+
+  if (path === '/faq') {
+    return (
+      <ExploreLayout>
+        <FaqPage />
+      </ExploreLayout>
+    );
+  }
+
+  if (path === '/cookies') {
+    return (
+      <ExploreLayout>
+        <CookiePreferencesPage />
+      </ExploreLayout>
+    );
+  }
+
+  // Handle all /explore routes
+  if (path.startsWith('/explore')) {
+    const cleanPath = path.replace(/\/+$/, '') || '/explore';
+
+    let content: React.ReactNode;
+
+    if (cleanPath === '/explore') {
+      content = <ExploreLandingPage />;
+    } else if (cleanPath === '/explore/songs') {
+      content = <SongsIndexPage />;
+    } else if (cleanPath.startsWith('/explore/music/')) {
+      const sub = cleanPath.slice('/explore/music/'.length);
+      const parts = sub.split('/');
+      if (parts.length === 4 && parts[3] === 'download') {
+        content = (
+          <SongDownloadPage
+            language={decodeURIComponent(parts[0])}
+            movie={decodeURIComponent(parts[1])}
+            song={decodeURIComponent(parts[2])}
+          />
+        );
+      } else if (parts.length === 3) {
+        content = (
+          <SongDetailPage
+            language={decodeURIComponent(parts[0])}
+            movie={decodeURIComponent(parts[1])}
+            song={decodeURIComponent(parts[2])}
+          />
+        );
+      } else {
+        content = <SongsIndexPage />;
+      }
+    } else if (cleanPath.startsWith('/explore/songs/')) {
+      const slug = cleanPath.slice('/explore/songs/'.length);
+      content = <SongDetailPage legacySlug={decodeURIComponent(slug)} />;
+    } else if (cleanPath === '/explore/artists') {
+      content = <ArtistsIndexPage />;
+    } else if (cleanPath.startsWith('/explore/artists/')) {
+      const slug = cleanPath.slice('/explore/artists/'.length);
+      content = <ArtistDetailPage slug={decodeURIComponent(slug)} />;
+    } else if (cleanPath === '/explore/movies') {
+      content = <MoviesIndexPage />;
+    } else if (cleanPath.startsWith('/explore/movies/')) {
+      const slug = cleanPath.slice('/explore/movies/'.length);
+      content = <MovieDetailPage slug={decodeURIComponent(slug)} />;
+    } else if (cleanPath.startsWith('/explore/soundtracks/')) {
+      // Alias for soundtracks
+      const slug = cleanPath.slice('/explore/soundtracks/'.length);
+      content = <MovieDetailPage slug={decodeURIComponent(slug)} />;
+    } else if (cleanPath === '/explore/soundtracks') {
+      content = <MoviesIndexPage />;
+    } else if (cleanPath === '/explore/playlists') {
+      content = <PlaylistsIndexPage />;
+    } else if (cleanPath.startsWith('/explore/playlists/')) {
+      const slug = cleanPath.slice('/explore/playlists/'.length);
+      content = <PlaylistDetailPage slug={decodeURIComponent(slug)} />;
+    } else if (cleanPath === '/explore/genres') {
+      content = <GenresIndexPage />;
+    } else if (cleanPath.startsWith('/explore/genres/')) {
+      const slug = cleanPath.slice('/explore/genres/'.length);
+      content = <GenreDetailPage slug={decodeURIComponent(slug)} />;
+    } else if (cleanPath === '/explore/languages') {
+      content = <LanguagesIndexPage />;
+    } else if (cleanPath.startsWith('/explore/languages/')) {
+      const slug = cleanPath.slice('/explore/languages/'.length);
+      content = <LanguageDetailPage slug={decodeURIComponent(slug)} />;
+    } else if (cleanPath === '/explore/search') {
+      content = <SearchPage />;
+    } else {
+      content = <ExploreNotFound />;
+    }
+
+    return <ExploreLayout>{content}</ExploreLayout>;
+  }
+
+  // Fallback for non-explore unknown paths: default to MainApp
+  return <MainApp />;
+};
+
 export const App: React.FC = () => {
   return (
     <AudioPlayerProvider>
-      <MainApp />
+      <RouterProvider>
+        <AppContent />
+        <CookieConsentBanner />
+      </RouterProvider>
     </AudioPlayerProvider>
   );
 };

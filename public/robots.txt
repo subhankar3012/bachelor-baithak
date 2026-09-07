@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /explore/search
+Disallow: /*/download
+Disallow: /*?*
 
 Sitemap: https://bachelorbaithak.netlify.app/sitemap.xml

@@ -1,7 +1,7 @@
 # Bachelor Baithak — Official Project Documentation & Source of Truth
 
 > **Version:** 1.0.0 (Current Implementation)  
-> **Canonical Domain:** `https://bachelorbaithak.com`  
+> **Canonical Domain:** `https://bachelorbaithak.netlify.app`  
 > **Status:** Production-Ready Baseline  
 > **Purpose:** Authoritative reference for product identity, feature scope, architectural design, and future About/FAQ copy.
 

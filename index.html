@@ -19,8 +19,8 @@
     <meta property="og:title" content="Bachelor Baithak — Indian Music &amp; Late Night Vibes" />
     <meta property="og:description" content="A simple and immersive space to listen to Indian music, Hindi songs, and curated late-night favourites in a relaxed digital baithak." />
     <meta property="og:image" content="https://bachelorbaithak.netlify.app/assets/room-desktop.jpg" />
-    <meta property="og:image:width" content="1920" />
-    <meta property="og:image:height" content="1080" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:alt" content="Bachelor Baithak — Cozy late-night music listening sanctuary" />
 
@@ -48,8 +48,8 @@
           "@type": "MusicPlaylist",
           "@id": "https://bachelorbaithak.netlify.app/#playlist",
           "name": "Bachelor Baithak Playlist",
-          "numTracks": 64,
-          "description": "Curated collection of 64 Indian and Hindi songs playing continuously in the Baithak."
+          "numTracks": 273,
+          "description": "Curated collection of 273 Indian, Hindi, and regional songs playing continuously in the Baithak."
         }
       ]
     }
@@ -59,6 +59,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="preload" href="/fonts/StormGust.woff" as="font" type="font/woff" crossorigin />
+    <script>
+      try {
+        if (window.location.pathname.startsWith('/explore') || ['/about', '/faq', '/cookies'].includes(window.location.pathname)) {
+          document.documentElement.classList.add('explore-active');
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body class="bg-stone-950 text-stone-100 antialiased overflow-hidden select-none">
     <div id="root"></div>

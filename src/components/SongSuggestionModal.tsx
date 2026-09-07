@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { X, Music, ExternalLink, Loader2 } from 'lucide-react';
+import { SITE_CONFIG } from '../config/site';
 
-const GOOGLE_FORM_EMBED_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLSdw2QMj4MCapbabKhXJaQg3MAy7oT6YzrUN1wmKYJO-x-TEcg/viewform?embedded=true';
-const GOOGLE_FORM_DIRECT_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLSdw2QMj4MCapbabKhXJaQg3MAy7oT6YzrUN1wmKYJO-x-TEcg/viewform?usp=publish-editor';
+const GOOGLE_FORM_EMBED_URL = SITE_CONFIG.songSuggestion.embedUrl;
+const GOOGLE_FORM_DIRECT_URL = SITE_CONFIG.songSuggestion.directUrl;
 
 interface SongSuggestionModalProps {
   isOpen: boolean;
