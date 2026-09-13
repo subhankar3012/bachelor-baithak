@@ -54,7 +54,7 @@ export const SongDownloadPage: React.FC<SongDownloadPageProps> = ({
     const movieName = track.movie?.trim() || track.album?.trim() || 'Single';
     updateSeo({
       title: `Download ${track.title} MP3 — ${movieName} | Bachelor Baithak`,
-      description: `Download MP3 audio file for "${track.title}" from ${movieName} on Bachelor Baithak.`,
+      description: `Download ${track.title} MP3 audio from ${movieName} on Bachelor Baithak.`,
       path: `/explore/music/${language}/${movie}/${song}/download`,
       canonicalPath: canonicalSongUrl, // Canonical points strictly to main song detail page
       noIndex: true, // Prevents download page from competing with song page in search engines
@@ -80,7 +80,7 @@ export const SongDownloadPage: React.FC<SongDownloadPageProps> = ({
         </Link>
         <h1 className="font-display text-2xl text-stone-100">Song Not Found</h1>
         <p className="text-xs font-sans text-stone-400">
-          The requested song could not be found for download in the Bachelor Baithak music catalog.
+          The requested song could not be found for download in the Bachelor Baithak music library.
         </p>
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -161,12 +161,8 @@ export const SongDownloadPage: React.FC<SongDownloadPageProps> = ({
           Explore
         </Link>
         <span className="text-stone-600">/</span>
-        <Link href={`/explore/languages/${langSlug}`} className="py-0.5 hover:text-stone-300 transition-colors inline-block">
-          {track.language} Music
-        </Link>
-        <span className="text-stone-600">/</span>
-        <Link href={`/explore/movies/${movieSlug}`} className="py-0.5 hover:text-stone-300 transition-colors truncate max-w-[120px] sm:max-w-none inline-block">
-          {movieDisplayName}
+        <Link href="/explore/songs" className="py-0.5 hover:text-stone-300 transition-colors inline-block">
+          Songs
         </Link>
         <span className="text-stone-600">/</span>
         <Link href={canonicalSongUrl} className="py-0.5 hover:text-stone-300 transition-colors truncate max-w-[140px] sm:max-w-none inline-block">
@@ -181,13 +177,13 @@ export const SongDownloadPage: React.FC<SongDownloadPageProps> = ({
         {/* Section Header */}
         <div className="border-b border-stone-800/80 pb-4">
           <div className="text-[11px] font-sans font-medium uppercase tracking-wider text-amber-400">
-            Download Song
+            Download MP3
           </div>
           <h1 className="font-display text-2xl xs:text-3xl sm:text-4xl font-medium text-stone-100 mt-1">
-            Download &ldquo;{track.title}&rdquo;
+            Download &ldquo;{track.title}&rdquo; MP3
           </h1>
           <p className="text-xs sm:text-sm text-stone-400 font-sans mt-1.5 leading-relaxed">
-            You&apos;re about to download the MP3 file for <strong className="text-stone-200">{track.title}</strong> from the Bachelor Baithak music collection.
+            Download the original MP3 audio for <strong className="text-stone-200">{track.title}</strong> from {movieDisplayName} on Bachelor Baithak.
           </p>
         </div>
 
@@ -239,7 +235,7 @@ export const SongDownloadPage: React.FC<SongDownloadPageProps> = ({
             </div>
 
             <div className="pt-2 text-xs font-sans text-stone-400">
-              Original audio stream • High quality MP3 • Handcrafted Baithak library
+              Original audio • High quality MP3 • Free download
             </div>
           </div>
         </div>
@@ -292,7 +288,7 @@ export const SongDownloadPage: React.FC<SongDownloadPageProps> = ({
               className="min-h-[44px] px-5 py-2.5 border border-stone-700 bg-stone-900/80 hover:border-amber-400 hover:text-amber-300 active:scale-98 text-stone-200 text-xs font-sans font-medium transition-all flex items-center justify-center gap-2"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>← Back to Song</span>
+              <span>← View Song Details</span>
             </Link>
 
             <button
@@ -303,12 +299,12 @@ export const SongDownloadPage: React.FC<SongDownloadPageProps> = ({
               {isCurrent && isPlaying ? (
                 <>
                   <Pause className="w-3.5 h-3.5 fill-current text-amber-400" />
-                  <span>Pause Stream</span>
+                  <span>Pause</span>
                 </>
               ) : (
                 <>
                   <Play className="w-3.5 h-3.5 fill-current text-amber-400" />
-                  <span>Listen Online</span>
+                  <span>Play Song</span>
                 </>
               )}
             </button>

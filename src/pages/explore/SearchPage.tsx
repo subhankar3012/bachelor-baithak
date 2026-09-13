@@ -32,10 +32,10 @@ export const SearchPage: React.FC = () => {
   } = searchResult;
 
   setExploreSEO({
-    title: query ? `Search: "${query}" | Bachelor Baithak` : 'Search Indian Songs, Artists & Playlists | Bachelor Baithak',
+    title: query ? `Search: "${query}" | Bachelor Baithak` : 'Search Songs | Bachelor Baithak',
     description: query
-      ? `Search results for "${query}" across Indian songs, singers, movie soundtracks, and curated playlists in Bachelor Baithak.`
-      : 'Search across 273 Indian songs, artists, movie soundtracks, and curated playlists in Bachelor Baithak.',
+      ? `Search results for "${query}" across songs, artists, movies, and playlists on Bachelor Baithak.`
+      : 'Search the Bachelor Baithak music library by song, artist, movie, album, language, year or track number.',
     canonicalPath: '/explore/search',
     noIndex: Boolean(query),
   });
@@ -63,29 +63,29 @@ export const SearchPage: React.FC = () => {
     <div className="space-y-8">
       {/* ─── Breadcrumb ─── */}
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs font-sans text-stone-400">
-        <Link href="/" className="hover:text-amber-300 transition-colors">Home</Link>
+        <Link href="/" className="hover:text-stone-300 transition-colors">Home</Link>
         <span className="text-stone-600">/</span>
-        <Link href="/explore" className="hover:text-amber-300 transition-colors">Explore</Link>
+        <Link href="/explore" className="hover:text-stone-300 transition-colors">Explore</Link>
         <span className="text-stone-600">/</span>
-        <span className="text-amber-400">Search</span>
+        <span className="text-stone-300 font-medium">Search</span>
       </nav>
 
       {/* ─── Search Box with Live Autocomplete ─── */}
       <div className="border border-stone-800 bg-[#14100c] p-4 xs:p-6 sm:p-8 space-y-3">
         <div className="text-[11px] font-sans font-medium uppercase tracking-wider text-amber-400">
-          Indian Music Search Engine
+          Music Search
         </div>
         <h1 className="font-display text-xl xs:text-2xl sm:text-3xl font-semibold text-stone-100">
-          Search Indian Songs, Artists, Movies & Playlists
+          Search Songs
         </h1>
         <p className="text-xs text-stone-400 font-sans max-w-2xl leading-relaxed">
-          Instant multi-entity search with typo and space tolerance across 273 Indian tracks, singers, composers, and movie soundtracks.
+          Search the Bachelor Baithak music library by song, artist, movie, language, or playlist.
         </p>
 
         <div className="pt-2 w-full max-w-3xl">
           <SearchAutocomplete
             initialQuery={rawQ}
-            placeholder="Type a song, singer (Arijit), soundtrack (Dhurandhar), year (2024), or #042..."
+            placeholder="Search by song, singer, movie, language, or year..."
             autoFocus={!rawQ}
             onSearchSubmit={(q) => {
               if (q) {
@@ -186,7 +186,7 @@ export const SearchPage: React.FC = () => {
                         : 'border-stone-800 bg-stone-900/50 text-stone-400 hover:text-stone-200'
                     }`}
                   >
-                    Soundtracks ({movies.length})
+                    Movies ({movies.length})
                   </button>
                 )}
                 {playlists.length > 0 && (
@@ -215,13 +215,13 @@ export const SearchPage: React.FC = () => {
 
               <div className="space-y-2 max-w-lg mx-auto">
                 <span className="text-[11px] font-mono uppercase tracking-widest text-amber-400 font-semibold block">
-                  No Catalog Match Found
+                  No Results Found
                 </span>
                 <h2 className="font-display text-xl sm:text-2xl text-stone-100 font-medium tracking-tight">
                   We couldn&apos;t find &ldquo;{query}&rdquo;
                 </h2>
                 <p className="text-xs sm:text-sm text-stone-400 font-sans leading-relaxed">
-                  We searched songs, singers, movie soundtracks, and curated playlists, but found zero exact or phonetic matches in the current catalogue.
+                  We couldn&apos;t find any songs, artists, movies, or playlists matching your search.
                 </p>
               </div>
 
@@ -234,7 +234,7 @@ export const SearchPage: React.FC = () => {
                       Know a song we&apos;re missing?
                     </p>
                     <p className="text-xs text-stone-400 font-sans leading-relaxed">
-                      Suggest <span className="text-stone-200 font-medium">&ldquo;{query}&rdquo;</span> to our curation room and we will verify audio quality and add it to the rotation.
+                      Suggest <span className="text-stone-200 font-medium">&ldquo;{query}&rdquo;</span> to Bachelor Baithak and we will add it to the library.
                     </p>
                   </div>
                 </div>
@@ -262,10 +262,10 @@ export const SearchPage: React.FC = () => {
               <div className="pt-4 border-t border-stone-800/80 max-w-md mx-auto text-left space-y-2 text-xs font-sans text-stone-400">
                 <span className="text-stone-400 uppercase tracking-wider block text-[10px] font-semibold font-mono">Tips for searching:</span>
                 <ul className="list-disc pl-5 space-y-1 text-stone-400 text-xs">
-                  <li>Check spelling or alternative phonetics (e.g. &ldquo;Kesariya&rdquo;)</li>
-                  <li>Search by artist name (e.g. &ldquo;Arijit Singh&rdquo;, &ldquo;Pritam&rdquo;, &ldquo;Shilpa Rao&rdquo;)</li>
-                  <li>Search by movie title (e.g. &ldquo;Dhurandhar&rdquo;, &ldquo;Stree 2&rdquo;, &ldquo;Rockstar&rdquo;)</li>
-                  <li>Search by language (e.g. &ldquo;Telugu&rdquo;, &ldquo;Tamil&rdquo;, &ldquo;Punjabi&rdquo;)</li>
+                  <li>Check the spelling of your search term</li>
+                  <li>Search by singer name (e.g. &ldquo;Arijit Singh&rdquo;, &ldquo;Shreya Ghoshal&rdquo;)</li>
+                  <li>Search by movie title (e.g. &ldquo;Rockstar&rdquo;, &ldquo;Dhurandhar&rdquo;)</li>
+                  <li>Search by language (e.g. &ldquo;Hindi&rdquo;, &ldquo;Odia&rdquo;, &ldquo;Telugu&rdquo;, &ldquo;Tamil&rdquo;)</li>
                 </ul>
               </div>
 
@@ -287,7 +287,7 @@ export const SearchPage: React.FC = () => {
                   href="/explore"
                   className="px-4 py-2 border border-stone-800 hover:border-stone-700 bg-stone-900/80 text-stone-300 hover:text-white font-sans text-xs transition-colors"
                 >
-                  Explore Hub
+                  Explore Home
                 </Link>
               </div>
             </div>
@@ -310,7 +310,7 @@ export const SearchPage: React.FC = () => {
                           href="/explore/artists"
                           className="text-xs font-sans font-medium text-amber-400/80 hover:text-amber-300 transition-colors"
                         >
-                          All Artists →
+                          View All Artists →
                         </Link>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
@@ -355,14 +355,14 @@ export const SearchPage: React.FC = () => {
                         <div className="flex items-center gap-2">
                           <Film className="w-4 h-4 text-amber-300" />
                           <h2 className="font-display text-lg sm:text-xl font-medium text-stone-100">
-                            Soundtracks & Movies ({movies.length})
+                            Movies ({movies.length})
                           </h2>
                         </div>
                         <Link
                           href="/explore/movies"
                           className="text-xs font-sans font-medium text-amber-400/80 hover:text-amber-300 transition-colors"
                         >
-                          All Movies →
+                          View All Movies →
                         </Link>
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
@@ -404,13 +404,13 @@ export const SearchPage: React.FC = () => {
                     <section key="songs" className="space-y-3">
                       <div className="flex items-center justify-between border-b border-stone-800 pb-2">
                         <h2 className="font-display text-lg sm:text-xl font-medium text-stone-100">
-                          Matching Songs ({songs.length})
+                          Songs ({songs.length})
                         </h2>
                         <Link
                           href="/explore/songs"
                           className="text-xs font-sans font-medium text-amber-400/80 hover:text-amber-300 transition-colors"
                         >
-                          Catalog Archive →
+                          View All Songs →
                         </Link>
                       </div>
                       <SongTable tracks={songs} contextName={`Search: "${query}"`} />
@@ -426,14 +426,14 @@ export const SearchPage: React.FC = () => {
                         <div className="flex items-center gap-2">
                           <ListMusic className="w-4 h-4 text-amber-500" />
                           <h2 className="font-display text-lg sm:text-xl font-medium text-stone-100">
-                            Curated Playlists ({playlists.length})
+                            Playlists ({playlists.length})
                           </h2>
                         </div>
                         <Link
                           href="/explore/playlists"
                           className="text-xs font-sans font-medium text-amber-400/80 hover:text-amber-300 transition-colors"
                         >
-                          All Playlists →
+                          View All Playlists →
                         </Link>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
@@ -456,7 +456,7 @@ export const SearchPage: React.FC = () => {
                             </div>
                             <div className="mt-4 pt-3 border-t border-stone-800/80 flex items-center justify-between text-xs font-sans text-stone-400">
                               <span><strong className="font-mono text-stone-300 font-normal">{pl.tracks.length}</strong> tracks</span>
-                              <span className="text-amber-400 font-medium group-hover:translate-x-0.5 transition-transform">Explore →</span>
+                              <span className="text-amber-400 font-medium group-hover:translate-x-0.5 transition-transform">View Playlist →</span>
                             </div>
                           </Link>
                         ))}
@@ -480,7 +480,7 @@ export const SearchPage: React.FC = () => {
                           href="/explore/languages"
                           className="text-xs font-sans font-medium text-amber-400/80 hover:text-amber-300 transition-colors"
                         >
-                          All Languages →
+                          View All Languages →
                         </Link>
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -512,7 +512,7 @@ export const SearchPage: React.FC = () => {
         /* Default Search Index View */
         <div className="border border-stone-800 bg-[#14100c] p-8 text-center space-y-3">
           <p className="text-stone-400 text-xs font-sans leading-relaxed">
-            Type in the search box above to instantly discover songs, singers, soundtracks, and playlists.
+            Search for songs, singers, movies, or playlists in Bachelor Baithak.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
             <span className="text-xs font-sans text-stone-400">Popular searches:</span>

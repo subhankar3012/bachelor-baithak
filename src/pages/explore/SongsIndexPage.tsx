@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Music, Search, Filter, Play } from 'lucide-react';
+import { Link } from '../../router/Router';
 import { getAllSongs } from '../../utils/musicData';
 import { SongTable } from '../../components/explore/SongTable';
 import { updateSeo } from '../../utils/seo';
@@ -16,8 +17,8 @@ export const SongsIndexPage: React.FC = () => {
 
   useEffect(() => {
     updateSeo({
-      title: 'Indian Songs & Music Collection | Bachelor Baithak',
-      description: `Explore all ${allSongs.length} Indian songs in Bachelor Baithak across Hindi, Odia, Telugu, Tamil, Malayalam, Kannada, Punjabi, Marathi, and Sanskrit. Filter by movie soundtrack, year, or festive collection.`,
+      title: 'Indian Songs & MP3 Songs | Bachelor Baithak',
+      description: 'Browse Indian songs from the Bachelor Baithak music library. Find Hindi, Tamil, Telugu, Odia, Malayalam, Kannada and other songs by song name, artist, movie, language and year.',
       path: '/explore/songs',
       type: 'website',
     });
@@ -77,18 +78,27 @@ export const SongsIndexPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      {/* ─── Breadcrumbs ─── */}
+      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-sans text-stone-400">
+        <Link href="/" className="hover:text-amber-300 transition-colors">Home</Link>
+        <span className="text-stone-600">/</span>
+        <Link href="/explore" className="hover:text-amber-300 transition-colors">Explore</Link>
+        <span className="text-stone-600">/</span>
+        <span className="text-amber-400">Songs</span>
+      </nav>
+
       {/* ─── Header ─── */}
       <div className="border-b border-stone-800 pb-4 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <div className="text-[11px] font-sans font-medium uppercase tracking-wider text-amber-400 mb-1">
-              Complete Indian Music Catalog
+              Songs Library
             </div>
             <h1 className="font-display text-2xl sm:text-3xl font-medium text-stone-100">
-              Indian Songs & Music Collection
+              Indian Songs & MP3 Songs
             </h1>
             <p className="text-xs font-sans text-stone-400 mt-1">
-              Showing <strong className="text-amber-400 font-mono">{filteredSongs.length}</strong> of <span className="font-mono">{allSongs.length}</span> tracks
+              Showing <strong className="text-amber-400 font-mono">{filteredSongs.length}</strong> of <span className="font-mono">{allSongs.length}</span> songs
             </p>
           </div>
 
@@ -99,13 +109,13 @@ export const SongsIndexPage: React.FC = () => {
               className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-[#f59e0b] bg-[#f59e0b] hover:bg-amber-400 active:scale-98 text-stone-950 text-xs font-sans font-semibold transition-all cursor-pointer w-full sm:w-auto shrink-0 shadow-sm"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
-              <span>Play Filtered Songs ({filteredSongs.length})</span>
+              <span>Play Songs ({filteredSongs.length})</span>
             </button>
           )}
         </div>
 
         <p className="text-xs text-stone-400 font-sans leading-relaxed max-w-3xl">
-          Browse the complete Bachelor Baithak music archive of {allSongs.length} curated songs across Hindi, Odia, Telugu, Tamil, Malayalam, Kannada, Punjabi, Marathi, and Sanskrit devotional traditions. Filter by language, movie soundtrack, year, or festive collection, or start listening sequentially as in the live baithak room.
+          Browse Indian songs from the Bachelor Baithak music library. Find Hindi, Tamil, Telugu, Odia, Malayalam, Kannada and other songs by song name, artist, movie, language and year.
         </p>
       </div>
 
@@ -119,7 +129,7 @@ export const SongsIndexPage: React.FC = () => {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Filter by title, artist, movie, or #number..."
+              placeholder="Search by song, artist, movie, or track number..."
               className="w-full pl-9 pr-3 py-2 border border-stone-700 bg-stone-900/90 text-stone-100 text-xs font-sans placeholder:text-stone-500 focus:outline-none focus:border-[#f59e0b]"
             />
           </div>
@@ -163,16 +173,16 @@ export const SongsIndexPage: React.FC = () => {
               aria-label="Filter by collection"
               className="w-full sm:w-auto px-2.5 py-2 border border-stone-700 bg-stone-900 text-stone-300 focus:outline-none focus:border-[#f59e0b]"
             >
-              <option value="all">All Collections</option>
-              <option value="normal">Normal Baithak (204)</option>
-              <option value="ganesh">Ganesh Puja (69)</option>
+              <option value="all">All Songs</option>
+              <option value="normal">Baithak Songs (204)</option>
+              <option value="ganesh">Ganesh Puja Songs (69)</option>
             </select>
           </div>
         </div>
       </div>
 
       {/* ─── Songs Table ─── */}
-      <SongTable tracks={filteredSongs} contextName="Songs Archive" />
+      <SongTable tracks={filteredSongs} contextName="Indian Songs" />
     </div>
   );
 };

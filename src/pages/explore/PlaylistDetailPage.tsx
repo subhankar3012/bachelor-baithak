@@ -31,15 +31,15 @@ export const PlaylistDetailPage: React.FC<PlaylistDetailPageProps> = ({ slug }) 
     if (!playlist) {
       updateSeo({
         title: 'Playlist Not Found | Bachelor Baithak',
-        description: 'The requested playlist could not be found in Bachelor Baithak.',
+        description: 'The requested playlist could not be found in the Bachelor Baithak music library.',
         path: `/explore/playlists/${slug}`,
         noIndex: true,
       });
       return;
     }
 
-    const titleStr = `${playlist.title} | Bachelor Baithak`;
-    const descStr = `${playlist.description} Featuring ${playlist.tracks.length} handpicked songs on Bachelor Baithak.`;
+    const titleStr = `${playlist.title} | Indian Music Playlist | Bachelor Baithak`;
+    const descStr = `${playlist.description} Featuring ${playlist.tracks.length} songs on Bachelor Baithak.`;
 
     updateSeo({
       title: titleStr,
@@ -73,7 +73,7 @@ export const PlaylistDetailPage: React.FC<PlaylistDetailPageProps> = ({ slug }) 
         </Link>
         <h1 className="font-display text-2xl text-stone-100">Playlist Not Found</h1>
         <p className="text-xs font-sans text-stone-400">
-          We couldn&apos;t find a playlist matching &ldquo;{slug}&rdquo; in our catalog.
+          We couldn&apos;t find playlist &ldquo;{slug}&rdquo; in the Bachelor Baithak music library.
         </p>
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -104,13 +104,13 @@ export const PlaylistDetailPage: React.FC<PlaylistDetailPageProps> = ({ slug }) 
     <div className="space-y-8">
       {/* Breadcrumbs */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-sans text-stone-400">
-        <Link href="/" className="hover:text-amber-300 transition-colors">Home</Link>
+        <Link href="/" className="hover:text-stone-300 transition-colors">Home</Link>
         <span className="text-stone-600">/</span>
-        <Link href="/explore" className="hover:text-amber-300 transition-colors">Explore</Link>
+        <Link href="/explore" className="hover:text-stone-300 transition-colors">Explore</Link>
         <span className="text-stone-600">/</span>
-        <Link href="/explore/playlists" className="hover:text-amber-300 transition-colors">Playlists</Link>
+        <Link href="/explore/playlists" className="hover:text-stone-300 transition-colors">Playlists</Link>
         <span className="text-stone-600">/</span>
-        <span className="text-amber-400 truncate">{playlist.title}</span>
+        <span className="text-stone-300 font-medium truncate">{playlist.title}</span>
       </nav>
 
       {/* ─── Hero Playlist Header (Boxed & Editorial) ─── */}
@@ -118,7 +118,7 @@ export const PlaylistDetailPage: React.FC<PlaylistDetailPageProps> = ({ slug }) 
         <div className="w-36 h-36 xs:w-44 xs:h-44 sm:w-48 sm:h-48 lg:w-[260px] lg:h-[260px] xl:w-[280px] xl:h-[280px] border border-stone-700 bg-stone-900 shrink-0 overflow-hidden relative shadow-2xl mx-auto sm:mx-0">
           <img
             src={playlist.cover}
-            alt={`${playlist.title} curated Indian music playlist cover`}
+            alt={`${playlist.title} playlist cover`}
             className="w-full h-full object-cover"
           />
           <div className="absolute top-2 left-2 px-2 py-0.5 bg-black/80 border border-white/10 text-[10px] font-sans font-medium uppercase tracking-wider text-amber-300">
@@ -129,7 +129,7 @@ export const PlaylistDetailPage: React.FC<PlaylistDetailPageProps> = ({ slug }) 
         <div className="flex-1 space-y-3 lg:space-y-4 w-full">
           <div className="text-[11px] font-sans font-medium uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
             <ListMusic className="w-3.5 h-3.5" />
-            <span>Curated Listening Playlist</span>
+            <span>Playlist</span>
           </div>
 
           <h1 className="font-display text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-medium text-stone-100 leading-tight">
@@ -210,7 +210,7 @@ export const PlaylistDetailPage: React.FC<PlaylistDetailPageProps> = ({ slug }) 
         <div className="space-y-4 pt-4">
           <div className="border-b border-stone-800 pb-2">
             <h3 className="font-display text-lg sm:text-xl font-medium text-stone-100">
-              More Curated Indian Music Playlists
+              More Playlists
             </h3>
           </div>
 
@@ -229,7 +229,7 @@ export const PlaylistDetailPage: React.FC<PlaylistDetailPageProps> = ({ slug }) 
                 </div>
                 <div className="text-xs font-sans text-stone-400 mt-1 flex items-center justify-between">
                   <span><strong className="font-mono text-stone-300 font-normal">{p.tracks.length}</strong> tracks</span>
-                  <span className="text-amber-400 font-medium group-hover:translate-x-0.5 transition-transform">Listen →</span>
+                  <span className="text-amber-400 font-medium group-hover:translate-x-0.5 transition-transform">View Playlist →</span>
                 </div>
               </Link>
             ))}

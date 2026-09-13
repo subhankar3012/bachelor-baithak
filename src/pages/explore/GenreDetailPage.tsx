@@ -16,7 +16,7 @@ export const GenreDetailPage: React.FC<GenreDetailPageProps> = ({ slug }) => {
   if (!genre) {
     setExploreSEO({
       title: 'Genre Not Found | Bachelor Baithak',
-      description: 'The requested genre could not be found in the Bachelor Baithak music catalog.',
+      description: 'The requested genre could not be found in the Bachelor Baithak music library.',
       noIndex: true,
     });
 
@@ -36,14 +36,14 @@ export const GenreDetailPage: React.FC<GenreDetailPageProps> = ({ slug }) => {
         </Link>
         <h1 className="font-display text-2xl text-stone-100">Genre Not Found</h1>
         <p className="text-xs font-sans text-stone-400">
-          We couldn&apos;t find this genre in the Bachelor Baithak catalog.
+          We couldn&apos;t find this genre in the Bachelor Baithak music library.
         </p>
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/explore/genres"
             className="inline-block px-5 py-2.5 bg-amber-500 text-stone-950 font-sans font-medium text-xs hover:bg-amber-400 transition-colors"
           >
-            ← Return to All Genres
+            ← Back to All Genres
           </Link>
           <Link
             href="/"
@@ -57,8 +57,8 @@ export const GenreDetailPage: React.FC<GenreDetailPageProps> = ({ slug }) => {
   }
 
   setExploreSEO({
-    title: `${genre.title} Songs & Music | Bachelor Baithak`,
-    description: `${genre.description} Featuring ${genre.tracks.length} songs in the Bachelor Baithak catalog.`,
+    title: `${genre.title} | Bachelor Baithak`,
+    description: `${genre.description} Featuring ${genre.tracks.length} songs in the Bachelor Baithak music library.`,
     canonicalPath: `/explore/genres/${genre.slug}`,
   });
 
@@ -78,13 +78,13 @@ export const GenreDetailPage: React.FC<GenreDetailPageProps> = ({ slug }) => {
     <div className="space-y-8">
       {/* Breadcrumbs */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-sans text-stone-400">
-        <Link href="/" className="hover:text-amber-300 transition-colors">Home</Link>
+        <Link href="/" className="hover:text-stone-300 transition-colors">Home</Link>
         <span className="text-stone-600">/</span>
-        <Link href="/explore" className="hover:text-amber-300 transition-colors">Explore</Link>
+        <Link href="/explore" className="hover:text-stone-300 transition-colors">Explore</Link>
         <span className="text-stone-600">/</span>
-        <Link href="/explore/genres" className="hover:text-amber-300 transition-colors">Genres</Link>
+        <Link href="/explore/genres" className="hover:text-stone-300 transition-colors">Genres</Link>
         <span className="text-stone-600">/</span>
-        <span className="text-amber-400 truncate">{genre.title}</span>
+        <span className="text-stone-300 font-medium truncate">{genre.title}</span>
       </nav>
 
       {/* Header Banner */}
@@ -92,7 +92,7 @@ export const GenreDetailPage: React.FC<GenreDetailPageProps> = ({ slug }) => {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 sm:gap-6">
           <div>
             <div className="inline-block px-2.5 py-1 text-[11px] font-sans font-medium tracking-wider uppercase bg-amber-500/10 text-amber-300 border border-amber-500/30 mb-2.5">
-              Genre Curation
+              Genre
             </div>
             <h1 className="text-xl xs:text-2xl sm:text-3xl font-display font-medium text-stone-100 tracking-tight">
               {genre.title}
@@ -133,7 +133,7 @@ export const GenreDetailPage: React.FC<GenreDetailPageProps> = ({ slug }) => {
       {/* Song Table */}
       <div className="space-y-4">
         <h2 className="font-display text-lg sm:text-xl font-medium text-stone-100">
-          Tracks in {genre.title}
+          Songs in {genre.title}
         </h2>
         <SongTable tracks={genre.tracks} />
       </div>

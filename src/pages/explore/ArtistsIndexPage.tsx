@@ -11,8 +11,8 @@ export const ArtistsIndexPage: React.FC = () => {
 
   useEffect(() => {
     updateSeo({
-      title: 'Indian Music Artists & Singers Directory | Bachelor Baithak',
-      description: `Explore ${allArtists.length} vocalists, playback singers, music directors and lyricists across Indian languages in the Bachelor Baithak collection.`,
+      title: 'Indian Singers & Artists | Bachelor Baithak',
+      description: 'Browse singers and music artists in the Bachelor Baithak library. Open an artist to find their songs, movies and other music available on Bachelor Baithak.',
       path: '/explore/artists',
       type: 'website',
     });
@@ -53,26 +53,26 @@ export const ArtistsIndexPage: React.FC = () => {
     <div className="space-y-6">
       {/* Breadcrumbs */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-sans text-stone-400">
-        <Link href="/" className="hover:text-amber-300 transition-colors">Home</Link>
+        <Link href="/" className="hover:text-stone-300 transition-colors">Home</Link>
         <span className="text-stone-600">/</span>
-        <Link href="/explore" className="hover:text-amber-300 transition-colors">Explore</Link>
+        <Link href="/explore" className="hover:text-stone-300 transition-colors">Explore</Link>
         <span className="text-stone-600">/</span>
-        <span className="text-amber-400">Artists</span>
+        <span className="text-stone-300 font-medium">Artists</span>
       </nav>
 
       {/* ─── Header ─── */}
       <div className="border-b border-stone-800 pb-4 space-y-2">
         <div className="text-[11px] font-sans font-medium uppercase tracking-wider text-amber-400">
-          Artist Discographies & Catalogs
+          Singers & Artists
         </div>
         <h1 className="font-display text-2xl sm:text-3xl font-medium text-stone-100">
-          Indian Music Artists & Singers Directory
+          Indian Singers & Artists
         </h1>
         <p className="text-xs sm:text-sm font-sans text-stone-400 leading-relaxed max-w-3xl">
-          Browse our curated directory of Indian playback singers, music directors, lyricists, and bands featured in Bachelor Baithak. Discover artist discographies spanning Hindi film soundtracks, regional Indian folk compositions, and indie melodies.
+          Browse singers and music artists in the Bachelor Baithak library. Open an artist to find their songs, movies and other music available on Bachelor Baithak.
         </p>
         <p className="text-xs font-sans text-stone-400 pt-1">
-          Showing <strong className="text-amber-400 font-mono">{filteredArtists.length}</strong> of <span className="font-mono">{allArtists.length}</span> artists
+          Showing <strong className="text-stone-200 font-mono">{filteredArtists.length}</strong> of <span className="font-mono">{allArtists.length}</span> artists
         </p>
       </div>
 
@@ -84,7 +84,7 @@ export const ArtistsIndexPage: React.FC = () => {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search artist by name..."
+            placeholder="Search artist or singer by name..."
             className="w-full pl-9 pr-4 py-2 border border-stone-700 bg-stone-900/90 text-stone-100 text-xs font-sans placeholder:text-stone-500 focus:outline-none focus:border-[#f59e0b]"
           />
         </div>
@@ -119,7 +119,7 @@ export const ArtistsIndexPage: React.FC = () => {
             <div className="w-12 h-12 border border-stone-800 bg-stone-900 overflow-hidden shrink-0">
               <img
                 src={artist.representativeCover}
-                alt={`${artist.name} — Indian artist discography on Bachelor Baithak`}
+                alt={`${artist.name} songs on Bachelor Baithak`}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                 loading="lazy"
                 onError={(e) => {

@@ -7,8 +7,8 @@ export const GenresIndexPage: React.FC = () => {
   const genres = getAllGenres();
 
   setExploreSEO({
-    title: 'Browse Indian Music by Genre & Mood | Bachelor Baithak',
-    description: 'Explore Bollywood hits, devotional Ganpati hymns, South Indian tracks, Odia regional folk, and upbeat party songs on Bachelor Baithak.',
+    title: 'Indian Music Genres | Bachelor Baithak',
+    description: 'Browse songs by music genre in the Bachelor Baithak library. Find Bollywood, devotional, South Indian, Odia folk-pop, party and other available music categories.',
     canonicalPath: '/explore/genres',
   });
 
@@ -16,23 +16,23 @@ export const GenresIndexPage: React.FC = () => {
     <div className="space-y-8">
       {/* Breadcrumbs */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-sans text-stone-400">
-        <Link href="/" className="hover:text-amber-300 transition-colors">Home</Link>
+        <Link href="/" className="hover:text-stone-300 transition-colors">Home</Link>
         <span className="text-stone-600">/</span>
-        <Link href="/explore" className="hover:text-amber-300 transition-colors">Explore</Link>
+        <Link href="/explore" className="hover:text-stone-300 transition-colors">Explore</Link>
         <span className="text-stone-600">/</span>
-        <span className="text-amber-400">Genres</span>
+        <span className="text-stone-300 font-medium">Genres</span>
       </nav>
 
       {/* Header */}
       <div className="border border-stone-800 bg-[#14100c] p-6 sm:p-8 space-y-2">
         <div className="inline-block px-2.5 py-1 text-[11px] font-sans font-medium tracking-wider uppercase bg-amber-500/10 text-amber-300 border border-amber-500/30">
-          Indian Music Genres & Moods
+          Music Genres
         </div>
         <h1 className="text-2xl sm:text-3xl font-display font-medium text-stone-100 tracking-tight">
-          Browse Music by Genre & Mood
+          Indian Music Genres
         </h1>
         <p className="text-xs sm:text-sm font-sans text-stone-400 max-w-2xl leading-relaxed">
-          From soulful midnight acoustic sessions to thunderous festival aartis and upbeat party tracks, discover our handpicked collection spanning Indian cinema and regional folk traditions.
+          Browse songs by music genre in the Bachelor Baithak library. Find Bollywood, devotional, South Indian, Odia folk-pop, party and other available music categories.
         </p>
       </div>
 
@@ -47,10 +47,10 @@ export const GenresIndexPage: React.FC = () => {
             <div>
               <div className="flex items-center justify-between mb-4">
                 <span className="text-xs font-sans text-stone-400">
-                  <strong className="font-mono text-amber-400 font-normal">{genre.tracks.length}</strong> Tracks
+                  <strong className="font-mono text-amber-400 font-normal">{genre.tracks.length}</strong> Songs
                 </span>
                 <span className="text-xs font-sans text-stone-400 group-hover:text-amber-400 group-hover:translate-x-0.5 transition-all">
-                  Explore →
+                  View Songs →
                 </span>
               </div>
               <h2 className="text-xl font-display font-medium text-stone-100 group-hover:text-amber-200 transition-colors">
@@ -62,7 +62,7 @@ export const GenresIndexPage: React.FC = () => {
             </div>
 
             <div className="mt-6 pt-4 border-t border-stone-800/80 flex items-center justify-between text-xs font-sans text-stone-400">
-              <span>Collection Archive</span>
+              <span>Music Category</span>
               <span className="text-amber-400 font-medium">View Songs</span>
             </div>
           </Link>

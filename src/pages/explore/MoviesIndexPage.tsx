@@ -10,8 +10,8 @@ export const MoviesIndexPage: React.FC = () => {
 
   useEffect(() => {
     updateSeo({
-      title: 'Indian Movie Soundtracks & Film Albums | Bachelor Baithak',
-      description: `Explore ${allMovies.length} Indian film soundtracks, movie albums, and regional cinema music collections curated on Bachelor Baithak.`,
+      title: 'Indian Movies & Soundtracks | Bachelor Baithak',
+      description: 'Browse movies and their songs in the Bachelor Baithak music library. Find songs from Bollywood and regional Indian movies by movie name, artist and language.',
       path: '/explore/movies',
       type: 'website',
     });
@@ -33,26 +33,26 @@ export const MoviesIndexPage: React.FC = () => {
     <div className="space-y-6">
       {/* Breadcrumbs */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-sans text-stone-400">
-        <Link href="/" className="hover:text-amber-300 transition-colors">Home</Link>
+        <Link href="/" className="hover:text-stone-300 transition-colors">Home</Link>
         <span className="text-stone-600">/</span>
-        <Link href="/explore" className="hover:text-amber-300 transition-colors">Explore</Link>
+        <Link href="/explore" className="hover:text-stone-300 transition-colors">Explore</Link>
         <span className="text-stone-600">/</span>
-        <span className="text-amber-400">Soundtracks</span>
+        <span className="text-stone-300 font-medium">Movies</span>
       </nav>
 
       {/* ─── Header ─── */}
       <div className="border-b border-stone-800 pb-4 space-y-2">
         <div className="text-[11px] font-sans font-medium uppercase tracking-wider text-amber-400">
-          Original Film Soundtracks & OST Albums
+          Movies & Soundtracks
         </div>
         <h1 className="font-display text-2xl sm:text-3xl font-medium text-stone-100">
-          Indian Movie Soundtracks & Film Albums
+          Indian Movies & Soundtracks
         </h1>
         <p className="text-xs sm:text-sm font-sans text-stone-400 leading-relaxed max-w-3xl">
-          Explore soundtrack albums from Hindi cinema and regional Indian film industries. Listen to full tracklists, discover featured playback singers and composers, and enjoy original recordings from iconic films.
+          Browse movies and their songs in the Bachelor Baithak music library. Find songs from Bollywood and regional Indian movies by movie name, artist and language.
         </p>
         <p className="text-xs font-sans text-stone-400 pt-1">
-          Showing <strong className="text-amber-400 font-mono">{filteredMovies.length}</strong> of <span className="font-mono">{allMovies.length}</span> soundtracks
+          Showing <strong className="text-stone-200 font-mono">{filteredMovies.length}</strong> of <span className="font-mono">{allMovies.length}</span> movies
         </p>
       </div>
 
@@ -64,7 +64,7 @@ export const MoviesIndexPage: React.FC = () => {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search soundtrack or film title..."
+            placeholder="Search movie or album title..."
             className="w-full pl-9 pr-4 py-2 border border-stone-700 bg-stone-900/90 text-stone-100 text-xs font-sans placeholder:text-stone-500 focus:outline-none focus:border-[#f59e0b]"
           />
         </div>
@@ -81,7 +81,7 @@ export const MoviesIndexPage: React.FC = () => {
             <div className="aspect-square border-b border-stone-800 bg-stone-900 overflow-hidden relative">
               <img
                 src={movie.cover}
-                alt={`${movie.title} soundtrack album cover (${movie.year || 'OST'}) on Bachelor Baithak`}
+                alt={`${movie.title} movie songs on Bachelor Baithak`}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 loading="lazy"
               />
@@ -107,7 +107,7 @@ export const MoviesIndexPage: React.FC = () => {
               </div>
 
               <div className="mt-3 pt-2 border-t border-stone-800/60 flex items-center justify-between text-xs font-sans text-stone-400 group-hover:text-amber-400">
-                <span>View Soundtrack</span>
+                <span>View Movie Songs</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </div>
             </div>
@@ -117,7 +117,7 @@ export const MoviesIndexPage: React.FC = () => {
 
       {filteredMovies.length === 0 && (
         <div className="p-8 text-center border border-stone-800 bg-stone-900/30 text-stone-400 font-mono text-xs">
-          No movies or soundtracks found matching your search.
+          No movies found matching your search.
         </div>
       )}
     </div>

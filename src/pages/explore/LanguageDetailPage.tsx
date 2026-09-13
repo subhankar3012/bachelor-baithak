@@ -16,7 +16,7 @@ export const LanguageDetailPage: React.FC<LanguageDetailPageProps> = ({ slug }) 
   if (!lang) {
     setExploreSEO({
       title: 'Language Not Found | Bachelor Baithak',
-      description: 'The requested language could not be found in the Bachelor Baithak music catalog.',
+      description: 'The requested language could not be found in the Bachelor Baithak music library.',
       noIndex: true,
     });
 
@@ -36,14 +36,14 @@ export const LanguageDetailPage: React.FC<LanguageDetailPageProps> = ({ slug }) 
         </Link>
         <h1 className="font-display text-2xl text-stone-100">Language Not Found</h1>
         <p className="text-xs font-sans text-stone-400">
-          We couldn&apos;t find songs in this language in the Bachelor Baithak catalog.
+          We couldn&apos;t find songs in this language in the Bachelor Baithak music library.
         </p>
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/explore/languages"
             className="inline-block px-5 py-2.5 bg-amber-500 text-stone-950 font-sans font-medium text-xs hover:bg-amber-400 transition-colors"
           >
-            ← Return to All Languages
+            ← Back to All Languages
           </Link>
           <Link
             href="/"
@@ -59,8 +59,8 @@ export const LanguageDetailPage: React.FC<LanguageDetailPageProps> = ({ slug }) 
   const seoDescription = getLanguageSeoDescription(lang);
 
   setExploreSEO({
-    title: `${lang.language} Songs & ${lang.language} Music | Bachelor Baithak`,
-    description: `${seoDescription} Explore ${lang.songCount} tracks by ${lang.topArtists.slice(0, 3).join(', ')} and more.`,
+    title: `${lang.language} Songs | Bachelor Baithak`,
+    description: `${seoDescription} Listen to ${lang.songCount} ${lang.language} songs on Bachelor Baithak.`,
     canonicalPath: `/explore/languages/${lang.slug}`,
   });
 
@@ -80,13 +80,13 @@ export const LanguageDetailPage: React.FC<LanguageDetailPageProps> = ({ slug }) 
     <div className="space-y-8">
       {/* Breadcrumb (Responsive wrap) */}
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs font-sans text-stone-400">
-        <Link href="/" className="py-0.5 hover:text-amber-300 transition-colors inline-block">Home</Link>
+        <Link href="/" className="py-0.5 hover:text-stone-300 transition-colors inline-block">Home</Link>
         <span className="text-stone-600">/</span>
-        <Link href="/explore" className="py-0.5 hover:text-amber-300 transition-colors inline-block">Explore</Link>
+        <Link href="/explore" className="py-0.5 hover:text-stone-300 transition-colors inline-block">Explore</Link>
         <span className="text-stone-600">/</span>
-        <Link href="/explore/languages" className="py-0.5 hover:text-amber-300 transition-colors inline-block">Languages</Link>
+        <Link href="/explore/languages" className="py-0.5 hover:text-stone-300 transition-colors inline-block">Languages</Link>
         <span className="text-stone-600">/</span>
-        <span className="text-amber-400 py-0.5 inline-block">{lang.language} Music</span>
+        <span className="text-stone-300 font-medium py-0.5 inline-block">{lang.language} Songs</span>
       </nav>
 
       {/* Header Banner */}
@@ -94,10 +94,10 @@ export const LanguageDetailPage: React.FC<LanguageDetailPageProps> = ({ slug }) 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 sm:gap-6">
           <div>
             <div className="inline-block px-2.5 py-1 text-[11px] font-sans font-medium tracking-wider uppercase bg-amber-500/10 text-amber-300 border border-amber-500/30 mb-2.5">
-              Indian Linguistic Archive
+              Language
             </div>
             <h1 className="text-xl xs:text-2xl sm:text-3xl font-display font-medium text-stone-100 tracking-tight">
-              {lang.language} Songs & {lang.language} Music
+              {lang.language} Songs
             </h1>
             <p className="mt-2 text-xs sm:text-sm font-sans text-stone-400 max-w-2xl leading-relaxed">
               {seoDescription}
@@ -145,7 +145,7 @@ export const LanguageDetailPage: React.FC<LanguageDetailPageProps> = ({ slug }) 
       {/* Song Table */}
       <div className="space-y-4">
         <h2 className="font-display text-lg sm:text-xl font-medium text-stone-100">
-          Featured {lang.language} Songs & Soundtracks (<span className="font-mono font-normal">{lang.songCount}</span>)
+          All {lang.language} Songs (<span className="font-mono font-normal">{lang.songCount}</span>)
         </h2>
         <SongTable tracks={lang.tracks} />
       </div>

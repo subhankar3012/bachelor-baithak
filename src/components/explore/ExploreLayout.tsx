@@ -134,7 +134,7 @@ export const ExploreLayout: React.FC<ExploreLayoutProps> = ({ children }) => {
               href="/explore"
               className="text-[11px] font-sans tracking-wider uppercase px-2 py-0.5 border border-amber-500/30 bg-amber-500/10 text-amber-300 font-medium hover:border-amber-400 transition-colors"
             >
-              Archive
+              Explore
             </Link>
           </div>
 
@@ -400,22 +400,22 @@ export const ExploreLayout: React.FC<ExploreLayoutProps> = ({ children }) => {
             {/* 1. Explore Section */}
             <div className="space-y-2">
               <div className="text-xs font-sans uppercase tracking-wider text-amber-400/90 font-semibold">
-                Indian Music & Discovery
+                Explore Music
               </div>
               <ul className="space-y-1.5 text-stone-400">
                 <li>
                   <Link href="/explore" className="hover:text-amber-300 transition-colors block py-1">
-                    Discovery Hub
+                    Explore Home
                   </Link>
                 </li>
                 <li>
                   <Link href="/explore/songs" className="hover:text-amber-300 transition-colors block py-1">
-                    Hindi Songs & Music Archive
+                    All Songs
                   </Link>
                 </li>
                 <li>
                   <Link href="/explore/playlists" className="hover:text-amber-300 transition-colors block py-1">
-                    Curated Indian Music Playlists
+                    Playlists
                   </Link>
                 </li>
               </ul>
@@ -429,22 +429,22 @@ export const ExploreLayout: React.FC<ExploreLayoutProps> = ({ children }) => {
               <ul className="space-y-1.5 text-stone-400">
                 <li>
                   <Link href="/explore/artists" className="hover:text-amber-300 transition-colors block py-1">
-                    Singers & Music Artists
+                    Singers & Artists
                   </Link>
                 </li>
                 <li>
                   <Link href="/explore/movies" className="hover:text-amber-300 transition-colors block py-1">
-                    Indian Movie Soundtracks
+                    Movies & Soundtracks
                   </Link>
                 </li>
                 <li>
                   <Link href="/explore/genres" className="hover:text-amber-300 transition-colors block py-1">
-                    Musical Genres & Moods
+                    Genres
                   </Link>
                 </li>
                 <li>
                   <Link href="/explore/languages" className="hover:text-amber-300 transition-colors block py-1">
-                    Languages Archive
+                    Languages
                   </Link>
                 </li>
               </ul>
@@ -453,27 +453,27 @@ export const ExploreLayout: React.FC<ExploreLayoutProps> = ({ children }) => {
             {/* 3. Bachelor Baithak Section */}
             <div className="space-y-2">
               <div className="text-xs font-sans uppercase tracking-wider text-amber-400/90 font-semibold">
-                The Baithak
+                Bachelor Baithak
               </div>
               <ul className="space-y-1.5 text-stone-400">
                 <li>
                   <Link href="/" className="hover:text-amber-300 transition-colors block py-1">
-                    Live Baithak Room (Homepage)
+                    Live Baithak Room
                   </Link>
                 </li>
                 <li>
                   <Link href="/about" className="hover:text-amber-300 transition-colors block py-1">
-                    About Bachelor Baithak
+                    About Us
                   </Link>
                 </li>
                 <li>
                   <Link href="/faq" className="hover:text-amber-300 transition-colors block py-1">
-                    Frequently Asked Questions (FAQ)
+                    FAQ
                   </Link>
                 </li>
                 <li>
                   <Link href="/explore/search" className="hover:text-amber-300 transition-colors block py-1">
-                    Search Songs & Artists
+                    Search Songs
                   </Link>
                 </li>
                 <li>
@@ -487,7 +487,7 @@ export const ExploreLayout: React.FC<ExploreLayoutProps> = ({ children }) => {
                 </li>
                 <li>
                   <Link href="/cookies" className="hover:text-stone-300 text-stone-500 transition-colors block py-1 text-[11px]">
-                    Cookie & Storage Preferences
+                    Cookie Preferences
                   </Link>
                 </li>
               </ul>

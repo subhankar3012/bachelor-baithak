@@ -18,7 +18,7 @@ export const ArtistDetailPage: React.FC<ArtistDetailPageProps> = ({ slug }) => {
     if (!artist) {
       updateSeo({
         title: 'Artist Not Found | Bachelor Baithak',
-        description: 'The requested artist could not be found in the Bachelor Baithak catalog.',
+        description: 'The requested artist could not be found in the Bachelor Baithak music library.',
         path: `/explore/artists/${slug}`,
         noIndex: true,
       });
@@ -59,7 +59,7 @@ export const ArtistDetailPage: React.FC<ArtistDetailPageProps> = ({ slug }) => {
         </Link>
         <h1 className="font-display text-2xl text-stone-100">Artist Not Found</h1>
         <p className="text-xs font-sans text-stone-400">
-          We couldn&apos;t find an artist matching &ldquo;{slug}&rdquo; in our catalog.
+          We couldn&apos;t find artist &ldquo;{slug}&rdquo; in the Bachelor Baithak music library.
         </p>
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -90,13 +90,13 @@ export const ArtistDetailPage: React.FC<ArtistDetailPageProps> = ({ slug }) => {
     <div className="space-y-8">
       {/* Breadcrumbs */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-sans text-stone-400">
-        <Link href="/" className="hover:text-amber-300 transition-colors">Home</Link>
+        <Link href="/" className="hover:text-stone-300 transition-colors">Home</Link>
         <span className="text-stone-600">/</span>
-        <Link href="/explore" className="hover:text-amber-300 transition-colors">Explore</Link>
+        <Link href="/explore" className="hover:text-stone-300 transition-colors">Explore</Link>
         <span className="text-stone-600">/</span>
-        <Link href="/explore/artists" className="hover:text-amber-300 transition-colors">Artists</Link>
+        <Link href="/explore/artists" className="hover:text-stone-300 transition-colors">Artists</Link>
         <span className="text-stone-600">/</span>
-        <span className="text-amber-400 truncate">{artist.name}</span>
+        <span className="text-stone-300 font-medium truncate">{artist.name}</span>
       </nav>
 
       {/* ─── Hero Artist Header (Boxed & Editorial) ─── */}
@@ -104,14 +104,14 @@ export const ArtistDetailPage: React.FC<ArtistDetailPageProps> = ({ slug }) => {
         <div className="w-28 h-28 xs:w-36 xs:h-36 sm:w-40 sm:h-40 lg:w-[240px] lg:h-[240px] xl:w-[260px] xl:h-[260px] border border-stone-700 bg-stone-900 shrink-0 overflow-hidden shadow-xl mx-auto sm:mx-0">
           <img
             src={artist.representativeCover}
-            alt={`${artist.name} — Indian music artist profile on Bachelor Baithak`}
+            alt={`${artist.name} songs on Bachelor Baithak`}
             className="w-full h-full object-cover"
           />
         </div>
 
         <div className="flex-1 space-y-3 lg:space-y-4 w-full">
           <div className="text-[11px] font-sans font-medium uppercase tracking-wider text-amber-400">
-            Featured Artist Profile
+            Artist Profile
           </div>
 
           <h1 className="font-display text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-medium text-stone-100 leading-tight">
@@ -130,7 +130,7 @@ export const ArtistDetailPage: React.FC<ArtistDetailPageProps> = ({ slug }) => {
                 href={`/explore/languages/${slugify(lang)}`}
                 className="px-2.5 py-0.5 border border-stone-800 bg-stone-900 text-stone-300 hover:text-amber-300 hover:border-amber-500/40 text-[11px] transition-colors"
               >
-                {lang} Music
+                {lang} Songs
               </Link>
             ))}
           </div>
@@ -142,7 +142,7 @@ export const ArtistDetailPage: React.FC<ArtistDetailPageProps> = ({ slug }) => {
               className="min-h-[44px] inline-flex items-center justify-center gap-2 w-full sm:w-auto lg:w-auto px-5 lg:px-8 py-2.5 border border-[#f59e0b] bg-[#f59e0b] hover:bg-amber-400 active:scale-98 text-stone-950 font-sans text-xs font-semibold transition-all cursor-pointer shadow-sm"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
-              <span>Play All {artist.name} Songs ({artist.songCount})</span>
+              <span>Play Songs ({artist.songCount})</span>
             </button>
           </div>
         </div>
@@ -153,9 +153,9 @@ export const ArtistDetailPage: React.FC<ArtistDetailPageProps> = ({ slug }) => {
         <div className="border-b border-stone-800 pb-2 flex items-center justify-between">
           <h2 className="font-display text-lg sm:text-xl font-medium text-stone-100 flex items-center gap-2.5">
             <Music className="w-4 h-4 text-[#f59e0b]" />
-            <span>Songs by {artist.name} in Bachelor Baithak</span>
+            <span>{artist.name} Songs</span>
           </h2>
-          <span className="text-xs font-sans text-stone-400"><strong className="font-mono text-stone-300 font-normal">{artist.tracks.length}</strong> tracks</span>
+          <span className="text-xs font-sans text-stone-400"><strong className="font-mono text-stone-300 font-normal">{artist.tracks.length}</strong> songs</span>
         </div>
 
         <SongTable tracks={artist.tracks} contextName={`${artist.name} Songs`} />
@@ -167,7 +167,7 @@ export const ArtistDetailPage: React.FC<ArtistDetailPageProps> = ({ slug }) => {
           <div className="border-b border-stone-800 pb-2">
             <h2 className="font-display text-lg sm:text-xl font-medium text-stone-100 flex items-center gap-2.5">
               <Film className="w-4 h-4 text-[#f59e0b]" />
-              <span>Movie Soundtracks & Albums Featuring {artist.name}</span>
+              <span>Movies with Songs by {artist.name}</span>
             </h2>
           </div>
 
@@ -182,7 +182,7 @@ export const ArtistDetailPage: React.FC<ArtistDetailPageProps> = ({ slug }) => {
                   {movie}
                 </div>
                 <div className="text-xs font-sans text-stone-400 mt-1 flex items-center gap-1">
-                  <span>Soundtrack</span>
+                  <span>View Movie Songs</span>
                   <span>→</span>
                 </div>
               </Link>

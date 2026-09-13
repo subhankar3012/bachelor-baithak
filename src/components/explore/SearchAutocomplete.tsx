@@ -13,7 +13,7 @@ interface SearchAutocompleteProps {
 }
 
 export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
-  placeholder = 'Search by song, singer (Arijit), movie (Dhurandhar), or year (2024)...',
+  placeholder = 'Search by song, singer, movie, language, or year...',
   initialQuery = '',
   className = '',
   autoFocus = false,
@@ -135,7 +135,7 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
           autoFocus={autoFocus}
           autoComplete="off"
           spellCheck={false}
-          aria-label="Search Bachelor Baithak Music Catalogue"
+          aria-label="Search Bachelor Baithak Music Library"
           aria-autocomplete="list"
           aria-expanded={isOpen}
           className="w-full pl-9 sm:pl-10 pr-12 sm:pr-24 py-2.5 sm:py-3 border border-stone-700 bg-stone-900/90 text-stone-100 text-xs sm:text-sm placeholder:text-stone-500 focus:outline-none focus:border-[#f59e0b] font-sans transition-colors"

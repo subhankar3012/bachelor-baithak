@@ -52,7 +52,7 @@ export const SongTable: React.FC<SongTableProps> = ({
   if (!tracks || tracks.length === 0) {
     return (
       <div className="border border-stone-800 bg-[#14100c] p-8 text-center text-xs font-mono text-stone-500">
-        No songs found matching the current criteria.
+        No songs found.
       </div>
     );
   }

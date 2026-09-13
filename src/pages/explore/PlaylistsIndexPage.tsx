@@ -22,8 +22,8 @@ export const PlaylistsIndexPage: React.FC = () => {
 
   useEffect(() => {
     updateSeo({
-      title: 'Curated Indian Music Playlists | Bachelor Baithak',
-      description: 'Explore handpicked Indian music playlists: late-night Hindi songs, nostalgic classics, road trip anthems, Sufi & acoustic sets, and regional gems.',
+      title: 'Indian Music Playlists | Bachelor Baithak',
+      description: 'Browse Bachelor Baithak playlists for Hindi songs, regional songs, devotional music, late night listening, road trips and more.',
       path: '/explore/playlists',
       type: 'website',
     });
@@ -33,26 +33,26 @@ export const PlaylistsIndexPage: React.FC = () => {
     <div className="space-y-6">
       {/* Breadcrumbs */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-sans text-stone-400">
-        <Link href="/" className="hover:text-amber-300 transition-colors">Home</Link>
+        <Link href="/" className="hover:text-stone-300 transition-colors">Home</Link>
         <span className="text-stone-600">/</span>
-        <Link href="/explore" className="hover:text-amber-300 transition-colors">Explore</Link>
+        <Link href="/explore" className="hover:text-stone-300 transition-colors">Explore</Link>
         <span className="text-stone-600">/</span>
-        <span className="text-amber-400">Playlists</span>
+        <span className="text-stone-300 font-medium">Playlists</span>
       </nav>
 
       {/* ─── Header ─── */}
       <div className="border-b border-stone-800 pb-4 space-y-2">
         <div className="text-[11px] font-sans font-medium uppercase tracking-wider text-amber-400">
-          Curated Moods & Listening Sets
+          Music Playlists
         </div>
         <h1 className="font-display text-2xl sm:text-3xl font-medium text-stone-100">
-          Curated Indian Music Playlists
+          Indian Music Playlists
         </h1>
         <p className="text-xs sm:text-sm font-sans text-stone-400 leading-relaxed max-w-3xl">
-          Stream handpicked Indian listening sets crafted for midnight contemplation, nostalgic road trips, acoustic evenings, and celebratory gatherings. Each playlist features uncompressed audio with deterministic sequential and shuffle playback.
+          Browse Bachelor Baithak playlists for Hindi songs, regional songs, devotional music, late night listening, road trips and more.
         </p>
         <p className="text-xs font-sans text-stone-400 pt-1">
-          <strong className="text-amber-400 font-mono">{playlists.length}</strong> curated listening sets available in Bachelor Baithak
+          <strong className="text-stone-200 font-mono">{playlists.length}</strong> playlists available in Bachelor Baithak
         </p>
       </div>
 
@@ -74,7 +74,7 @@ export const PlaylistsIndexPage: React.FC = () => {
             >
               <img
                 src={playlist.cover}
-                alt={`${playlist.title} Indian music playlist cover`}
+                alt={`${playlist.title} playlist cover`}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 loading="lazy"
               />
@@ -123,7 +123,7 @@ export const PlaylistsIndexPage: React.FC = () => {
                     href={`/explore/playlists/${playlist.slug}`}
                     className="px-3 py-1 border border-stone-800 hover:border-stone-700 bg-stone-900 text-stone-300 hover:text-white text-xs font-sans font-medium transition-colors"
                   >
-                    Listen →
+                    View Playlist →
                   </Link>
                 </div>
               </div>

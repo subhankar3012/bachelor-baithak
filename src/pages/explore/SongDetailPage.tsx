@@ -81,14 +81,14 @@ export const SongDetailPage: React.FC<SongDetailPageProps> = ({
     if (!track) {
       updateSeo({
         title: 'Song Not Found | Bachelor Baithak',
-        description: 'The requested song could not be found in the Bachelor Baithak music catalog.',
+        description: 'The requested song could not be found in the Bachelor Baithak music library.',
         path: canonicalUrl || '/explore/songs',
         noIndex: true,
       });
       return;
     }
 
-    const titleStr = `${track.title} — ${movieDisplayName} | Bachelor Baithak`;
+    const titleStr = `${track.title} — ${movieDisplayName} | ${track.language} Song | Bachelor Baithak`;
     const descStr = getSongSeoDescription(track);
 
     const breadcrumbItems = [
@@ -107,18 +107,12 @@ export const SongDetailPage: React.FC<SongDetailPageProps> = ({
       {
         '@type': 'ListItem',
         position: 3,
-        name: track.language,
-        item: `https://bachelorbaithak.netlify.app/explore/languages/${langSlug}`,
+        name: 'Songs',
+        item: 'https://bachelorbaithak.netlify.app/explore/songs',
       },
       {
         '@type': 'ListItem',
         position: 4,
-        name: movieDisplayName,
-        item: `https://bachelorbaithak.netlify.app/explore/movies/${movieSlug}`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 5,
         name: track.title,
         item: `https://bachelorbaithak.netlify.app${canonicalUrl}`,
       },
@@ -153,7 +147,7 @@ export const SongDetailPage: React.FC<SongDetailPageProps> = ({
         },
       ],
     });
-  }, [track, canonicalUrl, movieDisplayName, langSlug, movieSlug]);
+  }, [track, canonicalUrl, movieDisplayName]);
 
   if (!track) {
     return (
@@ -172,7 +166,7 @@ export const SongDetailPage: React.FC<SongDetailPageProps> = ({
         </Link>
         <h1 className="font-display text-2xl text-stone-100">Song Not Found</h1>
         <p className="text-xs font-sans text-stone-400">
-          We couldn&apos;t find this track in our music catalog.
+          We couldn&apos;t find this song in the Bachelor Baithak music library.
         </p>
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -219,15 +213,11 @@ export const SongDetailPage: React.FC<SongDetailPageProps> = ({
           Explore
         </Link>
         <span className="text-stone-600">/</span>
-        <Link href={`/explore/languages/${langSlug}`} className="py-0.5 hover:text-stone-300 transition-colors inline-block">
-          {track.language} Music
+        <Link href="/explore/songs" className="py-0.5 hover:text-stone-300 transition-colors inline-block">
+          Songs
         </Link>
         <span className="text-stone-600">/</span>
-        <Link href={`/explore/movies/${movieSlug}`} className="py-0.5 hover:text-stone-300 transition-colors truncate max-w-[120px] sm:max-w-none inline-block">
-          {movieDisplayName}
-        </Link>
-        <span className="text-stone-600">/</span>
-        <span className="text-stone-300 truncate max-w-[140px] sm:max-w-none font-medium py-0.5 inline-block">
+        <span className="text-stone-300 truncate max-w-[160px] sm:max-w-none font-medium py-0.5 inline-block">
           {track.title}
         </span>
       </nav>
@@ -360,7 +350,7 @@ export const SongDetailPage: React.FC<SongDetailPageProps> = ({
                 className="min-h-[44px] px-5 py-2.5 border border-stone-700 bg-stone-900/80 hover:border-amber-400 hover:text-amber-300 active:scale-98 text-stone-200 font-sans font-medium text-xs transition-all flex items-center justify-center gap-2 flex-1"
               >
                 <Download className="w-4 h-4 text-amber-400" />
-                <span>Download</span>
+                <span>Download MP3</span>
               </Link>
 
               {/* 3. Open in Baithak */}
@@ -400,7 +390,7 @@ export const SongDetailPage: React.FC<SongDetailPageProps> = ({
                 className="min-h-[46px] px-8 py-2.5 border border-stone-700 bg-stone-900/80 hover:border-amber-400 hover:text-amber-300 active:scale-98 text-stone-200 font-sans font-medium text-xs transition-all flex items-center justify-center gap-2"
               >
                 <Download className="w-4 h-4 text-amber-400" />
-                <span>Download</span>
+                <span>Download MP3</span>
               </Link>
             </div>
           </div>
@@ -415,7 +405,7 @@ export const SongDetailPage: React.FC<SongDetailPageProps> = ({
             className="w-full min-h-[48px] px-6 py-2.5 border border-stone-800 bg-[#16120e] hover:border-amber-500/50 hover:bg-[#1a1510] text-stone-300 hover:text-[#ffc174] active:scale-[0.99] font-sans font-medium text-xs transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-sm group"
           >
             <Radio className="w-4 h-4 text-amber-500 group-hover:animate-pulse" />
-            <span>Open in Baithak Live Room Experience</span>
+            <span>Open in Baithak Live Room</span>
             <span className="text-stone-500 text-xs ml-1">→</span>
           </button>
         </div>
@@ -432,7 +422,7 @@ export const SongDetailPage: React.FC<SongDetailPageProps> = ({
               href={`/explore/artists/${artistSlug}`}
               className="text-xs font-sans font-medium text-amber-400/80 hover:text-amber-300 transition-colors"
             >
-              Explore All {primaryArtist} Songs →
+              View All {primaryArtist} Songs →
             </Link>
           </div>
           <SongTable tracks={moreByArtist} contextName={`${primaryArtist} Tracks`} />
@@ -444,13 +434,13 @@ export const SongDetailPage: React.FC<SongDetailPageProps> = ({
         <section className="space-y-3">
           <div className="flex items-center justify-between border-b border-stone-800 pb-2">
             <h2 className="font-display text-lg sm:text-xl font-medium text-stone-100">
-              Songs from {movieDisplayName} Soundtrack
+              More {movieDisplayName} Songs
             </h2>
             <Link
               href={`/explore/movies/${movieSlug}`}
               className="text-xs font-sans font-medium text-amber-400/80 hover:text-amber-300 transition-colors"
             >
-              Explore Full {movieDisplayName} Album →
+              View All {movieDisplayName} Songs →
             </Link>
           </div>
           <SongTable tracks={moreFromMovie} contextName={`${movieDisplayName} Soundtrack`} />
@@ -461,7 +451,7 @@ export const SongDetailPage: React.FC<SongDetailPageProps> = ({
       {relatedPlaylists.length > 0 && (
         <section className="space-y-3">
           <h2 className="font-display text-lg sm:text-xl font-medium text-stone-100">
-            Featured in Curated Indian Music Playlists
+            Playlists Featuring This Song
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {relatedPlaylists.map((pl) => (
@@ -483,7 +473,7 @@ export const SongDetailPage: React.FC<SongDetailPageProps> = ({
                 </div>
                 <div className="mt-4 pt-3 border-t border-stone-800/80 flex items-center justify-between text-xs font-sans text-stone-400">
                   <span><strong className="font-mono text-stone-300 font-normal">{pl.tracks.length}</strong> tracks</span>
-                  <span className="text-amber-400 font-medium group-hover:translate-x-0.5 transition-transform">Listen to Playlist →</span>
+                  <span className="text-amber-400 font-medium group-hover:translate-x-0.5 transition-transform">View Playlist →</span>
                 </div>
               </Link>
             ))}
@@ -496,13 +486,13 @@ export const SongDetailPage: React.FC<SongDetailPageProps> = ({
         <section className="space-y-3">
           <div className="flex items-center justify-between border-b border-stone-800 pb-2">
             <h2 className="font-display text-lg sm:text-xl font-medium text-stone-100">
-              More {track.language} Songs in Bachelor Baithak
+              More {track.language} Songs
             </h2>
             <Link
               href={`/explore/languages/${langSlug}`}
               className="text-xs font-sans font-medium text-amber-400/80 hover:text-amber-300 transition-colors"
             >
-              Browse All {track.language} Songs →
+              View All {track.language} Songs →
             </Link>
           </div>
           <SongTable tracks={moreInLanguage} contextName={`${track.language} Songs`} />

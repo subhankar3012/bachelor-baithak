@@ -17,15 +17,15 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({ slug }) => {
   useEffect(() => {
     if (!movie) {
       updateSeo({
-        title: 'Soundtrack Not Found | Bachelor Baithak',
-        description: 'The requested movie soundtrack could not be found in the Bachelor Baithak music catalog.',
+        title: 'Movie Not Found | Bachelor Baithak',
+        description: 'The requested movie could not be found in the Bachelor Baithak music library.',
         path: `/explore/movies/${slug}`,
         noIndex: true,
       });
       return;
     }
 
-    const titleStr = `${movie.title} Songs & Soundtrack | Bachelor Baithak`;
+    const titleStr = `${movie.title} Songs | ${movie.language || 'Indian'} Movie Songs | Bachelor Baithak`;
     const descStr = getMovieSeoDescription(movie);
 
     updateSeo({
@@ -57,9 +57,9 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({ slug }) => {
             />
           </picture>
         </Link>
-        <h1 className="font-display text-2xl text-stone-100">Soundtrack Not Found</h1>
+        <h1 className="font-display text-2xl text-stone-100">Movie Not Found</h1>
         <p className="text-xs font-sans text-stone-400">
-          We couldn&apos;t find a soundtrack matching &ldquo;{slug}&rdquo; in our catalog.
+          We couldn&apos;t find movie &ldquo;{slug}&rdquo; in the Bachelor Baithak music library.
         </p>
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -90,13 +90,13 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({ slug }) => {
     <div className="space-y-8">
       {/* Breadcrumbs */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-sans text-stone-400">
-        <Link href="/" className="hover:text-amber-300 transition-colors">Home</Link>
+        <Link href="/" className="hover:text-stone-300 transition-colors">Home</Link>
         <span className="text-stone-600">/</span>
-        <Link href="/explore" className="hover:text-amber-300 transition-colors">Explore</Link>
+        <Link href="/explore" className="hover:text-stone-300 transition-colors">Explore</Link>
         <span className="text-stone-600">/</span>
-        <Link href="/explore/movies" className="hover:text-amber-300 transition-colors">Soundtracks</Link>
+        <Link href="/explore/movies" className="hover:text-stone-300 transition-colors">Movies</Link>
         <span className="text-stone-600">/</span>
-        <span className="text-amber-400 truncate">{movie.title}</span>
+        <span className="text-stone-300 font-medium truncate">{movie.title}</span>
       </nav>
 
       {/* ─── Hero Movie Header (Boxed & Editorial) ─── */}
@@ -104,7 +104,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({ slug }) => {
         <div className="w-32 h-32 xs:w-36 xs:h-36 sm:w-44 sm:h-44 lg:w-[240px] lg:h-[240px] xl:w-[260px] xl:h-[260px] border border-stone-700 bg-stone-900 shrink-0 overflow-hidden shadow-xl mx-auto sm:mx-0">
           <img
             src={movie.cover}
-            alt={`${movie.title} soundtrack album cover (${movie.year || 'OST'}) on Bachelor Baithak`}
+            alt={`${movie.title} movie songs on Bachelor Baithak`}
             className="w-full h-full object-cover"
           />
         </div>
@@ -112,11 +112,11 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({ slug }) => {
         <div className="flex-1 space-y-3 lg:space-y-4 w-full">
           <div className="text-[11px] font-sans font-medium uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
             <Film className="w-3.5 h-3.5" />
-            <span>Soundtrack Album</span>
+            <span>Movie Soundtrack</span>
           </div>
 
           <h1 className="font-display text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-medium text-stone-100 leading-tight">
-            {movie.title} Songs & Soundtrack
+            {movie.title} Songs
           </h1>
 
           {/* Natural SEO narrative */}
@@ -137,7 +137,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({ slug }) => {
                 className="flex items-center gap-1 hover:text-amber-300 transition-colors"
               >
                 <Globe className="w-3.5 h-3.5 text-stone-500" />
-                <span>{movie.language} Music</span>
+                <span>{movie.language} Songs</span>
               </Link>
             )}
             <span className="text-stone-600">•</span>
@@ -151,7 +151,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({ slug }) => {
               className="min-h-[44px] inline-flex items-center justify-center gap-2 w-full sm:w-auto lg:w-auto px-5 lg:px-8 py-2.5 border border-[#f59e0b] bg-[#f59e0b] hover:bg-amber-400 active:scale-98 text-stone-950 font-sans text-xs font-semibold transition-all cursor-pointer shadow-sm"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
-              <span>Play Entire Soundtrack ({movie.songCount})</span>
+              <span>Play Soundtrack ({movie.songCount})</span>
             </button>
           </div>
         </div>
@@ -161,7 +161,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({ slug }) => {
       <div className="space-y-4">
         <div className="border-b border-stone-800 pb-2">
           <h2 className="font-display text-lg sm:text-xl font-medium text-stone-100">
-            Songs from {movie.title} Film Soundtrack
+            {movie.title} Songs
           </h2>
         </div>
 
@@ -174,7 +174,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({ slug }) => {
           <div className="border-b border-stone-800 pb-2">
             <h3 className="font-display text-base sm:text-lg font-medium text-stone-100 flex items-center gap-2">
               <Users className="w-4 h-4 text-[#f59e0b]" />
-              <span>Featured Artists & Singers on {movie.title}</span>
+              <span>Singers & Artists on {movie.title}</span>
             </h3>
           </div>
 

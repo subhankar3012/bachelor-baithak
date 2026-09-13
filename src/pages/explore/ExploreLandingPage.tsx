@@ -52,8 +52,8 @@ export const ExploreLandingPage: React.FC = () => {
 
   useEffect(() => {
     updateSeo({
-      title: 'Discover Indian Music, Songs & Playlists | Bachelor Baithak',
-      description: 'Discover Indian music, Hindi songs, regional music, movie soundtracks, and curated late-night playlists in the Bachelor Baithak music archive.',
+      title: 'Explore Indian Music, Songs & Playlists | Bachelor Baithak',
+      description: 'Explore Hindi, Tamil, Telugu, Odia, Malayalam, Kannada, Punjabi and other Indian songs on Bachelor Baithak. Find songs by artist, movie, language, genre and playlist.',
       path: '/explore',
       type: 'website',
     });
@@ -81,32 +81,32 @@ export const ExploreLandingPage: React.FC = () => {
           <div className="space-y-3 xs:space-y-4 max-w-2xl">
             <div className="inline-flex items-center gap-2 text-[11px] font-sans font-medium uppercase tracking-wider text-[#ffc174] bg-[#f59e0b]/10 border border-[#f59e0b]/30 px-2.5 py-1">
               <Compass className="w-3.5 h-3.5 text-[#f59e0b]" />
-              <span>Indian Music Discovery</span>
+              <span>Indian Music</span>
             </div>
 
             <h1 className="font-display text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-stone-100 leading-tight">
-              Discover Indian Music, Songs & Playlists
+              Explore Indian Music
             </h1>
 
             <p className="font-sans text-stone-400 text-xs sm:text-sm md:text-base leading-relaxed max-w-2xl">
-              Explore a growing collection of {allSongs.length} curated Hindi songs, regional Indian music, movie soundtracks and cozy playlists crafted for late-night listening and music discovery at Bachelor Baithak.
+              Explore Hindi, Tamil, Telugu, Odia, Malayalam, Kannada, Punjabi and other Indian songs on Bachelor Baithak. Find songs by artist, movie, language, genre and playlist.
             </p>
 
             {/* Prominent Rectangular Search Box with Autocomplete */}
             <div className="pt-2 w-full max-w-xl">
               <SearchAutocomplete
-                placeholder="Search Indian songs, singers, soundtracks, languages..."
+                placeholder="Search by song, singer, movie, language or year..."
                 onSearchSubmit={(q) => navigate(`/explore/search?q=${encodeURIComponent(q)}`)}
               />
             </div>
 
             {/* Quick Metrics Bar (Graceful wrapping on small screens) */}
             <div className="pt-3 xs:pt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-sans text-stone-400">
-              <span><strong className="font-mono text-stone-200 font-semibold">{allSongs.length}</strong> Indian Tracks</span>
+              <span><strong className="font-mono text-stone-200 font-semibold">{allSongs.length}</strong> Songs</span>
               <span className="hidden xs:inline text-stone-600">•</span>
-              <span><strong className="font-mono text-stone-200 font-semibold">{allArtists.length}</strong> Singers & Artists</span>
+              <span><strong className="font-mono text-stone-200 font-semibold">{allArtists.length}</strong> Artists</span>
               <span className="hidden xs:inline text-stone-600">•</span>
-              <span><strong className="font-mono text-stone-200 font-semibold">{allMovies.length}</strong> Soundtracks</span>
+              <span><strong className="font-mono text-stone-200 font-semibold">{allMovies.length}</strong> Movies</span>
               <span className="hidden xs:inline text-stone-600">•</span>
               <span><strong className="font-mono text-stone-200 font-semibold">{allLanguages.length}</strong> Languages</span>
             </div>
@@ -125,10 +125,10 @@ export const ExploreLandingPage: React.FC = () => {
                 <div className="flex items-center justify-between border-b border-stone-800/80 pb-2.5">
                   <div className="flex items-center gap-1.5 text-[11px] font-sans font-medium uppercase tracking-wider text-[#ffc174]">
                     <Sparkles className="w-3 h-3 text-[#f59e0b]" />
-                    <span>Featured Spin</span>
+                    <span>Random Song</span>
                   </div>
                   <span className="text-xs font-sans text-stone-400 group-hover:text-amber-300 transition-colors flex items-center gap-1">
-                    <span>Explore</span>
+                    <span>View Song</span>
                     <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                   </span>
                 </div>
@@ -138,7 +138,7 @@ export const ExploreLandingPage: React.FC = () => {
                   <div className="w-20 h-20 border border-stone-700 bg-stone-900 shrink-0 overflow-hidden relative shadow-md">
                     <img
                       src={featuredSpinTrack.cover || '/assets/room-desktop.webp'}
-                      alt={`${featuredSpinTrack.title} cover`}
+                      alt={`${featuredSpinTrack.title} ${featuredSpinTrack.movie || 'song'} cover`}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       loading="lazy"
                       onError={(e) => {
@@ -167,13 +167,13 @@ export const ExploreLandingPage: React.FC = () => {
                 {/* Language Badge & Duration */}
                 <div className="flex items-center justify-between text-xs font-sans text-stone-400 pt-0.5">
                   <span className="px-2 py-0.5 border border-stone-800 bg-stone-900/90 text-stone-300 text-[11px]">
-                    {featuredSpinTrack.language} Music
+                    {featuredSpinTrack.language} Song
                   </span>
                   <span className="font-mono text-[11px] text-stone-400">{formatDuration(featuredSpinTrack.duration)}</span>
                 </div>
 
                 <p className="text-xs font-sans text-stone-400 line-clamp-1">
-                  Random pick from the Bachelor Baithak collection
+                  Listen to a song picked at random from the Bachelor Baithak music library.
                 </p>
               </Link>
 
@@ -196,12 +196,12 @@ export const ExploreLandingPage: React.FC = () => {
                   {isCurrentTrack && isPlaying ? (
                     <>
                       <Pause className="w-3.5 h-3.5 fill-current" />
-                      <span>Pause Playback</span>
+                      <span>Pause Song</span>
                     </>
                   ) : (
                     <>
                       <Play className="w-3.5 h-3.5 fill-current" />
-                      <span>Play Track</span>
+                      <span>Play Song</span>
                     </>
                   )}
                 </button>
@@ -217,21 +217,21 @@ export const ExploreLandingPage: React.FC = () => {
           <div className="flex items-center justify-between">
             <h2 className="font-display text-lg sm:text-xl font-medium tracking-normal text-stone-100 flex items-center gap-2.5">
               <Layers className="w-4 h-4 text-[#f59e0b]" />
-              <span>Browse Indian Music</span>
+              <span>Browse by Category</span>
             </h2>
           </div>
           <p className="text-xs text-stone-400 font-sans mt-1">
-            Browse Hindi songs, Odia favourites, and South Indian music across singers, soundtracks, and languages.
+            Find songs, artists, movies, playlists, genres and languages across the music library.
           </p>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
           {[
-            { label: 'Songs', count: `${allSongs.length} tracks`, href: '/explore/songs', icon: Music },
+            { label: 'Songs', count: `${allSongs.length} songs`, href: '/explore/songs', icon: Music },
             { label: 'Artists', count: `${allArtists.length} artists`, href: '/explore/artists', icon: Users },
-            { label: 'Movies', count: `${allMovies.length} titles`, href: '/explore/movies', icon: Film },
-            { label: 'Playlists', count: `${playlists.length} curated`, href: '/explore/playlists', icon: ListMusic },
-            { label: 'Genres', count: '5 vibes', href: '/explore/genres', icon: Disc },
+            { label: 'Movies', count: `${allMovies.length} movies`, href: '/explore/movies', icon: Film },
+            { label: 'Playlists', count: `${playlists.length} playlists`, href: '/explore/playlists', icon: ListMusic },
+            { label: 'Genres', count: '5 genres', href: '/explore/genres', icon: Disc },
             { label: 'Languages', count: `${allLanguages.length} languages`, href: '/explore/languages', icon: Globe },
           ].map((item) => (
             <Link
@@ -257,17 +257,17 @@ export const ExploreLandingPage: React.FC = () => {
           <div className="flex items-center justify-between">
             <h2 className="font-display text-lg sm:text-xl font-medium tracking-normal text-stone-100 flex items-center gap-2.5">
               <Sparkles className="w-4 h-4 text-[#f59e0b]" />
-              <span>Curated Indian Music Playlists</span>
+              <span>Featured Playlists</span>
             </h2>
             <Link
               href="/explore/playlists"
               className="text-xs font-sans font-medium text-amber-400/80 hover:text-amber-300 transition-colors"
             >
-              Browse All Playlists →
+              View All Playlists →
             </Link>
           </div>
           <p className="text-xs text-stone-400 font-sans mt-1">
-            Discover curated listening sets for quiet nights, nostalgic moods, road trips, and relaxed baithak sessions.
+            Browse playlists curated for late night listening, nostalgic moods, road trips and devotional music. Open a playlist to see its song list or play the entire playlist.
           </p>
         </div>
 
@@ -288,7 +288,7 @@ export const ExploreLandingPage: React.FC = () => {
                 <div className="relative aspect-video border border-stone-800 bg-stone-900 overflow-hidden">
                   <img
                     src={pl.cover}
-                    alt={`${pl.title} cover`}
+                    alt={`${pl.title} playlist cover`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     loading="lazy"
                   />
@@ -327,27 +327,27 @@ export const ExploreLandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ─── Featured Indian Songs ─── */}
+      {/* ─── Popular Songs ─── */}
       <section className="space-y-4">
         <div className="border-b border-stone-800 pb-2">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-lg sm:text-xl font-medium tracking-normal text-stone-100 flex items-center gap-2.5">
               <Music className="w-4 h-4 text-[#f59e0b]" />
-              <span>Featured Indian Songs</span>
+              <span>Popular Songs</span>
             </h2>
             <Link
               href="/explore/songs"
               className="text-xs font-sans font-medium text-amber-400/80 hover:text-amber-300 transition-colors"
             >
-              Browse Complete Songs Archive →
+              View All Songs →
             </Link>
           </div>
           <p className="text-xs text-stone-400 font-sans mt-1">
-            Explore popular Bollywood tracks, acoustic gems, and memorable film songs from the library.
+            Find popular songs from the Bachelor Baithak music library. Play a song or open its details to see the artist, movie, language and other information.
           </p>
         </div>
 
-        <SongTable tracks={featuredSongs} contextName="Featured Songs" />
+        <SongTable tracks={featuredSongs} contextName="Popular Songs" />
       </section>
     </div>
   );

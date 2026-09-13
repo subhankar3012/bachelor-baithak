@@ -332,58 +332,58 @@ export function getCuratedPlaylists(): PlaylistSummary[] {
   const rawPlaylists = [
     {
       id: 'late-night-hindi',
-      title: 'Late Night Hindi Playlist',
-      description: 'Listen to a curated Hindi music playlist for quiet nights, midnight thoughts, and relaxed late-night listening in the Baithak.',
-      moodTag: 'Midnight Calm',
+      title: 'Late Night Hindi Songs',
+      description: 'Listen to Hindi songs selected for late night listening. This playlist includes Hindi songs from the Bachelor Baithak music library.',
+      moodTag: 'Late Night',
       tracks: lateNight,
     },
     {
       id: 'nostalgic-hindi',
-      title: 'Nostalgic Hindi Songs Playlist',
-      description: 'Rediscover golden 2000s Bollywood songs, memorable film melodies, and nostalgic Hindi favourites that take you back in time.',
+      title: 'Nostalgic Hindi Songs',
+      description: 'Listen to nostalgic Hindi songs and popular 2000s Bollywood melodies from the Bachelor Baithak music library.',
       moodTag: 'Nostalgia',
       tracks: nostalgic,
     },
     {
       id: 'indian-road-trip',
-      title: 'Indian Road Trip Songs Playlist',
-      description: 'High-energy Indian songs and upbeat movie soundtracks across Hindi and regional languages, made for highway drives and road trips.',
-      moodTag: 'High Energy',
+      title: 'Indian Road Trip Songs',
+      description: 'Listen to upbeat Indian songs and road trip tracks across Hindi and regional languages from the Bachelor Baithak music library.',
+      moodTag: 'Road Trip',
       tracks: roadTrip,
     },
     {
       id: 'south-indian-favourites',
-      title: 'South Indian Songs & Melodies Playlist',
-      description: 'Experience soulful movie songs and energetic tracks across Telugu, Tamil, Malayalam, and Kannada from the Bachelor Baithak collection.',
-      moodTag: 'Regional Gems',
+      title: 'South Indian Songs',
+      description: 'Listen to popular Telugu, Tamil, Malayalam and Kannada songs from the Bachelor Baithak music library.',
+      moodTag: 'South Indian',
       tracks: southIndian,
     },
     {
       id: 'odia-favourites',
-      title: 'Odia Songs & Regional Favourites Playlist',
-      description: 'Explore melodic Odia songs, acoustic regional pop, and memorable film tracks curated for serene listening.',
-      moodTag: 'Odia Melodies',
+      title: 'Odia Songs',
+      description: 'Listen to popular Odia songs, film tracks and regional melodies from the Bachelor Baithak music library.',
+      moodTag: 'Odia',
       tracks: odia,
     },
     {
       id: 'ganesh-puja-devotional',
-      title: 'Ganesh Puja & Devotional Songs Playlist',
-      description: 'Immerse in sacred Sanskrit stotrams, traditional Ganpati aartis, and festive Marathi devotional hymns for auspicious and spiritual moments.',
-      moodTag: 'Devotional & Aarti',
+      title: 'Ganesh Puja Songs',
+      description: 'Listen to devotional Ganesh Puja aartis, Sanskrit stotrams and spiritual songs from the Bachelor Baithak music library.',
+      moodTag: 'Devotional',
       tracks: ganesh,
     },
     {
       id: 'top-20-baithak',
-      title: 'Top 20 Indian Songs in the Baithak',
-      description: 'The most popular Indian songs and room favourites currently in heavy rotation throughout the Bachelor Baithak live room.',
-      moodTag: 'Most Played',
+      title: 'Top 20 Songs',
+      description: 'Listen to 20 popular songs frequently played in the Bachelor Baithak music room.',
+      moodTag: 'Popular',
       tracks: top20,
     },
     {
       id: 'breezy-acoustic-chill',
-      title: 'Acoustic Indian Songs & Relaxing Ballads',
-      description: 'Soft guitar melodies, gentle vocals, and calming acoustic Indian songs tailored for peaceful work sessions, reading, and evening chai.',
-      moodTag: 'Acoustic & Calm',
+      title: 'Acoustic Chill Songs',
+      description: 'Listen to acoustic Indian songs, mellow guitar tracks and relaxed melodies from the Bachelor Baithak music library.',
+      moodTag: 'Acoustic',
       tracks: acoustic,
     },
   ];
@@ -417,41 +417,41 @@ export function getAllGenres(): GenreSummary[] {
   return [
     {
       id: 'bollywood',
-      title: 'Bollywood Songs & Indian Film Music',
+      title: 'Bollywood Songs',
       slug: 'bollywood',
-      description: 'Iconic Hindi movie soundtracks, romantic playback melodies, and timeless Bollywood songs in Bachelor Baithak.',
+      description: 'Browse Bollywood songs in the Bachelor Baithak music library. Find Hindi film songs and other Bollywood music by song, artist and movie.',
       cover: normal[0]?.cover || '/assets/room-desktop.webp',
       tracks: normal.filter((t) => t.language === 'Hindi' && !t.isGaneshPuja),
     },
     {
       id: 'devotional',
-      title: 'Devotional & Aarti Songs',
+      title: 'Devotional Songs',
       slug: 'devotional',
-      description: 'Sacred Ganesh Puja aartis, Sanskrit stotrams, and spiritual Vedic hymns for quiet devotion and auspicious mornings.',
+      description: 'Browse devotional songs available on Bachelor Baithak, including Ganesh Puja and other devotional music.',
       cover: ganesh[0]?.cover || '/assets/room-desktop.webp',
       tracks: ganesh,
     },
     {
       id: 'south-regional',
-      title: 'South Indian Songs & Music',
+      title: 'South Indian Songs',
       slug: 'south-regional',
-      description: 'Soulful movie melodies, energetic cinematic beats, and regional compositions across Telugu, Tamil, Malayalam, and Kannada.',
+      description: 'Browse Telugu, Tamil, Malayalam and Kannada movie songs in the Bachelor Baithak music library.',
       cover: normal.find((t) => ['Telugu', 'Tamil'].includes(t.language))?.cover || '/assets/room-desktop.webp',
       tracks: normal.filter((t) => ['Telugu', 'Tamil', 'Malayalam', 'Kannada'].includes(t.language)),
     },
     {
       id: 'odia-folk-pop',
-      title: 'Odia Songs & Regional Folk',
+      title: 'Odia Songs & Regional Pop',
       slug: 'odia-folk-pop',
-      description: 'Acoustic Odia pop, beloved film songs, and heartfelt regional compositions from Odisha.',
+      description: 'Browse Odia film songs, modern melodies and regional tracks in the Bachelor Baithak music library.',
       cover: normal.find((t) => t.language === 'Odia')?.cover || '/assets/room-desktop.webp',
       tracks: normal.filter((t) => t.language === 'Odia'),
     },
     {
       id: 'party-dance',
-      title: 'Party & Upbeat Indian Songs',
+      title: 'Party Songs',
       slug: 'party-dance',
-      description: 'High-energy Indian dance tracks, celebratory film bangers, and road-trip favourites.',
+      description: 'Browse high-energy party songs, upbeat dance numbers and celebratory film tracks in the Bachelor Baithak music library.',
       cover: normal.find((t) => t.version === 'Remix' || t.rank <= 5)?.cover || '/assets/room-desktop.webp',
       tracks: normal.filter((t) => t.version === 'Remix' || t.rank <= 15),
     },
@@ -538,73 +538,48 @@ export function getRelatedPlaylistsForSong(track: Track): PlaylistSummary[] {
 export function getSongSeoDescription(track: Track): string {
   const movieDisplayName = track.movie?.trim() || track.album?.trim() || 'Single';
   const hasMovie = movieDisplayName !== 'Single';
-  const yearStr = track.year ? ` (${track.year})` : '';
 
   if (track.isGaneshPuja) {
-    return `"${track.title}" is a sacred ${track.language} devotional composition performed by ${track.artist}${hasMovie ? ` from ${movieDisplayName}` : ''}. Featured as part of Bachelor Baithak's spiritual and Ganesh Puja festival music collection.`;
+    return `Listen to ${track.title}${hasMovie ? ` from ${movieDisplayName}` : ''}. This ${track.language} devotional song is sung by ${track.artist}.`;
   }
 
   if (!hasMovie) {
-    return `Listen to "${track.title}" by ${track.artist}, an independent ${track.language} release${yearStr}. Enjoy this soulful track and explore more Indian music, acoustic songs, and curated playlists in Bachelor Baithak.`;
+    return `Listen to ${track.title}${track.year ? ` (${track.year})` : ''}. This ${track.language} song is sung by ${track.artist}.`;
   }
 
-  // Deterministic variation based on track order for natural, non-repetitive human copy
-  const variant = (track.order || 1) % 4;
-
-  switch (variant) {
-    case 0:
-      return `Listen to "${track.title}" from ${movieDisplayName}${yearStr}, performed by ${track.artist}. Explore this ${track.language} song alongside Indian film soundtracks and cozy late-night playlists in the Bachelor Baithak collection.`;
-    case 1:
-      return `Discover "${track.title}", a ${track.language} song by ${track.artist} from the film ${movieDisplayName}${yearStr}. Available to stream and enjoy as part of Bachelor Baithak's handpicked Indian music discovery archive.`;
-    case 2:
-      return `Enjoy "${track.title}" by ${track.artist} from the soundtrack of ${movieDisplayName}${yearStr}. A memorable ${track.language} track curated for relaxed listening, quiet evenings, and late-night baithak sessions.`;
-    case 3:
-    default:
-      return `"${track.title}" is a ${track.language} soundtrack selection from ${movieDisplayName}${yearStr} sung by ${track.artist}. Stream it in Bachelor Baithak and explore connected artist tracks and movie playlists below.`;
-  }
+  return `Listen to ${track.title} from ${movieDisplayName}${track.year ? ` (${track.year})` : ''}. This ${track.language} song is sung by ${track.artist}.`;
 }
 
 export function getArtistSeoDescription(artist: ArtistSummary): string {
-  const songCountStr = `${artist.songCount} ${artist.songCount === 1 ? 'song' : 'songs'}`;
-  const movieCountStr = artist.movies.length > 0
-    ? ` across ${artist.movies.length} ${artist.movies.length === 1 ? 'film soundtrack' : 'film soundtracks and albums'}`
-    : '';
-  const langStr = artist.languages.length > 0 ? ` in ${artist.languages.join(', ')}` : '';
-
-  return `Explore ${songCountStr} by ${artist.name} available in the Bachelor Baithak music collection${movieCountStr}${langStr}. Discover artist tracks, connected movie albums, and curated late-night playlists.`;
+  return `Find songs by ${artist.name} in the Bachelor Baithak music library. Browse available ${artist.name} songs and open a song to see its movie, language and other details.`;
 }
 
 export function getMovieSeoDescription(movie: MovieSummary): string {
-  const countStr = `${movie.songCount} ${movie.songCount === 1 ? 'track' : 'tracks'}`;
-  const yearStr = movie.year ? ` (${movie.year})` : '';
-  const langStr = movie.language ? ` in ${movie.language}` : '';
-  const artistsStr = movie.artists.length > 0 ? ` featuring voices like ${movie.artists.slice(0, 3).join(', ')}` : '';
-
-  return `Explore the ${countStr} from the ${movie.title}${yearStr} soundtrack available in Bachelor Baithak${langStr}${artistsStr}. Listen to the complete album and discover related movie playlists.`;
+  return `Find songs from ${movie.title}${movie.year ? ` (${movie.year})` : ''} on Bachelor Baithak. Browse the available ${movie.title} songs with singer, language, year and other song details.`;
 }
 
 export function getLanguageSeoDescription(lang: LanguageSummary): string {
   const name = lang.language.toLowerCase();
   switch (name) {
     case 'hindi':
-      return `Explore Hindi songs from the Bachelor Baithak collection, including classic Bollywood soundtracks, 2000s nostalgic favourites, romantic playback melodies, and tracks suited to late-night listening.`;
+      return `Browse Hindi songs in the Bachelor Baithak music library. Find Hindi songs by artist, movie, year and playlist.`;
     case 'odia':
-      return `Discover Odia songs and regional music in Bachelor Baithak, featuring contemporary Odia film melodies, acoustic regional pop, and nostalgic favourites curated for relaxed listening.`;
+      return `Browse Odia songs in the Bachelor Baithak music library. Find Odia songs by artist, movie, year and playlist.`;
     case 'telugu':
-      return `Explore Telugu songs and Tollywood movie soundtracks in Bachelor Baithak, featuring energetic compositions, romantic melodies, and memorable playback hits.`;
+      return `Browse Telugu songs in the Bachelor Baithak music library. Find Telugu songs by artist, movie, year and playlist.`;
     case 'tamil':
-      return `Listen to Tamil songs and Kollywood soundtrack melodies in Bachelor Baithak, spanning soulful acoustic numbers, romantic film tracks, and evocative musical arrangements.`;
+      return `Browse Tamil songs in the Bachelor Baithak music library. Find Tamil songs by artist, movie, year and playlist.`;
     case 'malayalam':
-      return `Experience gentle Malayalam songs and Mollywood melodies in Bachelor Baithak, celebrated for acoustic warmth, poetic lyricism, and peaceful evening listening.`;
+      return `Browse Malayalam songs in the Bachelor Baithak music library. Find Malayalam songs by artist, movie, year and playlist.`;
     case 'kannada':
-      return `Browse melodious Kannada film songs and Sandalwood soundtracks in Bachelor Baithak, crafted for easy listening and quiet baithak moments.`;
+      return `Browse Kannada songs in the Bachelor Baithak music library. Find Kannada songs by artist, movie, year and playlist.`;
     case 'punjabi':
-      return `Enjoy vibrant Punjabi songs in the collection, featuring folk-infused melodies, infectious rhythms, and spirited modern vocal performances.`;
+      return `Browse Punjabi songs in the Bachelor Baithak music library. Find Punjabi songs by artist, movie, year and playlist.`;
     case 'marathi':
-      return `Discover Marathi songs celebrating Maharashtra's rich musical tradition, from festive cultural anthems to heartfelt cinematic melodies.`;
+      return `Browse Marathi songs in the Bachelor Baithak music library. Find Marathi songs by artist, movie, year and playlist.`;
     case 'sanskrit':
-      return `Listen to sacred Sanskrit devotional songs, Vedic chants, stotrams, and authentic Ganesh Puja aartis crafted for quiet focus, spiritual grounding, and festive devotion.`;
+      return `Browse Sanskrit devotional songs in the Bachelor Baithak music library. Find songs by artist, title and playlist.`;
     default:
-      return `Browse ${lang.songCount} curated ${lang.language} tracks in the Bachelor Baithak music collection, featuring prominent singers and movie soundtracks.`;
+      return `Browse ${lang.language} songs in the Bachelor Baithak music library. Find ${lang.language} songs by artist, movie, year and playlist.`;
   }
 }
