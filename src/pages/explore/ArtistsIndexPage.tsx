@@ -3,6 +3,7 @@ import { Users, Search, Music, ArrowRight } from 'lucide-react';
 import { Link } from '../../router/Router';
 import { getAllArtists } from '../../utils/musicData';
 import { updateSeo } from '../../utils/seo';
+import { AdBanner } from '../../components/ads';
 
 export const ArtistsIndexPage: React.FC = () => {
   const allArtists = useMemo(() => getAllArtists(), []);
@@ -108,14 +109,34 @@ export const ArtistsIndexPage: React.FC = () => {
         </div>
       </div>
 
+      {/* ─── In-Between Ad: Above Artists Grid ─── */}
+      <div className="flex justify-center items-center w-full py-1 overflow-hidden">
+        <div className="hidden md:flex justify-center w-full">
+          <AdBanner format="728x90" showLabel={true} />
+        </div>
+        <div className="flex md:hidden justify-center w-full">
+          <AdBanner format="300x250" showLabel={true} />
+        </div>
+      </div>
+
       {/* ─── Artists Grid (Boxed / Rectangular) ─── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-        {filteredArtists.map((artist) => (
-          <Link
-            key={artist.slug}
-            href={`/explore/artists/${artist.slug}`}
-            className="border border-stone-800 bg-[#14100c] hover:border-stone-700 hover:bg-stone-900/60 p-3.5 flex items-center gap-3.5 transition-all group"
-          >
+        {filteredArtists.map((artist, idx) => (
+          <React.Fragment key={artist.slug}>
+            {idx > 0 && idx % 16 === 0 && (
+              <div className="col-span-full py-3 flex justify-center items-center overflow-hidden">
+                <div className="hidden md:flex justify-center w-full">
+                  <AdBanner format="728x90" showLabel={true} />
+                </div>
+                <div className="flex md:hidden justify-center w-full">
+                  <AdBanner format="300x250" showLabel={true} />
+                </div>
+              </div>
+            )}
+            <Link
+              href={`/explore/artists/${artist.slug}`}
+              className="border border-stone-800 bg-[#14100c] hover:border-stone-700 hover:bg-stone-900/60 p-3.5 flex items-center gap-3.5 transition-all group"
+            >
             <div className="w-12 h-12 border border-stone-800 bg-stone-900 overflow-hidden shrink-0">
               <img
                 src={artist.representativeCover}
@@ -145,7 +166,8 @@ export const ArtistsIndexPage: React.FC = () => {
 
             <ArrowRight className="w-4 h-4 text-stone-600 group-hover:text-[#f59e0b] transition-colors shrink-0" />
           </Link>
-        ))}
+        </React.Fragment>
+      ))}
       </div>
 
       {filteredArtists.length === 0 && (

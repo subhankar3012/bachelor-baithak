@@ -2,6 +2,7 @@ import React from 'react';
 import { getAllGenres } from '../../utils/musicData';
 import { setExploreSEO } from '../../utils/seo';
 import { Link } from '../../router/Router';
+import { AdBanner } from '../../components/ads';
 
 export const GenresIndexPage: React.FC = () => {
   const genres = getAllGenres();
@@ -34,6 +35,16 @@ export const GenresIndexPage: React.FC = () => {
         <p className="text-xs sm:text-sm font-sans text-stone-400 max-w-2xl leading-relaxed">
           Browse songs by music genre in the Bachelor Baithak library. Find Bollywood, devotional, South Indian, Odia folk-pop, party and other available music categories.
         </p>
+      </div>
+
+      {/* ─── In-Between Ad: Above Genres Grid ─── */}
+      <div className="flex justify-center items-center w-full py-1 overflow-hidden">
+        <div className="hidden md:flex justify-center w-full">
+          <AdBanner format="728x90" showLabel={true} />
+        </div>
+        <div className="flex md:hidden justify-center w-full">
+          <AdBanner format="300x250" showLabel={true} />
+        </div>
       </div>
 
       {/* Genres Grid */}

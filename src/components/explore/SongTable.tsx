@@ -4,6 +4,7 @@ import { Track } from '../../data/tracks';
 import { useAudio } from '../../contexts/AudioPlayerContext';
 import { Link, useRouter } from '../../router/Router';
 import { slugify, getCanonicalSongUrl, getTrackMovieSlug, getTrackLangSlug } from '../../utils/musicData';
+import { AdBanner } from '../ads';
 
 interface SongTableProps {
   tracks: Track[];
@@ -61,17 +62,22 @@ export const SongTable: React.FC<SongTableProps> = ({
     <div className="w-full border border-stone-800 bg-[#120f0d]">
       {/* ─── Mobile View (< md): Entire Card Clickable (Non-Action Area Navigates) ─── */}
       <div className="block md:hidden divide-y divide-stone-800/80">
-        {tracks.map((track) => {
+        {tracks.map((track, index) => {
           const isCurrent = currentTrack?.id === track.id;
           const canonicalUrl = getCanonicalSongUrl(track);
 
           return (
-            <div
-              key={track.id}
-              onClick={(e) => {
-                if ((e.target as HTMLElement).closest('button')) return;
-                navigate(canonicalUrl);
-              }}
+            <React.Fragment key={track.id}>
+              {index > 0 && index % 10 === 0 && (
+                <div className="py-3 px-2 bg-[#0a0806] border-y border-stone-800/80 flex flex-col items-center justify-center overflow-hidden">
+                  <AdBanner format="300x250" showLabel={true} />
+                </div>
+              )}
+              <div
+                onClick={(e) => {
+                  if ((e.target as HTMLElement).closest('button')) return;
+                  navigate(canonicalUrl);
+                }}
               className={`p-3 transition-colors duration-150 flex items-center justify-between gap-3 cursor-pointer group ${
                 isCurrent ? 'bg-[#f59e0b]/10 text-amber-200' : 'hover:bg-stone-900/50 text-stone-300'
               }`}
@@ -166,8 +172,9 @@ export const SongTable: React.FC<SongTableProps> = ({
                 </span>
               </div>
             </div>
-          );
-        })}
+          </React.Fragment>
+        );
+      })}
       </div>
 
       {/* ─── Desktop View (>= md): Full Multi-Column Table (Entire Row Clickable) ─── */}
@@ -187,18 +194,27 @@ export const SongTable: React.FC<SongTableProps> = ({
             </tr>
           </thead>
           <tbody className="divide-y divide-stone-800/60">
-            {tracks.map((track) => {
+            {tracks.map((track, index) => {
               const isCurrent = currentTrack?.id === track.id;
               const canonicalUrl = getCanonicalSongUrl(track);
 
               return (
-                <tr
-                  key={track.id}
-                  onClick={(e) => {
-                    const target = e.target as HTMLElement;
-                    if (target.closest('button')) return;
-                    navigate(canonicalUrl);
-                  }}
+                <React.Fragment key={track.id}>
+                  {index > 0 && index % 10 === 0 && (
+                    <tr className="bg-[#0a0806] border-y border-stone-800/80">
+                      <td colSpan={10} className="py-4 px-2 text-center">
+                        <div className="flex justify-center w-full overflow-hidden">
+                          <AdBanner format="728x90" showLabel={true} />
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                  <tr
+                    onClick={(e) => {
+                      const target = e.target as HTMLElement;
+                      if (target.closest('button')) return;
+                      navigate(canonicalUrl);
+                    }}
                   className={`transition-colors duration-150 group cursor-pointer ${
                     isCurrent ? 'bg-[#f59e0b]/10 text-amber-200' : 'hover:bg-stone-900/50 text-stone-300'
                   }`}
@@ -312,8 +328,9 @@ export const SongTable: React.FC<SongTableProps> = ({
                     </button>
                   </td>
                 </tr>
-              );
-            })}
+              </React.Fragment>
+            );
+          })}
           </tbody>
         </table>
       </div>

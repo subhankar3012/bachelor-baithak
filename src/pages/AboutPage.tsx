@@ -3,6 +3,7 @@ import { Compass, Music, Radio, Sparkles, Heart, Search, Disc, Globe } from 'luc
 import { Link } from '../router/Router';
 import { updateSeo } from '../utils/seo';
 import { SongSuggestionModal } from '../components/SongSuggestionModal';
+import { AdBanner } from '../components/ads';
 
 export const AboutPage: React.FC = () => {
   const [isSuggestOpen, setIsSuggestOpen] = useState(false);
@@ -134,6 +135,16 @@ export const AboutPage: React.FC = () => {
                 Enter Explore Archive →
               </Link>
             </div>
+          </div>
+        </div>
+
+        {/* ─── In-Between Ad: Between About Sections ─── */}
+        <div className="flex justify-center items-center w-full py-2 overflow-hidden">
+          <div className="hidden md:flex justify-center w-full">
+            <AdBanner format="728x90" showLabel={true} />
+          </div>
+          <div className="flex md:hidden justify-center w-full">
+            <AdBanner format="300x250" showLabel={true} />
           </div>
         </div>
 

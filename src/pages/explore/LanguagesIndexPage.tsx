@@ -2,6 +2,7 @@ import React from 'react';
 import { getAllLanguages } from '../../utils/musicData';
 import { setExploreSEO } from '../../utils/seo';
 import { Link } from '../../router/Router';
+import { AdBanner } from '../../components/ads';
 
 export const LanguagesIndexPage: React.FC = () => {
   const languages = getAllLanguages();
@@ -36,14 +37,34 @@ export const LanguagesIndexPage: React.FC = () => {
         </p>
       </div>
 
+      {/* ─── In-Between Ad: Above Languages Grid ─── */}
+      <div className="flex justify-center items-center w-full py-1 overflow-hidden">
+        <div className="hidden md:flex justify-center w-full">
+          <AdBanner format="728x90" showLabel={true} />
+        </div>
+        <div className="flex md:hidden justify-center w-full">
+          <AdBanner format="300x250" showLabel={true} />
+        </div>
+      </div>
+
       {/* Languages Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {languages.map((lang) => (
-          <Link
-            key={lang.slug}
-            href={`/explore/languages/${lang.slug}`}
-            className="group flex flex-col justify-between p-6 border border-stone-800 bg-[#14100c] hover:border-amber-500/50 hover:bg-[#1c1815] transition-all duration-200"
-          >
+        {languages.map((lang, idx) => (
+          <React.Fragment key={lang.slug}>
+            {idx > 0 && idx % 6 === 0 && (
+              <div className="col-span-full py-2 flex justify-center items-center overflow-hidden">
+                <div className="hidden md:flex justify-center w-full">
+                  <AdBanner format="728x90" showLabel={true} />
+                </div>
+                <div className="flex md:hidden justify-center w-full">
+                  <AdBanner format="300x250" showLabel={true} />
+                </div>
+              </div>
+            )}
+            <Link
+              href={`/explore/languages/${lang.slug}`}
+              className="group flex flex-col justify-between p-6 border border-stone-800 bg-[#14100c] hover:border-amber-500/50 hover:bg-[#1c1815] transition-all duration-200"
+            >
             <div>
               <div className="flex items-center justify-between mb-4">
                 <span className="text-xs font-sans text-stone-400">
@@ -74,7 +95,8 @@ export const LanguagesIndexPage: React.FC = () => {
               <span className="text-amber-400 font-medium">View Songs</span>
             </div>
           </Link>
-        ))}
+        </React.Fragment>
+      ))}
       </div>
     </div>
   );

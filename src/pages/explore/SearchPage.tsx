@@ -7,6 +7,7 @@ import { SearchAutocomplete } from '../../components/explore/SearchAutocomplete'
 import { setExploreSEO } from '../../utils/seo';
 import { Search, Sparkles, ArrowRight, Mic2, Film, ListMusic, Languages, Plus, HelpCircle } from 'lucide-react';
 import { SongSuggestionModal } from '../../components/SongSuggestionModal';
+import { AdBanner } from '../../components/ads';
 
 export const SearchPage: React.FC = () => {
   const { query: routeQuery, navigate } = useRouter();
@@ -95,6 +96,16 @@ export const SearchPage: React.FC = () => {
               }
             }}
           />
+        </div>
+      </div>
+
+      {/* ─── In-Between Ad: Below Search Box ─── */}
+      <div className="flex justify-center items-center w-full py-1 overflow-hidden">
+        <div className="hidden md:flex justify-center w-full">
+          <AdBanner format="728x90" showLabel={true} />
+        </div>
+        <div className="flex md:hidden justify-center w-full">
+          <AdBanner format="300x250" showLabel={true} />
         </div>
       </div>
 

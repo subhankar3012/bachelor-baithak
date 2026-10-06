@@ -5,6 +5,7 @@ import { getAllSongs } from '../../utils/musicData';
 import { SongTable } from '../../components/explore/SongTable';
 import { updateSeo } from '../../utils/seo';
 import { useAudio } from '../../contexts/AudioPlayerContext';
+import { AdBanner } from '../../components/ads';
 
 export const SongsIndexPage: React.FC = () => {
   const { playCustomQueue } = useAudio();
@@ -178,6 +179,16 @@ export const SongsIndexPage: React.FC = () => {
               <option value="ganesh">Ganesh Puja Songs (69)</option>
             </select>
           </div>
+        </div>
+      </div>
+
+      {/* ─── In-Between Ad: Above Songs Table ─── */}
+      <div className="flex justify-center items-center w-full py-1 overflow-hidden">
+        <div className="hidden md:flex justify-center w-full">
+          <AdBanner format="728x90" showLabel={true} />
+        </div>
+        <div className="flex md:hidden justify-center w-full">
+          <AdBanner format="300x250" showLabel={true} />
         </div>
       </div>
 

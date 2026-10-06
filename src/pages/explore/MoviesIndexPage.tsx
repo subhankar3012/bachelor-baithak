@@ -3,6 +3,7 @@ import { Film, Search, ArrowRight } from 'lucide-react';
 import { Link } from '../../router/Router';
 import { getAllMovies } from '../../utils/musicData';
 import { updateSeo } from '../../utils/seo';
+import { AdBanner } from '../../components/ads';
 
 export const MoviesIndexPage: React.FC = () => {
   const allMovies = useMemo(() => getAllMovies(), []);
@@ -70,14 +71,34 @@ export const MoviesIndexPage: React.FC = () => {
         </div>
       </div>
 
+      {/* ─── In-Between Ad: Above Movies Grid ─── */}
+      <div className="flex justify-center items-center w-full py-1 overflow-hidden">
+        <div className="hidden md:flex justify-center w-full">
+          <AdBanner format="728x90" showLabel={true} />
+        </div>
+        <div className="flex md:hidden justify-center w-full">
+          <AdBanner format="300x250" showLabel={true} />
+        </div>
+      </div>
+
       {/* ─── Movies Grid (Boxed / Rectangular) ─── */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 xs:gap-3 sm:gap-4">
-        {filteredMovies.map((movie) => (
-          <Link
-            key={movie.slug}
-            href={`/explore/movies/${movie.slug}`}
-            className="border border-stone-800 bg-[#14100c] hover:border-stone-700 hover:bg-stone-900/50 transition-all flex flex-col group"
-          >
+        {filteredMovies.map((movie, idx) => (
+          <React.Fragment key={movie.slug}>
+            {idx > 0 && idx % 15 === 0 && (
+              <div className="col-span-full py-3 flex justify-center items-center overflow-hidden">
+                <div className="hidden md:flex justify-center w-full">
+                  <AdBanner format="728x90" showLabel={true} />
+                </div>
+                <div className="flex md:hidden justify-center w-full">
+                  <AdBanner format="300x250" showLabel={true} />
+                </div>
+              </div>
+            )}
+            <Link
+              href={`/explore/movies/${movie.slug}`}
+              className="border border-stone-800 bg-[#14100c] hover:border-stone-700 hover:bg-stone-900/50 transition-all flex flex-col group"
+            >
             <div className="aspect-square border-b border-stone-800 bg-stone-900 overflow-hidden relative">
               <img
                 src={movie.cover}
@@ -112,7 +133,8 @@ export const MoviesIndexPage: React.FC = () => {
               </div>
             </div>
           </Link>
-        ))}
+        </React.Fragment>
+      ))}
       </div>
 
       {filteredMovies.length === 0 && (

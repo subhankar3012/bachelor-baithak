@@ -4,6 +4,7 @@ import { Link, useRouter } from '../../router/Router';
 import { getCuratedPlaylists } from '../../utils/musicData';
 import { updateSeo } from '../../utils/seo';
 import { useAudio } from '../../contexts/AudioPlayerContext';
+import { AdBanner } from '../../components/ads';
 
 function formatDuration(seconds: number): string {
   const mins = Math.floor((seconds || 0) / 60);
@@ -58,15 +59,25 @@ export const PlaylistsIndexPage: React.FC = () => {
 
       {/* ─── Playlists Grid (Boxed / Rectangular) ─── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {playlists.map((playlist) => (
-          <div
-            key={playlist.id}
-            onClick={(e) => {
-              if ((e.target as HTMLElement).closest('button, a')) return;
-              navigate(`/explore/playlists/${playlist.slug}`);
-            }}
-            className="border border-stone-800 bg-[#14100c] hover:border-stone-700 transition-all flex flex-col sm:flex-row group cursor-pointer"
-          >
+        {playlists.map((playlist, idx) => (
+          <React.Fragment key={playlist.id}>
+            {idx > 0 && idx % 4 === 0 && (
+              <div className="col-span-full py-2 flex justify-center items-center overflow-hidden">
+                <div className="hidden md:flex justify-center w-full">
+                  <AdBanner format="728x90" showLabel={true} />
+                </div>
+                <div className="flex md:hidden justify-center w-full">
+                  <AdBanner format="300x250" showLabel={true} />
+                </div>
+              </div>
+            )}
+            <div
+              onClick={(e) => {
+                if ((e.target as HTMLElement).closest('button, a')) return;
+                navigate(`/explore/playlists/${playlist.slug}`);
+              }}
+              className="border border-stone-800 bg-[#14100c] hover:border-stone-700 transition-all flex flex-col sm:flex-row group cursor-pointer"
+            >
             {/* Playlist Cover */}
             <Link
               href={`/explore/playlists/${playlist.slug}`}
@@ -128,7 +139,8 @@ export const PlaylistsIndexPage: React.FC = () => {
                 </div>
               </div>
             </div>
-          </div>
+            </div>
+          </React.Fragment>
         ))}
       </div>
     </div>

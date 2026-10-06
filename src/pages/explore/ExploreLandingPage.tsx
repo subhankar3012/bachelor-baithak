@@ -14,6 +14,7 @@ import { Track } from '../../data/tracks';
 import { SongTable } from '../../components/explore/SongTable';
 import { updateSeo } from '../../utils/seo';
 import { useAudio } from '../../contexts/AudioPlayerContext';
+import { AdBanner } from '../../components/ads';
 
 function formatDuration(seconds: number): string {
   const mins = Math.floor((seconds || 0) / 60);
@@ -211,6 +212,16 @@ export const ExploreLandingPage: React.FC = () => {
         </div>
       </section>
 
+      {/* ─── In-Between Ad: Hero to Categories ─── */}
+      <div className="flex justify-center items-center w-full py-1 overflow-hidden">
+        <div className="hidden md:flex justify-center w-full">
+          <AdBanner format="728x90" showLabel={true} />
+        </div>
+        <div className="flex md:hidden justify-center w-full">
+          <AdBanner format="300x250" showLabel={true} />
+        </div>
+      </div>
+
       {/* ─── Browse Categories (Rectangular Grid) ─── */}
       <section className="space-y-4">
         <div className="border-b border-stone-800 pb-2">
@@ -250,6 +261,16 @@ export const ExploreLandingPage: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {/* ─── In-Between Ad: Categories to Playlists ─── */}
+      <div className="flex justify-center items-center w-full py-1 overflow-hidden">
+        <div className="hidden md:flex justify-center w-full">
+          <AdBanner format="728x90" showLabel={true} />
+        </div>
+        <div className="flex md:hidden justify-center w-full">
+          <AdBanner format="300x250" showLabel={true} />
+        </div>
+      </div>
 
       {/* ─── Curated Playlists ─── */}
       <section className="space-y-4">
@@ -326,6 +347,16 @@ export const ExploreLandingPage: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {/* ─── In-Between Ad: Playlists to Popular Songs ─── */}
+      <div className="flex justify-center items-center w-full py-1 overflow-hidden">
+        <div className="hidden md:flex justify-center w-full">
+          <AdBanner format="728x90" showLabel={true} />
+        </div>
+        <div className="flex md:hidden justify-center w-full">
+          <AdBanner format="300x250" showLabel={true} />
+        </div>
+      </div>
 
       {/* ─── Popular Songs ─── */}
       <section className="space-y-4">

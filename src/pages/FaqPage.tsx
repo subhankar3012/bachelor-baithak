@@ -3,6 +3,7 @@ import { ChevronDown, HelpCircle, Music, Search, Radio, Sparkles } from 'lucide-
 import { Link } from '../router/Router';
 import { updateSeo } from '../utils/seo';
 import { SongSuggestionModal } from '../components/SongSuggestionModal';
+import { AdBanner } from '../components/ads';
 
 interface FaqEntry {
   id: string;
@@ -168,13 +169,23 @@ export const FaqPage: React.FC = () => {
 
       {/* ─── Accordion List ─── */}
       <div className="space-y-3" role="region" aria-label="Frequently Asked Questions Accordion">
-        {FAQ_LIST.map((faq) => {
+        {FAQ_LIST.map((faq, idx) => {
           const isOpen = Boolean(openIds[faq.id]);
           return (
-            <div
-              key={faq.id}
-              className="border border-stone-800 bg-[#14100c] transition-colors"
-            >
+            <React.Fragment key={faq.id}>
+              {(idx === 4 || idx === 8) && (
+                <div className="py-2 flex justify-center items-center overflow-hidden">
+                  <div className="hidden md:flex justify-center w-full">
+                    <AdBanner format="728x90" showLabel={true} />
+                  </div>
+                  <div className="flex md:hidden justify-center w-full">
+                    <AdBanner format="300x250" showLabel={true} />
+                  </div>
+                </div>
+              )}
+              <div
+                className="border border-stone-800 bg-[#14100c] transition-colors"
+              >
               <button
                 type="button"
                 id={`faq-btn-${faq.id}`}
@@ -204,8 +215,9 @@ export const FaqPage: React.FC = () => {
                 </div>
               )}
             </div>
-          );
-        })}
+          </React.Fragment>
+        );
+      })}
       </div>
 
       {/* ─── Still have questions / Missing Song Callout ─── */}
