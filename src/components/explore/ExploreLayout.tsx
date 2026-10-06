@@ -3,6 +3,7 @@ import { Play, Pause, SkipBack, SkipForward, Volume2, VolumeX, Radio, Search as 
 import { Link, useRouter } from '../../router/Router';
 import { useAudio } from '../../contexts/AudioPlayerContext';
 import { SongSuggestionModal } from '../SongSuggestionModal';
+import { AdBanner, NativeAdContainer, AdNetworkScripts } from '../ads';
 
 interface ExploreLayoutProps {
   children: React.ReactNode;
@@ -65,6 +66,9 @@ export const ExploreLayout: React.FC<ExploreLayoutProps> = ({ children }) => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#0c0a09] text-[#eae1da] font-sans antialiased selection:bg-[#f59e0b]/30 selection:text-[#ffc174]">
+      {/* Dynamic Network Scripts (Strictly non-homepage routes) */}
+      <AdNetworkScripts />
+
       {/* ─── Top Header (Boxed & Editorial, Sticky) ─── */}
       <header className="sticky top-0 z-40 bg-[#110e0a]/95 backdrop-blur-md border-b border-stone-800">
         <div className="max-w-7xl xl:max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-2 sm:gap-4">
@@ -233,9 +237,35 @@ export const ExploreLayout: React.FC<ExploreLayoutProps> = ({ children }) => {
         )}
       </header>
 
+      {/* ─── Top Responsive Advertisement Placement (728x90 Desktop / 320x50 Mobile) ─── */}
+      <div className="w-full bg-[#0a0806] border-b border-stone-800/60 py-2 sm:py-2.5 px-2 flex justify-center items-center overflow-hidden">
+        {/* Desktop Leaderboard: 728x90 */}
+        <div className="hidden md:flex justify-center w-full">
+          <AdBanner format="728x90" />
+        </div>
+        {/* Mobile Banner: 320x50 */}
+        <div className="flex md:hidden justify-center w-full">
+          <AdBanner format="320x50" />
+        </div>
+      </div>
+
       {/* ─── Main Content Container (Zero Horizontal Overflow, Safe Bottom Padding) ─── */}
       <main className="flex-1 max-w-7xl xl:max-w-[1440px] w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 pb-36 sm:pb-32 overflow-x-hidden">
         {children}
+
+        {/* ─── Bottom Ad Placements (728x90 Desktop / 300x250 Mobile + Native Container) ─── */}
+        <section aria-label="Sponsored Content" className="mt-12 pt-6 border-t border-stone-800/80 space-y-6">
+          <div className="flex justify-center items-center w-full overflow-hidden">
+            <div className="hidden md:flex justify-center w-full">
+              <AdBanner format="728x90" showLabel={true} />
+            </div>
+            <div className="flex md:hidden justify-center w-full">
+              <AdBanner format="300x250" showLabel={true} />
+            </div>
+          </div>
+
+          <NativeAdContainer showLabel={true} />
+        </section>
       </main>
 
       {/* ─── Sticky Bottom Audio Player Stick (Compact & Touch-Friendly) ─── */}

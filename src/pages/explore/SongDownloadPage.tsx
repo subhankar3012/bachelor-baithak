@@ -9,6 +9,7 @@ import {
 } from '../../utils/musicData';
 import { useAudio } from '../../contexts/AudioPlayerContext';
 import { updateSeo } from '../../utils/seo';
+import { AdBanner } from '../../components/ads';
 
 interface SongDownloadPageProps {
   language: string;
@@ -150,7 +151,7 @@ export const SongDownloadPage: React.FC<SongDownloadPageProps> = ({
   };
 
   return (
-    <div className="max-w-3xl lg:max-w-4xl mx-auto space-y-6">
+    <div className="max-w-3xl lg:max-w-5xl mx-auto space-y-6">
       {/* ─── Breadcrumbs (Taxonomy-Aligned & Responsive Wrap) ─── */}
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs font-sans text-stone-400 leading-normal">
         <Link href="/" className="py-0.5 hover:text-stone-300 transition-colors inline-block">
@@ -172,8 +173,9 @@ export const SongDownloadPage: React.FC<SongDownloadPageProps> = ({
         <span className="text-amber-400 font-medium py-0.5 inline-block">Download</span>
       </nav>
 
-      {/* ─── Dedicated Download Card (Editorial & Rectangular) ─── */}
-      <div className="border border-stone-800 bg-[#14100c] p-4 xs:p-6 sm:p-8 lg:p-10 space-y-6 sm:space-y-8">
+      <div className="flex flex-col lg:flex-row items-start justify-center gap-6">
+        {/* ─── Dedicated Download Card (Editorial & Rectangular) ─── */}
+        <div className="flex-1 w-full border border-stone-800 bg-[#14100c] p-4 xs:p-6 sm:p-8 lg:p-10 space-y-6 sm:space-y-8">
         {/* Section Header */}
         <div className="border-b border-stone-800/80 pb-4">
           <div className="text-[11px] font-sans font-medium uppercase tracking-wider text-amber-400">
@@ -318,8 +320,24 @@ export const SongDownloadPage: React.FC<SongDownloadPageProps> = ({
               <span>Open in Baithak</span>
             </button>
           </div>
+
+          {/* In-Card Sponsor Ad Unit (468x60 tablet/desktop, 300x250 mobile) */}
+          <div className="pt-5 border-t border-stone-800/60 flex flex-col items-center justify-center w-full overflow-hidden">
+            <div className="hidden sm:flex justify-center w-full">
+              <AdBanner format="468x60" showLabel={true} />
+            </div>
+            <div className="flex sm:hidden justify-center w-full">
+              <AdBanner format="300x250" showLabel={true} />
+            </div>
+          </div>
         </div>
       </div>
+
+      {/* ─── Desktop Side Skyscraper Ad (160x600) ─── */}
+      <aside aria-label="Advertisement" className="hidden lg:flex flex-col items-center shrink-0 sticky top-20">
+        <AdBanner format="160x600" showLabel={true} />
+      </aside>
     </div>
-  );
+  </div>
+);
 };

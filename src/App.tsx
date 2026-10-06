@@ -262,6 +262,11 @@ const AppContent: React.FC = () => {
       document.documentElement.classList.remove('explore-active');
       document.body.classList.remove('explore-active');
       document.body.classList.add('overflow-hidden', 'select-none');
+      // Ensure landing page ('/') is completely free of any ad network scripts
+      ['bb-ad-net-1', 'bb-ad-net-2', 'native-ad-script-0a176d3b8cf8ca03774ba58bdd806918'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.remove();
+      });
     }
   }, [path]);
 

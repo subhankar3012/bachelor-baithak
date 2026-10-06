@@ -19,6 +19,7 @@ import {
 import { SongTable } from '../../components/explore/SongTable';
 import { useAudio } from '../../contexts/AudioPlayerContext';
 import { updateSeo } from '../../utils/seo';
+import { AdBanner } from '../../components/ads';
 
 interface SongDetailPageProps {
   language?: string;
@@ -428,6 +429,16 @@ export const SongDetailPage: React.FC<SongDetailPageProps> = ({
           <SongTable tracks={moreByArtist} contextName={`${primaryArtist} Tracks`} />
         </section>
       )}
+
+      {/* ─── Responsive In-Content Ad Placement ─── */}
+      <div className="flex justify-center items-center w-full py-2 overflow-hidden">
+        <div className="hidden md:flex justify-center w-full">
+          <AdBanner format="728x90" showLabel={true} />
+        </div>
+        <div className="flex md:hidden justify-center w-full">
+          <AdBanner format="300x250" showLabel={true} />
+        </div>
+      </div>
 
       {/* ─── Connected Section 2: More songs from this movie ─── */}
       {moreFromMovie.length > 0 && (
