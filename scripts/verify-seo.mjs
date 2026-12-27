@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-import pages, {tracks} from './library.mjs'
+import pages, {tracks,aliases} from './library.mjs'
 
 const base='https://bachelorbaithak.netlify.app'
 const read=path=>fs.readFileSync('dist'+path,'utf8')
@@ -8,9 +8,18 @@ const urls=[...read('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1
 assert.deepEqual(urls,['/',...pages.keys()].map(path=>base+path))
 assert.ok(read('/robots.txt').includes('Sitemap: '+base+'/sitemap.xml'))
 const titles=new Set()
+const descriptions=new Set()
+const edges=new Map()
+for(const path of Object.values(aliases))assert.ok(pages.has(path),path)
 for(const url of urls){
   const path=new URL(url).pathname
   const html=read(path==='/'?'/index.html':path+'index.html')
+  const description=html.match(/<meta name="description" content="([^"]+)"/)?.[1]
+  assert.ok(description && !descriptions.has(description),path+' description')
+  descriptions.add(description)
+  const links=[...html.matchAll(/<a [^>]*href="(\/[^"]*)"/g)].map(m=>new URL(m[1],base).pathname)
+  for(const link of links)assert.ok(link==='/'||pages.has(link),path+' -> '+link)
+  edges.set(path,links)
   const canonicals=[...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)]
   assert.deepEqual(canonicals.map(m=>m[1]),[url],path)
   assert.ok(html.includes('property="og:url" content="'+url+'"'),path)
@@ -26,6 +35,9 @@ for(const url of urls){
     for(const track of data.track) assert.ok(urls.includes(track.url))
   }
 }
+const reached=new Set(['/'])
+for(const path of reached)for(const link of edges.get(path))reached.add(link)
+assert.equal(reached.size,urls.length,'Unlinked pages')
 const catalog=JSON.parse(read('/catalog.json'))
 assert.equal(catalog.length,tracks.length)
 for(const t of tracks){

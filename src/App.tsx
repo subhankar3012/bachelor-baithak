@@ -212,7 +212,7 @@ const MainApp: React.FC = () => {
       {/* Floating Mini-Player (Native Document PiP or In-Browser Overlay) */}
       <FloatingPlayer />
     </main>
-    <section className="room-info"><h1>Listen to Hindi songs online</h1><p>Bachelor Baithak is a music room on the web. Press play, choose a song from the playlist and keep it on while you study, cook or relax.</p><p>Koi gaana sunna hai? Suggest a Song se batayiye.</p><nav><a href="/songs/">All songs</a> <a href="/playlists/">Hindi playlists</a> <a href="/about/">About</a> <a href="/faq/">FAQ</a> <a href="/contact/">Contact</a> <a href="/copyright/">Copyright and takedown</a></nav></section></div>
+    <section className="room-info"><h1>Listen to Hindi songs online</h1><p>Bachelor Baithak is a music room on the web. Press play, choose a song from the playlist and keep it on while you study, cook or relax.</p><p>Koi gaana sunna hai? Suggest a Song se batayiye.</p><nav><a href="/songs/">All songs</a> <a href="/playlists/">Hindi playlists</a> <a href="/movies/">Movies</a> <a href="/artists/">Singers &amp; artists</a> <a href="/moods/">Moods</a> <a href="/languages/">Languages</a> <a href="/about/">About</a> <a href="/faq/">FAQ</a> <a href="/contact/">Contact</a> <a href="/copyright/">Copyright and takedown</a></nav></section></div>
   );
 };
 

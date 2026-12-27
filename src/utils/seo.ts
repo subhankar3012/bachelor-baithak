@@ -1,3 +1,4 @@
+import discoveryPaths from '../data/discoveryPaths.json';
 export interface SeoConfig {
   title: string;
   description: string;
@@ -41,7 +42,8 @@ export function updateSeo(config: SeoConfig) {
 
   // 2. Canonical URL (prioritize canonicalPath override if specified)
   const rawPath = config.canonicalPath || config.path;
-  const targetPath = rawPath && ['/about','/faq'].includes(rawPath) ? rawPath+'/' : rawPath;
+  const alias = rawPath && discoveryPaths[rawPath.replace(/\/$/,'') as keyof typeof discoveryPaths];
+  const targetPath = alias || (rawPath && ['/about','/faq'].includes(rawPath) ? rawPath+'/' : rawPath);
   const canonicalUrl = targetPath
     ? (targetPath.startsWith('http') ? targetPath : `${BASE_URL}${targetPath.startsWith('/') ? targetPath : `/${targetPath}`}`)
     : BASE_URL;

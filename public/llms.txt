@@ -5,6 +5,10 @@
 ## Library
 - [songs](https://bachelorbaithak.netlify.app/songs/)
 - [playlists](https://bachelorbaithak.netlify.app/playlists/)
+- [movies](https://bachelorbaithak.netlify.app/movies/)
+- [artists](https://bachelorbaithak.netlify.app/artists/)
+- [moods](https://bachelorbaithak.netlify.app/moods/)
+- [languages](https://bachelorbaithak.netlify.app/languages/)
 - [faq](https://bachelorbaithak.netlify.app/faq/)
 - [about](https://bachelorbaithak.netlify.app/about/)
 - [contact](https://bachelorbaithak.netlify.app/contact/)

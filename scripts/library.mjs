@@ -1,3 +1,4 @@
+import {discover} from './discovery.mjs'
 import fs from 'node:fs'
 const base='https://bachelorbaithak.netlify.app'
 const raw=fs.readFileSync('src/data/tracks.ts','utf8')
@@ -16,18 +17,21 @@ const recording=t=>({'@type':'MusicRecording',name:t.title,url:base+t.path,'@id'
  ...(t.movie&&t.movie!=='Single'?{inAlbum:{'@type':'MusicAlbum',name:t.movie}}:{}),byArtist:t.artist.split(', ').map(name=>({'@type':'Person',name}))})
 const link=t=>'<li><a href="'+t.path+'">'+esc(t.title)+'</a> · '+esc(t.artist)+'</li>'
 const pages=new Map()
-const nav='<nav><a href="/">BB · Player</a> <a href="/songs">All songs</a> <a href="/playlists">Playlists</a> <a href="/about">About</a> <a href="/faq">FAQ</a> <a href="/contact">Contact</a> <a href="/copyright">Copyright</a></nav>'
+const nav='<nav><a href="/">BB · Player</a> <a href="/songs">All songs</a> <a href="/playlists">Playlists</a> <a href="/movies/">Movies</a> <a href="/artists/">Singers &amp; artists</a> <a href="/moods/">Moods</a> <a href="/languages/">Languages</a> <a href="/about">About</a> <a href="/faq">FAQ</a> <a href="/contact">Contact</a> <a href="/copyright">Copyright</a></nav>'
 function page(path,name,desc,body,schema,heading=name){
  if(!path.endsWith('/'))path+='/'
+ if(pages.has(path)) throw new Error('Duplicate path '+path)
  const title=esc(name)+' | Bachelor Baithak'
  pages.set(path,`<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>${title}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${base+path}">
  <meta name="robots" content="index, follow, max-image-preview:large"><meta property="og:site_name" content="Bachelor Baithak"><meta property="og:locale" content="en_IN"><meta property="og:title" content="${title}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${base+path}"><meta property="og:image" content="${base}/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
  <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'WebPage',name,url:base+path,...schema}).replaceAll('<','\\u003c')}</script>
- <style>body{margin:auto;padding:5vw;max-width:760px;color:#fff9ec;background:#0d2632;font:17px/1.65 system-ui}nav{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin-bottom:6vh}a{color:#ff994f}h1{line-height:1.1;font-size:clamp(32px,6vw,58px);letter-spacing:-.04em}img{border-radius:20px;float:right;margin:0 0 20px 20px;width:min(32vw,220px)}audio,input,textarea{display:block;width:100%;margin:10px 0 24px}input,textarea,button{font:inherit;border:0;border-radius:12px;padding:10px;box-sizing:border-box}button{background:#ff8634}li{padding:12px;border-bottom:1px solid #fff2}h2{clear:both}</style></head><body>${nav}<main><h1>${esc(heading)}</h1>${body}</main></body></html>`)
+ <style>body{margin:auto;padding:5vw;max-width:760px;color:#fff9ec;background:#0d2632;font:17px/1.65 system-ui}nav{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin-bottom:6vh}a{color:#ff994f}h1{line-height:1.1;font-size:clamp(32px,6vw,58px);letter-spacing:-.04em}img{border-radius:20px;float:right;margin:0 0 20px 20px;width:min(32vw,220px)}audio,input,textarea{display:block;width:100%;margin:10px 0 24px}input,textarea,button{font:inherit;border:0;border-radius:12px;padding:10px;box-sizing:border-box}button{background:#ff8634}li{padding:12px;border-bottom:1px solid #fff2}h2{clear:both}</style><link rel="stylesheet" href="/collection.css"></head><body>${nav}<main><h1>${esc(heading)}</h1>${body}</main></body></html>`)
 }
+const discovery=discover({tracks,page,esc,recording,base})
+export const aliases=discovery.aliases
 for(const t of tracks){
- const film=t.movie && t.movie!=='Single'?' from '+t.movie:''
+ const film=t.movie && !/single|viral \/ regional circulation/i.test(t.movie)?' from '+t.movie:''
  const name=t.title+film+(tracks.some(x=>x!==t&&x.title===t.title&&x.movie===t.movie)?' #'+t.order:'')
  const score=x=>Number(x.movie===t.movie)*5+Number(x.artist.includes(t.artist.split(',')[0]))*3+Number(x.mood&&x.mood===t.mood)*2+Number(x.year===t.year)
  const related=tracks.filter(x=>x!==t&&x.language===t.language).sort((a,b)=>score(b)-score(a)).slice(0,5)
@@ -35,7 +39,7 @@ for(const t of tracks){
  const credits='<h2>Who performs '+esc(t.title)+'?</h2><p>'+esc(t.artist)+'</p>'+
  (film?'<h2>Which film or album features '+esc(t.title)+'?</h2><p>'+esc(t.movie)+' · '+esc(t.year)+'</p>':'')
  const note=t.order===1?'Listen for the contrast between Madhubanti Bagchi and Divya Kumar over Sachin-Jigar’s dance beat.':related.length?'For another '+t.language+' pick, follow it with '+related[0].title+' by '+related[0].artist+'.':'Explore more music in the full room playlist.'
- page(t.path,name+': Play Online',description,`<img src="${esc(t.cover)}" alt="${esc(t.title)} cover"><p>${esc(description)}</p><p>${esc(note)}</p><p>${esc(t.language)} · #${t.order}</p><audio controls preload="none" controlslist="nodownload" src="${esc(t.src)}"></audio><a href="/?song=${t.order}">Open in 3D player</a>${credits}<h2>Related songs</h2><ul>${(related.length?related:tracks.filter(x=>x!==t).slice(0,4)).map(link).join('')}</ul>`,recording(t),name)
+ page(t.path,name+': Play Online',description,`<img src="${esc(t.cover)}" alt="${esc(t.title)} cover"><p>${esc(description)}</p><p>${esc(note)}</p><p>${esc(t.language)} · #${t.order}</p><audio controls preload="none" controlslist="nodownload" src="${esc(t.src)}"></audio><a href="/?song=${t.order}">Open in 3D player</a>${credits}${discovery.linksFor(t)}<h2>Related songs</h2><ul>${(related.length?related:tracks.filter(x=>x!==t).slice(0,4)).map(link).join('')}</ul>`,recording(t),name)
 }
 page('/songs','All songs','Browse the Bachelor Baithak music library by title and artist.','<ol>'+tracks.map(link).join('')+'</ol>')
 let links=''
