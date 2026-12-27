@@ -80,28 +80,100 @@
     "url": "https://bachelorbaithak.netlify.app/songs/kalyani/"
   },
   {
-    "title": "Peelings",
-    "artist": "Javed Ali, Madhubanti Bagchi",
-    "movie": "Pushpa 2 The Rule",
-    "year": "2024",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/peelings/"
-  },
-  {
-    "title": "Monica",
-    "artist": "Anirudh Ravichander, Sublahshini",
-    "movie": "Coolie",
-    "year": "2025",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/monica/"
-  },
-  {
     "title": "Gehra Hua",
     "artist": "Arijit Singh, Shilpa Rao",
     "movie": "Dhurandhar",
     "year": "2025",
     "language": "Hindi",
     "url": "https://bachelorbaithak.netlify.app/songs/gehra-hua/"
+  },
+  {
+    "title": "Shararat",
+    "artist": "Jasmine Sandlas, Shashwat Sachdev, Madhubanti Bagchi",
+    "movie": "Dhurandhar",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/shararat/"
+  },
+  {
+    "title": "Arz Kiya Hai",
+    "artist": "Anuv Jain",
+    "movie": "Single",
+    "year": "2026",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/arz-kiya-hai/"
+  },
+  {
+    "title": "Bindaas",
+    "artist": "Anirudh Ravichander",
+    "movie": "Jailer 2",
+    "year": "2026",
+    "language": "Tamil",
+    "url": "https://bachelorbaithak.netlify.app/songs/bindaas/"
+  },
+  {
+    "title": "Dooron Dooron",
+    "artist": "Paresh Pahuja, Shiv Tandan, Meghdeep Bose",
+    "movie": "Single",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/dooron-dooron/"
+  },
+  {
+    "title": "Ishq Jalakar - Karvaan",
+    "artist": "Shashwat Sachdev, Shahzad Ali, Subhadeep Das Chowdhury, Armaan Khan",
+    "movie": "Dhurandhar",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/ishq-jalakar-karvaan/"
+  },
+  {
+    "title": "Sahiba (Aditya Rikhari)",
+    "artist": "Aditya Rikhari",
+    "movie": "Single",
+    "year": "2024",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/sahiba-aditya-rikhari/"
+  },
+  {
+    "title": "Sheesha",
+    "artist": "Mitta Ror, Swara Verma",
+    "movie": "Single",
+    "year": "2026",
+    "language": "Other",
+    "url": "https://bachelorbaithak.netlify.app/songs/sheesha/"
+  },
+  {
+    "title": "Saiyaara",
+    "artist": "Faheem Abdullah, Arslan Nizami",
+    "movie": "Saiyaara",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/saiyaara/"
+  },
+  {
+    "title": "Raanjhan",
+    "artist": "Sachet-Parampara / Arijit Singh",
+    "movie": "Do Patti",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/raanjhan/"
+  },
+  {
+    "title": "Finding Her",
+    "artist": "Kushagra, Bharath, Kavita Seth",
+    "movie": "Single",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/finding-her/"
+  },
+  {
+    "title": "Pal Pal",
+    "artist": "Afusic, AliSoomroMusic",
+    "movie": "Single",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/pal-pal/"
   },
   {
     "title": "Jo Tum Mere Ho",
@@ -112,12 +184,132 @@
     "url": "https://bachelorbaithak.netlify.app/songs/jo-tum-mere-ho/"
   },
   {
+    "title": "Run Down The City - Monica",
+    "artist": "Reble, Shashwat Sachdev, Asha Bhosle",
+    "movie": "Dhurandhar",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/run-down-the-city-monica/"
+  },
+  {
+    "title": "Bairan Banjaare",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2026",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/bairan-banjaare/"
+  },
+  {
+    "title": "Husn",
+    "artist": "Anuv Jain",
+    "movie": "Single",
+    "year": "2023",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/husn/"
+  },
+  {
+    "title": "Ez Ez",
+    "artist": "Diljit Dosanjh, Hanumankind, Shashwat Sachdev",
+    "movie": "Dhurandhar",
+    "year": "2025",
+    "language": "Punjabi",
+    "url": "https://bachelorbaithak.netlify.app/songs/ez-ez/"
+  },
+  {
+    "title": "Kesariya",
+    "artist": "Arijit Singh",
+    "movie": "Brahmāstra",
+    "year": "2022",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/kesariya/"
+  },
+  {
     "title": "Apna Bana Le",
     "artist": "Arijit Singh, Sachin-Jigar",
     "movie": "Bhediya",
     "year": "2022",
     "language": "Hindi",
     "url": "https://bachelorbaithak.netlify.app/songs/apna-bana-le/"
+  },
+  {
+    "title": "Pasoori",
+    "artist": "Ali Sethi, Shae Gill",
+    "movie": "Coke Studio Season 14",
+    "year": "2022",
+    "language": "Punjabi",
+    "url": "https://bachelorbaithak.netlify.app/songs/pasoori/"
+  },
+  {
+    "title": "Agar Tum Saath Ho",
+    "artist": "Alka Yagnik, Arijit Singh",
+    "movie": "Tamasha",
+    "year": "2015",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/agar-tum-saath-ho/"
+  },
+  {
+    "title": "Khairiyat",
+    "artist": "Arijit Singh, Pritam",
+    "movie": "Chhichhore",
+    "year": "2019",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/khairiyat/"
+  },
+  {
+    "title": "Raataan Lambiyan",
+    "artist": "Jubin Nautiyal, Asees Kaur",
+    "movie": "Shershaah",
+    "year": "2021",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/raataan-lambiyan/"
+  },
+  {
+    "title": "Pehle Bhi Main",
+    "artist": "Vishal Mishra",
+    "movie": "Animal",
+    "year": "2023",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/pehle-bhi-main/"
+  },
+  {
+    "title": "Jhol",
+    "artist": "Maanu, Annural Khalid",
+    "movie": "Coke Studio Season 15",
+    "year": "2024",
+    "language": "Punjabi",
+    "url": "https://bachelorbaithak.netlify.app/songs/jhol/"
+  },
+  {
+    "title": "Monica",
+    "artist": "Anirudh Ravichander, Sublahshini",
+    "movie": "Coolie",
+    "year": "2025",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/monica/"
+  },
+  {
+    "title": "Peelings",
+    "artist": "Javed Ali, Madhubanti Bagchi",
+    "movie": "Pushpa 2 The Rule",
+    "year": "2024",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/peelings/"
+  },
+  {
+    "title": "Naatu Naatu",
+    "artist": "Rahul Sipligunj, Kaala Bhairava",
+    "movie": "RRR",
+    "year": "2022",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/naatu-naatu/"
+  },
+  {
+    "title": "Maan Meri Jaan",
+    "artist": "King",
+    "movie": "Champagne Talk",
+    "year": "2022",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/maan-meri-jaan/"
   },
   {
     "title": "Sajni",
@@ -128,12 +320,84 @@
     "url": "https://bachelorbaithak.netlify.app/songs/sajni/"
   },
   {
-    "title": "Phir Aur Kya Chahiye",
-    "artist": "Arijit Singh, Sachin-Jigar",
-    "movie": "Zara Hatke Zara Bachke",
+    "title": "Hukum",
+    "artist": "Anirudh Ravichander",
+    "movie": "Jailer",
+    "year": "2023",
+    "language": "Tamil",
+    "url": "https://bachelorbaithak.netlify.app/songs/hukum/"
+  },
+  {
+    "title": "Tauba Tauba",
+    "artist": "Karan Aujla",
+    "movie": "Bad Newz",
+    "year": "2024",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/tauba-tauba/"
+  },
+  {
+    "title": "Heeriye",
+    "artist": "Jasleen Royal, Arijit Singh",
+    "movie": "Single",
     "year": "2023",
     "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/phir-aur-kya-chahiye/"
+    "url": "https://bachelorbaithak.netlify.app/songs/heeriye/"
+  },
+  {
+    "title": "Kala Chashma",
+    "artist": "Badshah, Neha Kakkar, Amar Arshi",
+    "movie": "Baar Baar Dekho",
+    "year": "2016",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/kala-chashma/"
+  },
+  {
+    "title": "Sapphire",
+    "artist": "Ed Sheeran",
+    "movie": "Single",
+    "year": "2025",
+    "language": "Other",
+    "url": "https://bachelorbaithak.netlify.app/songs/sapphire/"
+  },
+  {
+    "title": "Satranga",
+    "artist": "Arijit Singh",
+    "movie": "Animal",
+    "year": "2023",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/satranga/"
+  },
+  {
+    "title": "Shaky",
+    "artist": "Sanju Rathod, G-Spark",
+    "movie": "Single",
+    "year": "2025",
+    "language": "Marathi",
+    "url": "https://bachelorbaithak.netlify.app/songs/shaky/"
+  },
+  {
+    "title": "Rowdy Baby",
+    "artist": "Dhanush, Dhee, MM Manasi",
+    "movie": "Maari 2",
+    "year": "2018",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/rowdy-baby/"
+  },
+  {
+    "title": "Hawayein",
+    "artist": "Arijit Singh, Pritam",
+    "movie": "Jab Harry Met Sejal",
+    "year": "2017",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/hawayein/"
+  },
+  {
+    "title": "Srivalli",
+    "artist": "Sid Sriram",
+    "movie": "Pushpa: The Rise",
+    "year": "2021",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/srivalli/"
   },
   {
     "title": "Butta Bomma",
@@ -160,28 +424,12 @@
     "url": "https://bachelorbaithak.netlify.app/songs/o-maahi/"
   },
   {
-    "title": "Agar Tum Saath Ho",
-    "artist": "Alka Yagnik, Arijit Singh",
-    "movie": "Tamasha",
-    "year": "2015",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/agar-tum-saath-ho/"
-  },
-  {
     "title": "Ve Kamleya",
     "artist": "Arijit Singh, Shreya Ghoshal",
     "movie": "Rocky Aur Rani Kii Prem Kahaani",
     "year": "2023",
     "language": "Hindi",
     "url": "https://bachelorbaithak.netlify.app/songs/ve-kamleya/"
-  },
-  {
-    "title": "Rowdy Baby",
-    "artist": "Dhanush, Dhee, MM Manasi",
-    "movie": "Maari 2",
-    "year": "2018",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/rowdy-baby/"
   },
   {
     "title": "Tere Vaaste",
@@ -224,20 +472,212 @@
     "url": "https://bachelorbaithak.netlify.app/songs/tu-jaane-na/"
   },
   {
-    "title": "Ramuloo Ramulaa",
-    "artist": "Anurag Kulkarni, Mangli",
-    "movie": "Ala Vaikunthapurramuloo",
-    "year": "2019",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/ramuloo-ramulaa/"
-  },
-  {
     "title": "Zaalima",
     "artist": "Arijit Singh, Harshdeep Kaur",
     "movie": "Raees",
     "year": "2017",
     "language": "Hindi",
     "url": "https://bachelorbaithak.netlify.app/songs/zaalima/"
+  },
+  {
+    "title": "Main Agar Kahoon",
+    "artist": "Sonu Nigam, Shreya Ghoshal",
+    "movie": "Om Shanti Om",
+    "year": "2007",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/main-agar-kahoon/"
+  },
+  {
+    "title": "Pardesiya",
+    "artist": "Sonu Nigam, Krishnakali Saha",
+    "movie": "Param Sundari",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/pardesiya/"
+  },
+  {
+    "title": "Jeene Laga Hoon",
+    "artist": "Atif Aslam, Shreya Ghoshal",
+    "movie": "Ramaiya Vastavaiya",
+    "year": "2013",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/jeene-laga-hoon/"
+  },
+  {
+    "title": "Tere Ishk Mein",
+    "artist": "Arijit Singh",
+    "movie": "Tere Ishk Mein",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/tere-ishk-mein/"
+  },
+  {
+    "title": "Oo Antava Oo Oo Antava",
+    "artist": "Indravathi Chauhan",
+    "movie": "Pushpa: The Rise",
+    "year": "2021",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/oo-antava-oo-oo-antava/"
+  },
+  {
+    "title": "Saami Saami",
+    "artist": "Mounika Yadav",
+    "movie": "Pushpa: The Rise",
+    "year": "2021",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/saami-saami/"
+  },
+  {
+    "title": "Vaathi Coming",
+    "artist": "Anirudh Ravichander",
+    "movie": "Master",
+    "year": "2021",
+    "language": "Tamil",
+    "url": "https://bachelorbaithak.netlify.app/songs/vaathi-coming/"
+  },
+  {
+    "title": "Naa Ready",
+    "artist": "Vijay, Anirudh Ravichander, Asal Kolaar",
+    "movie": "Leo",
+    "year": "2023",
+    "language": "Tamil",
+    "url": "https://bachelorbaithak.netlify.app/songs/naa-ready/"
+  },
+  {
+    "title": "Katchi Sera",
+    "artist": "Sai Abhyankkar",
+    "movie": "Single",
+    "year": "2024",
+    "language": "Tamil",
+    "url": "https://bachelorbaithak.netlify.app/songs/katchi-sera/"
+  },
+  {
+    "title": "Ranjha",
+    "artist": "B Praak, Jasleen Royal",
+    "movie": "Shershaah",
+    "year": "2021",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/ranjha/"
+  },
+  {
+    "title": "Arjan Vailly",
+    "artist": "Bhupinder Babbal",
+    "movie": "Animal",
+    "year": "2023",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/arjan-vailly/"
+  },
+  {
+    "title": "Besharam Rang",
+    "artist": "Shilpa Rao, Caralisa Monteiro, Vishal-Sheykhar",
+    "movie": "Pathaan",
+    "year": "2023",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/besharam-rang/"
+  },
+  {
+    "title": "Jhoome Jo Pathaan",
+    "artist": "Arijit Singh, Sukriti Kakar, Vishal Dadlani, Shekhar Ravjiani",
+    "movie": "Pathaan",
+    "year": "2023",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/jhoome-jo-pathaan/"
+  },
+  {
+    "title": "Aayi Nai",
+    "artist": "Pawan Singh, Simran Choudhary, Divya Kumar",
+    "movie": "Stree 2",
+    "year": "2024",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/aayi-nai/"
+  },
+  {
+    "title": "Ve Haaniyaan",
+    "artist": "Avvy Sra, Danny, Sagar",
+    "movie": "Single",
+    "year": "2024",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/ve-haaniyaan/"
+  },
+  {
+    "title": "Barbaad",
+    "artist": "The Rish",
+    "movie": "Saiyaara",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/barbaad/"
+  },
+  {
+    "title": "Dhun",
+    "artist": "Arijit Singh",
+    "movie": "Saiyaara",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/dhun/"
+  },
+  {
+    "title": "Ishq Hai",
+    "artist": "Anurag Saikia, Romy, Varun Jain, Raj Shekhar",
+    "movie": "Single",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/ishq-hai/"
+  },
+  {
+    "title": "Big Dawgs",
+    "artist": "Hanumankind, Kalmi",
+    "movie": "Single",
+    "year": "2024",
+    "language": "Other",
+    "url": "https://bachelorbaithak.netlify.app/songs/big-dawgs/"
+  },
+  {
+    "title": "Suniyan Suniyan",
+    "artist": "Juss, MixSingh",
+    "movie": "Single",
+    "year": "2024",
+    "language": "Punjabi",
+    "url": "https://bachelorbaithak.netlify.app/songs/suniyan-suniyan/"
+  },
+  {
+    "title": "Galti Se Mistake",
+    "artist": "Arijit Singh, Amit Mishra, Pritam",
+    "movie": "Jagga Jasoos",
+    "year": "2017",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/galti-se-mistake/"
+  },
+  {
+    "title": "Sanam Re",
+    "artist": "Arijit Singh, Mithoon",
+    "movie": "Sanam Re",
+    "year": "2016",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/sanam-re/"
+  },
+  {
+    "title": "Deewaniyat",
+    "artist": "Vishal Mishra, Kaushik-Guddu",
+    "movie": "Ek Deewane Ki Deewaniyat",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/deewaniyat/"
+  },
+  {
+    "title": "Phir Aur Kya Chahiye",
+    "artist": "Arijit Singh, Sachin-Jigar",
+    "movie": "Zara Hatke Zara Bachke",
+    "year": "2023",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/phir-aur-kya-chahiye/"
+  },
+  {
+    "title": "Ramuloo Ramulaa",
+    "artist": "Anurag Kulkarni, Mangli",
+    "movie": "Ala Vaikunthapurramuloo",
+    "year": "2019",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/ramuloo-ramulaa/"
   },
   {
     "title": "Tum Tum",
@@ -280,38 +720,6 @@
     "url": "https://bachelorbaithak.netlify.app/songs/tum-kya-mile/"
   },
   {
-    "title": "Ambarsariya",
-    "artist": "Sona Mohapatra",
-    "movie": "Fukrey",
-    "year": "2013",
-    "language": "Punjabi",
-    "url": "https://bachelorbaithak.netlify.app/songs/ambarsariya/"
-  },
-  {
-    "title": "Sher Aaya Sher",
-    "artist": "DIVINE",
-    "movie": "Gully Boy",
-    "year": "2019",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/sher-aaya-sher/"
-  },
-  {
-    "title": "Othaiyadi Pathayila",
-    "artist": "Anirudh Ravichander",
-    "movie": "Kanaa",
-    "year": "2018",
-    "language": "Tamil",
-    "url": "https://bachelorbaithak.netlify.app/songs/othaiyadi-pathayila/"
-  },
-  {
-    "title": "Main Agar Kahoon",
-    "artist": "Sonu Nigam, Shreya Ghoshal",
-    "movie": "Om Shanti Om",
-    "year": "2007",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/main-agar-kahoon/"
-  },
-  {
     "title": "Bom Diggy Diggy",
     "artist": "Zack Knight, Jasmin Walia",
     "movie": "Sonu Ke Titu Ki Sweety",
@@ -320,44 +728,12 @@
     "url": "https://bachelorbaithak.netlify.app/songs/bom-diggy-diggy/"
   },
   {
-    "title": "Humnava Mere",
-    "artist": "Jubin Nautiyal",
-    "movie": "Single",
-    "year": "2018",
+    "title": "Chittiyaan Kalaiyaan",
+    "artist": "Kanika Kapoor, Meet Bros",
+    "movie": "Roy",
+    "year": "2015",
     "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/humnava-mere/"
-  },
-  {
-    "title": "Makhna",
-    "artist": "Tanishk Bagchi, Yasser Desai, Asees Kaur",
-    "movie": "Drive",
-    "year": "2019",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/makhna/"
-  },
-  {
-    "title": "Pardesiya",
-    "artist": "Sonu Nigam, Krishnakali Saha",
-    "movie": "Param Sundari",
-    "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/pardesiya/"
-  },
-  {
-    "title": "Tu Dhire Dhire Chal Re Samaya",
-    "artist": "Babushaan Mohanty",
-    "movie": "Single",
-    "year": "2022",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/tu-dhire-dhire-chal-re-samaya/"
-  },
-  {
-    "title": "Nazar Na Lag Jaaye",
-    "artist": "Ash King, Sachin-Jigar",
-    "movie": "Stree",
-    "year": "2018",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/nazar-na-lag-jaaye/"
+    "url": "https://bachelorbaithak.netlify.app/songs/chittiyaan-kalaiyaan/"
   },
   {
     "title": "Malang (Title Track)",
@@ -368,36 +744,12 @@
     "url": "https://bachelorbaithak.netlify.app/songs/malang-title-track/"
   },
   {
-    "title": "Akh Lad Jaave",
-    "artist": "Badshah, Asees Kaur, Jubin Nautiyal",
-    "movie": "Loveyatri",
-    "year": "2018",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/akh-lad-jaave/"
-  },
-  {
     "title": "Pal",
     "artist": "Arijit Singh, Shreya Ghoshal",
     "movie": "Jalebi",
     "year": "2018",
     "language": "Hindi",
     "url": "https://bachelorbaithak.netlify.app/songs/pal/"
-  },
-  {
-    "title": "Shararat",
-    "artist": "Jasmine Sandlas, Shashwat Sachdev, Madhubanti Bagchi",
-    "movie": "Dhurandhar",
-    "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/shararat/"
-  },
-  {
-    "title": "Jugraafiya",
-    "artist": "Udit Narayan, Shreya Ghoshal",
-    "movie": "Super 30",
-    "year": "2019",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/jugraafiya/"
   },
   {
     "title": "Kamariya",
@@ -408,68 +760,12 @@
     "url": "https://bachelorbaithak.netlify.app/songs/kamariya/"
   },
   {
-    "title": "Aankhein Khuli",
-    "artist": "Lata Mangeshkar, Udit Narayan",
-    "movie": "Mohabbatein",
-    "year": "2000",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/aankhein-khuli/"
-  },
-  {
-    "title": "Shubhaarambh",
-    "artist": "Shruti Pathak, Divya Kumar",
-    "movie": "Kai Po Che!",
-    "year": "2013",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/shubhaarambh/"
-  },
-  {
-    "title": "Gali Gali",
-    "artist": "Neha Kakkar",
-    "movie": "K.G.F Chapter 1",
-    "year": "2018",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/gali-gali/"
-  },
-  {
-    "title": "Tere Ishk Mein",
-    "artist": "Arijit Singh",
-    "movie": "Tere Ishk Mein",
-    "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/tere-ishk-mein/"
-  },
-  {
-    "title": "Locha-E-Ulfat",
-    "artist": "Benny Dayal",
-    "movie": "2 States",
-    "year": "2014",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/locha-e-ulfat/"
-  },
-  {
-    "title": "Uska Hi Banana",
-    "artist": "Arijit Singh",
-    "movie": "1920 Evil Returns",
-    "year": "2012",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/uska-hi-banana/"
-  },
-  {
-    "title": "Sau Tarah Ke",
-    "artist": "Jonita Gandhi, Amit Mishra",
-    "movie": "Dishoom",
+    "title": "Nashe Si Chadh Gayi",
+    "artist": "Arijit Singh, Caralisa Monteiro",
+    "movie": "Befikre",
     "year": "2016",
     "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/sau-tarah-ke/"
-  },
-  {
-    "title": "Mareez-E-Ishq",
-    "artist": "Arijit Singh",
-    "movie": "Zid",
-    "year": "2014",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/mareez-e-ishq/"
+    "url": "https://bachelorbaithak.netlify.app/songs/nashe-si-chadh-gayi/"
   },
   {
     "title": "Afghan Jalebi (Ya Baba)",
@@ -480,6 +776,22 @@
     "url": "https://bachelorbaithak.netlify.app/songs/afghan-jalebi-ya-baba/"
   },
   {
+    "title": "Tere Sang Yaara",
+    "artist": "Atif Aslam, Arko",
+    "movie": "Rustom",
+    "year": "2016",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/tere-sang-yaara/"
+  },
+  {
+    "title": "Teri Baaton Mein Aisa Uljha Jiya",
+    "artist": "Raghav, Tanishk Bagchi, Asees Kaur",
+    "movie": "Teri Baaton Mein Aisa Uljha Jiya",
+    "year": "2024",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/teri-baaton-mein-aisa-uljha-jiya/"
+  },
+  {
     "title": "Sahiba",
     "artist": "Jasleen Royal, Stebin Ben",
     "movie": "Single",
@@ -488,140 +800,12 @@
     "url": "https://bachelorbaithak.netlify.app/songs/sahiba/"
   },
   {
-    "title": "Main Dil Tera Banke",
-    "artist": "Altamash Faridi",
-    "movie": "Ek Paheli Leela",
-    "year": "2015",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/main-dil-tera-banke/"
-  },
-  {
-    "title": "Khat (Navjot Ahuja Version)",
-    "artist": "Navjot Ahuja",
-    "movie": "Single",
-    "year": "2024",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/khat-navjot-ahuja-version/"
-  },
-  {
-    "title": "Heeriye (Cover Version)",
-    "artist": "Deep Prince",
-    "movie": "Single",
-    "year": "2023",
-    "language": "Punjabi",
-    "url": "https://bachelorbaithak.netlify.app/songs/heeriye-cover-version/"
-  },
-  {
-    "title": "KALYANI Remix",
-    "artist": "Shreya Ghoshal, ARJN, KDS, FIFTY4, RONN",
-    "movie": "Single",
-    "year": "2026",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/kalyani-remix/"
-  },
-  {
-    "title": "Oo Antava Oo Oo Antava",
-    "artist": "Indravathi Chauhan",
-    "movie": "Pushpa: The Rise",
-    "year": "2021",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/oo-antava-oo-oo-antava/"
-  },
-  {
-    "title": "Saami Saami",
-    "artist": "Mounika Yadav",
-    "movie": "Pushpa: The Rise",
-    "year": "2021",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/saami-saami/"
-  },
-  {
-    "title": "Srivalli",
-    "artist": "Sid Sriram",
-    "movie": "Pushpa: The Rise",
-    "year": "2021",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/srivalli/"
-  },
-  {
-    "title": "Bullet Song",
-    "artist": "Silambarasan TR, Haripriya",
-    "movie": "The Warriorr",
-    "year": "2022",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/bullet-song/"
-  },
-  {
     "title": "Dosti",
     "artist": "Hemachandra, Anirudh Ravichander, Amit Trivedi, Vijay Yesudas",
     "movie": "RRR",
     "year": "2022",
     "language": "Telugu",
     "url": "https://bachelorbaithak.netlify.app/songs/dosti/"
-  },
-  {
-    "title": "Komuram Bheemudo",
-    "artist": "Kaala Bhairava",
-    "movie": "RRR",
-    "year": "2022",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/komuram-bheemudo/"
-  },
-  {
-    "title": "Naatu Naatu",
-    "artist": "Rahul Sipligunj, Kaala Bhairava",
-    "movie": "RRR",
-    "year": "2022",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/naatu-naatu/"
-  },
-  {
-    "title": "Aradhya",
-    "artist": "Sid Sriram, Chinmayi",
-    "movie": "Kushi",
-    "year": "2023",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/aradhya/"
-  },
-  {
-    "title": "Gundellonaa",
-    "artist": "Anirudh Ravichander",
-    "movie": "Ori Devuda",
-    "year": "2023",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/gundellonaa/"
-  },
-  {
-    "title": "Kushi Title Song",
-    "artist": "Hesham Abdul Wahab",
-    "movie": "Kushi",
-    "year": "2023",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/kushi-title-song/"
-  },
-  {
-    "title": "Na Roja Nuvve",
-    "artist": "Hesham Abdul Wahab",
-    "movie": "Kushi",
-    "year": "2023",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/na-roja-nuvve/"
-  },
-  {
-    "title": "Pulsar Bike",
-    "artist": "Various",
-    "movie": "Viral / regional circulation",
-    "year": "2023",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/pulsar-bike/"
-  },
-  {
-    "title": "Ayudha Pooja",
-    "artist": "Anirudh Ravichander",
-    "movie": "Devara: Part 1",
-    "year": "2024",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/ayudha-pooja/"
   },
   {
     "title": "Fear Song",
@@ -648,20 +832,20 @@
     "url": "https://bachelorbaithak.netlify.app/songs/pushpa-pushpa/"
   },
   {
+    "title": "Tum Se Hi",
+    "artist": "Mohit Chauhan, Pritam",
+    "movie": "Jab We Met",
+    "year": "2007",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/tum-se-hi/"
+  },
+  {
     "title": "Sooseki",
     "artist": "Shreya Ghoshal, Karthik",
     "movie": "Pushpa 2: The Rule",
     "year": "2024",
     "language": "Telugu",
     "url": "https://bachelorbaithak.netlify.app/songs/sooseki/"
-  },
-  {
-    "title": "Chellamma",
-    "artist": "Anirudh Ravichander, Jonita Gandhi",
-    "movie": "Doctor",
-    "year": "2021",
-    "language": "Tamil",
-    "url": "https://bachelorbaithak.netlify.app/songs/chellamma/"
   },
   {
     "title": "Enjoy Enjaami",
@@ -680,22 +864,6 @@
     "url": "https://bachelorbaithak.netlify.app/songs/kutti-story/"
   },
   {
-    "title": "Vaathi Coming",
-    "artist": "Anirudh Ravichander",
-    "movie": "Master",
-    "year": "2021",
-    "language": "Tamil",
-    "url": "https://bachelorbaithak.netlify.app/songs/vaathi-coming/"
-  },
-  {
-    "title": "Mallipoo",
-    "artist": "A. R. Rahman, Madhushree",
-    "movie": "Vendhu Thanindhathu Kaadu",
-    "year": "2022",
-    "language": "Tamil",
-    "url": "https://bachelorbaithak.netlify.app/songs/mallipoo/"
-  },
-  {
     "title": "Megham Karukatha",
     "artist": "Dhanush",
     "movie": "Thiruchitrambalam",
@@ -704,12 +872,12 @@
     "url": "https://bachelorbaithak.netlify.app/songs/megham-karukatha/"
   },
   {
-    "title": "Naan Pizhai",
-    "artist": "Ravi G, Shashaa Tirupati",
-    "movie": "Kaathuvaakula Rendu Kaadhal",
-    "year": "2022",
-    "language": "Tamil",
-    "url": "https://bachelorbaithak.netlify.app/songs/naan-pizhai/"
+    "title": "Chikni Chameli",
+    "artist": "Shreya Ghoshal, Ajay-Atul",
+    "movie": "Agneepath",
+    "year": "2012",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/chikni-chameli/"
   },
   {
     "title": "Ranjithame",
@@ -720,52 +888,12 @@
     "url": "https://bachelorbaithak.netlify.app/songs/ranjithame/"
   },
   {
-    "title": "Thee Thalapathy",
-    "artist": "Silambarasan TR",
-    "movie": "Varisu",
-    "year": "2022",
-    "language": "Tamil",
-    "url": "https://bachelorbaithak.netlify.app/songs/thee-thalapathy/"
-  },
-  {
     "title": "Badass",
     "artist": "Anirudh Ravichander",
     "movie": "Leo",
     "year": "2023",
     "language": "Tamil",
     "url": "https://bachelorbaithak.netlify.app/songs/badass/"
-  },
-  {
-    "title": "Hukum",
-    "artist": "Anirudh Ravichander",
-    "movie": "Jailer",
-    "year": "2023",
-    "language": "Tamil",
-    "url": "https://bachelorbaithak.netlify.app/songs/hukum/"
-  },
-  {
-    "title": "Naa Ready",
-    "artist": "Vijay, Anirudh Ravichander, Asal Kolaar",
-    "movie": "Leo",
-    "year": "2023",
-    "language": "Tamil",
-    "url": "https://bachelorbaithak.netlify.app/songs/naa-ready/"
-  },
-  {
-    "title": "Achacho",
-    "artist": "Various",
-    "movie": "Aranmanai 4",
-    "year": "2024",
-    "language": "Tamil",
-    "url": "https://bachelorbaithak.netlify.app/songs/achacho/"
-  },
-  {
-    "title": "Katchi Sera",
-    "artist": "Sai Abhyankkar",
-    "movie": "Single",
-    "year": "2024",
-    "language": "Tamil",
-    "url": "https://bachelorbaithak.netlify.app/songs/katchi-sera/"
   },
   {
     "title": "Manasilaayo",
@@ -776,316 +904,12 @@
     "url": "https://bachelorbaithak.netlify.app/songs/manasilaayo/"
   },
   {
-    "title": "Water Packet",
-    "artist": "Santhosh Narayanan, Gana Muthu",
-    "movie": "Raayan",
-    "year": "2024",
-    "language": "Tamil",
-    "url": "https://bachelorbaithak.netlify.app/songs/water-packet/"
-  },
-  {
-    "title": "Ferichi Faguna",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2021",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/ferichi-faguna/"
-  },
-  {
-    "title": "Prema Mo Jae Sari",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2021",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/prema-mo-jae-sari/"
-  },
-  {
-    "title": "To Aakhi Mo Aaina",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2021",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/to-aakhi-mo-aaina/"
-  },
-  {
-    "title": "Tu Mora Janu Mun",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2021",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/tu-mora-janu-mun/"
-  },
-  {
-    "title": "Mun To Pain",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2022",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/mun-to-pain/"
-  },
-  {
-    "title": "Tora Mora Prema Kahani",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2022",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/tora-mora-prema-kahani/"
-  },
-  {
-    "title": "A Rupabati",
-    "artist": "Various Artists",
-    "movie": "Love in London",
-    "year": "2023",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/a-rupabati/"
-  },
-  {
-    "title": "Dhulia Janda",
-    "artist": "Various Artists",
-    "movie": "Malyagiri",
-    "year": "2023",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/dhulia-janda/"
-  },
-  {
-    "title": "JhalaMala",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2023",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/jhalamala/"
-  },
-  {
-    "title": "Rasia",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2023",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/rasia/"
-  },
-  {
-    "title": "Chameli Hai Hai 2.0",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2024",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/chameli-hai-hai-2-0/"
-  },
-  {
-    "title": "Chiring Chiring",
-    "artist": "Various Artists",
-    "movie": "Karma",
-    "year": "2024",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/chiring-chiring/"
-  },
-  {
-    "title": "Guri Aa Re",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2024",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/guri-aa-re/"
-  },
-  {
-    "title": "Kana Hela Re",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2024",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/kana-hela-re/"
-  },
-  {
-    "title": "Krushnachuda Rangara Nali Odhani",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2024",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/krushnachuda-rangara-nali-odhani/"
-  },
-  {
-    "title": "Lal Taha Taha",
-    "artist": "Various Artists",
-    "movie": "Pabar",
-    "year": "2024",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/lal-taha-taha/"
-  },
-  {
-    "title": "Mahua Pani Saturi Tanka Aatheni",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2024",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/mahua-pani-saturi-tanka-aatheni/"
-  },
-  {
-    "title": "Mana Sikuli",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2024",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/mana-sikuli/"
-  },
-  {
-    "title": "Abhimana",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/abhimana/"
-  },
-  {
-    "title": "Bhijei Dei Jaa 2.0",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/bhijei-dei-jaa-2-0/"
-  },
-  {
-    "title": "Chhi Chhi Chhi Re Nani",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/chhi-chhi-chhi-re-nani/"
-  },
-  {
-    "title": "Dekha Hela To Sathire Gaon Melare",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/dekha-hela-to-sathire-gaon-melare/"
-  },
-  {
-    "title": "Dungu Thili",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/dungu-thili/"
-  },
-  {
-    "title": "Kaha Re Kaha Re",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/kaha-re-kaha-re/"
-  },
-  {
-    "title": "Kanji Torani",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/kanji-torani/"
-  },
-  {
-    "title": "Laguchi Bodhe Hei Gala",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/laguchi-bodhe-hei-gala/"
-  },
-  {
-    "title": "Oda Lage",
-    "artist": "Humane Sagar / regional artists",
-    "movie": "Bou Buttu Bhuta",
-    "year": "2025",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/oda-lage/"
-  },
-  {
-    "title": "Othare To Naa",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/othare-to-naa/"
-  },
-  {
-    "title": "Raja Pabana",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/raja-pabana/"
-  },
-  {
-    "title": "Rasagola",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/rasagola/"
-  },
-  {
-    "title": "Rasia Maguchi Gela",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Odia",
-    "url": "https://bachelorbaithak.netlify.app/songs/rasia-maguchi-gela/"
-  },
-  {
     "title": "Darshana",
     "artist": "Hesham Abdul Wahab, Darshana Rajendran",
     "movie": "Hridayam",
     "year": "2021",
     "language": "Malayalam",
     "url": "https://bachelorbaithak.netlify.app/songs/darshana/"
-  },
-  {
-    "title": "Onakka Munthiri",
-    "artist": "Divya S. Menon, Vineeth Sreenivasan",
-    "movie": "Hridayam",
-    "year": "2021",
-    "language": "Malayalam",
-    "url": "https://bachelorbaithak.netlify.app/songs/onakka-munthiri/"
-  },
-  {
-    "title": "Puthiyoru Lokam",
-    "artist": "Hesham Abdul Wahab, Vimal Roy, Bhadra Rajin",
-    "movie": "Hridayam",
-    "year": "2021",
-    "language": "Malayalam",
-    "url": "https://bachelorbaithak.netlify.app/songs/puthiyoru-lokam/"
-  },
-  {
-    "title": "Parayuvaan",
-    "artist": "Sithara Krishnakumar, Sooraj Santhosh",
-    "movie": "Ishq",
-    "year": "2022",
-    "language": "Malayalam",
-    "url": "https://bachelorbaithak.netlify.app/songs/parayuvaan/"
-  },
-  {
-    "title": "Kalapakkaara",
-    "artist": "Shahabaz Aman, Mithun Jayaraj, Abhishek KS, others",
-    "movie": "King of Kotha",
-    "year": "2023",
-    "language": "Malayalam",
-    "url": "https://bachelorbaithak.netlify.app/songs/kalapakkaara/"
-  },
-  {
-    "title": "Galatta",
-    "artist": "Pauly Valsan, Sushin Shyam",
-    "movie": "Aavesham",
-    "year": "2024",
-    "language": "Malayalam",
-    "url": "https://bachelorbaithak.netlify.app/songs/galatta/"
-  },
-  {
-    "title": "Kuthanthram",
-    "artist": "Sushin Shyam / Dabzee",
-    "movie": "Aavesham",
-    "year": "2024",
-    "language": "Malayalam",
-    "url": "https://bachelorbaithak.netlify.app/songs/kuthanthram/"
   },
   {
     "title": "Ra Ra Rakkamma",
@@ -1096,60 +920,12 @@
     "url": "https://bachelorbaithak.netlify.app/songs/ra-ra-rakkamma/"
   },
   {
-    "title": "Singara Siriye",
-    "artist": "Vijay Prakash, Ananya Bhat, Nagraj Panar Valtur",
-    "movie": "Kantara",
-    "year": "2022",
-    "language": "Kannada",
-    "url": "https://bachelorbaithak.netlify.app/songs/singara-siriye/"
-  },
-  {
     "title": "Varaha Roopam",
     "artist": "Sai Vignesh",
     "movie": "Kantara",
     "year": "2022",
     "language": "Kannada",
     "url": "https://bachelorbaithak.netlify.app/songs/varaha-roopam/"
-  },
-  {
-    "title": "Sapta Sagaradaache Ello",
-    "artist": "Various",
-    "movie": "Sapta Sagaradaache Ello",
-    "year": "2023",
-    "language": "Kannada",
-    "url": "https://bachelorbaithak.netlify.app/songs/sapta-sagaradaache-ello/"
-  },
-  {
-    "title": "Dwapara",
-    "artist": "Jaskaran Singh",
-    "movie": "Krishnam Pranaya Sakhi",
-    "year": "2024",
-    "language": "Kannada",
-    "url": "https://bachelorbaithak.netlify.app/songs/dwapara/"
-  },
-  {
-    "title": "Sojugada Sooju Mallige",
-    "artist": "Various",
-    "movie": "Kannada folk",
-    "year": "2024",
-    "language": "Kannada",
-    "url": "https://bachelorbaithak.netlify.app/songs/sojugada-sooju-mallige/"
-  },
-  {
-    "title": "Dil Dooba (Dil Le Le Dil De De)",
-    "artist": "Sonu Nigam, Alka Yagnik",
-    "movie": "Khakee",
-    "year": "2004",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/dil-dooba-dil-le-le-dil-de-de/"
-  },
-  {
-    "title": "Dil Dooba",
-    "artist": "Sonu Nigam, Shreya Ghoshal",
-    "movie": "Khakee",
-    "year": "2004",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/dil-dooba/"
   },
   {
     "title": "Beedi Jalaile",
@@ -1176,12 +952,428 @@
     "url": "https://bachelorbaithak.netlify.app/songs/liggi/"
   },
   {
-    "title": "Sage",
-    "artist": "Ritviz",
+    "title": "Baarish Ki Jaaye",
+    "artist": "B Praak",
+    "movie": "Single",
+    "year": "2021",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/baarish-ki-jaaye/"
+  },
+  {
+    "title": "Jugnu",
+    "artist": "Badshah",
+    "movie": "Single",
+    "year": "2021",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/jugnu/"
+  },
+  {
+    "title": "Param Sundari",
+    "artist": "Shreya Ghoshal",
+    "movie": "Mimi",
+    "year": "2021",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/param-sundari/"
+  },
+  {
+    "title": "Buzz",
+    "artist": "Aastha Gill, Badshah",
+    "movie": "Single",
+    "year": "2018",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/buzz/"
+  },
+  {
+    "title": "Deva Deva",
+    "artist": "Arijit Singh, Jonita Gandhi",
+    "movie": "Brahmāstra",
+    "year": "2022",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/deva-deva/"
+  },
+  {
+    "title": "O Bedardeya",
+    "artist": "Arijit Singh",
+    "movie": "Tu Jhoothi Main Makkaar",
+    "year": "2023",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/o-bedardeya/"
+  },
+  {
+    "title": "Naina",
+    "artist": "Diljit Dosanjh, Badshah",
+    "movie": "Crew",
+    "year": "2024",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/naina/"
+  },
+  {
+    "title": "Yimmy Yimmy",
+    "artist": "Shreya Ghoshal, Tayc, Rajat Nagpal",
     "movie": "Single",
     "year": "2024",
     "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/sage/"
+    "url": "https://bachelorbaithak.netlify.app/songs/yimmy-yimmy/"
+  },
+  {
+    "title": "Afsos",
+    "artist": "Anuv Jain",
+    "movie": "Single",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/afsos/"
+  },
+  {
+    "title": "Uyi Amma",
+    "artist": "Madhubanti Bagchi, Sachin-Jigar",
+    "movie": "Tera Kya Hoga Lovely",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/uyi-amma/"
+  },
+  {
+    "title": "Bheegi Saree",
+    "artist": "Adnan Sami, Shreya Ghoshal",
+    "movie": "Param Sundari",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/bheegi-saree/"
+  },
+  {
+    "title": "Kaun Hain Voh",
+    "artist": "Kailash Kher, Mounima",
+    "movie": "Baahubali: The Beginning",
+    "year": "2015",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/kaun-hain-voh/"
+  },
+  {
+    "title": "Dil Diyan Gallan",
+    "artist": "Atif Aslam, Vishal-Shekhar",
+    "movie": "Tiger Zinda Hai",
+    "year": "2017",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/dil-diyan-gallan/"
+  },
+  {
+    "title": "Jiyo Re Baahubali",
+    "artist": "Daler Mehndi, Sanjeev Chimmalgi, Ramya Behara",
+    "movie": "Baahubali 2: The Conclusion",
+    "year": "2017",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/jiyo-re-baahubali/"
+  },
+  {
+    "title": "Powerhouse",
+    "artist": "Anirudh Ravichander, Arivu",
+    "movie": "Coolie",
+    "year": "2025",
+    "language": "Tamil",
+    "url": "https://bachelorbaithak.netlify.app/songs/powerhouse/"
+  },
+  {
+    "title": "Chikitu",
+    "artist": "T. Rajendar, Arivu, Anirudh Ravichander",
+    "movie": "Coolie",
+    "year": "2025",
+    "language": "Tamil",
+    "url": "https://bachelorbaithak.netlify.app/songs/chikitu/"
+  },
+  {
+    "title": "Tum Se",
+    "artist": "Raghav Chaitanya, Varun Jain, Sachin-Jigar",
+    "movie": "Teri Baaton Mein Aisa Uljha Jiya",
+    "year": "2024",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/tum-se/"
+  },
+  {
+    "title": "Vikram Title Track",
+    "artist": "Anirudh Ravichander",
+    "movie": "Vikram",
+    "year": "2022",
+    "language": "Tamil",
+    "url": "https://bachelorbaithak.netlify.app/songs/vikram-title-track/"
+  },
+  {
+    "title": "Ordinary Person",
+    "artist": "Anirudh Ravichander, Nikhita Gandhi",
+    "movie": "Leo",
+    "year": "2023",
+    "language": "Tamil",
+    "url": "https://bachelorbaithak.netlify.app/songs/ordinary-person/"
+  },
+  {
+    "title": "Manwa Laage",
+    "artist": "Arijit Singh, Shreya Ghoshal",
+    "movie": "Happy New Year",
+    "year": "2014",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/manwa-laage/"
+  },
+  {
+    "title": "Aaya Re Toofan",
+    "artist": "A.R. Rahman, Vaishali Samant",
+    "movie": "Chhaava",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/aaya-re-toofan/"
+  },
+  {
+    "title": "Jaane Tu",
+    "artist": "Arijit Singh, A.R. Rahman",
+    "movie": "Chhaava",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/jaane-tu/"
+  },
+  {
+    "title": "Tum Ho Toh",
+    "artist": "Vishal Mishra, Hansika Pareek",
+    "movie": "Saiyaara",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/tum-ho-toh/"
+  },
+  {
+    "title": "Bulleya",
+    "artist": "Papon, Vishal-Shekhar",
+    "movie": "Sultan",
+    "year": "2016",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/bulleya/"
+  },
+  {
+    "title": "Nadaaniyan",
+    "artist": "Akshath",
+    "movie": "Single",
+    "year": "2024",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/nadaaniyan/"
+  },
+  {
+    "title": "Ambarsariya",
+    "artist": "Sona Mohapatra",
+    "movie": "Fukrey",
+    "year": "2013",
+    "language": "Punjabi",
+    "url": "https://bachelorbaithak.netlify.app/songs/ambarsariya/"
+  },
+  {
+    "title": "Sher Aaya Sher",
+    "artist": "DIVINE",
+    "movie": "Gully Boy",
+    "year": "2019",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/sher-aaya-sher/"
+  },
+  {
+    "title": "Humnava Mere",
+    "artist": "Jubin Nautiyal",
+    "movie": "Single",
+    "year": "2018",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/humnava-mere/"
+  },
+  {
+    "title": "Thodi Der",
+    "artist": "Farhan Saeed, Shreya Ghoshal",
+    "movie": "Half Girlfriend",
+    "year": "2017",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/thodi-der/"
+  },
+  {
+    "title": "Makhna",
+    "artist": "Tanishk Bagchi, Yasser Desai, Asees Kaur",
+    "movie": "Drive",
+    "year": "2019",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/makhna/"
+  },
+  {
+    "title": "Nazar Na Lag Jaaye",
+    "artist": "Ash King, Sachin-Jigar",
+    "movie": "Stree",
+    "year": "2018",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/nazar-na-lag-jaaye/"
+  },
+  {
+    "title": "Channa Ve",
+    "artist": "Akhil Sachdeva, Mansheel Gujral",
+    "movie": "Bhoot Part One",
+    "year": "2020",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/channa-ve/"
+  },
+  {
+    "title": "Akh Lad Jaave",
+    "artist": "Badshah, Asees Kaur, Jubin Nautiyal",
+    "movie": "Loveyatri",
+    "year": "2018",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/akh-lad-jaave/"
+  },
+  {
+    "title": "Pavazha Malli",
+    "artist": "Sai Abhyankkar, Shruti Haasan",
+    "movie": "Think Indie Single",
+    "year": "2026",
+    "language": "Tamil",
+    "url": "https://bachelorbaithak.netlify.app/songs/pavazha-malli/"
+  },
+  {
+    "title": "Aankhein Khuli",
+    "artist": "Lata Mangeshkar, Udit Narayan",
+    "movie": "Mohabbatein",
+    "year": "2000",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/aankhein-khuli/"
+  },
+  {
+    "title": "Gali Gali",
+    "artist": "Neha Kakkar",
+    "movie": "K.G.F Chapter 1",
+    "year": "2018",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/gali-gali/"
+  },
+  {
+    "title": "Tere Liye",
+    "artist": "Atif Aslam, Shreya Ghoshal",
+    "movie": "Prince",
+    "year": "2010",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/tere-liye/"
+  },
+  {
+    "title": "Mareez-E-Ishq",
+    "artist": "Arijit Singh",
+    "movie": "Zid",
+    "year": "2014",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/mareez-e-ishq/"
+  },
+  {
+    "title": "Bullet Song",
+    "artist": "Silambarasan TR, Haripriya",
+    "movie": "The Warriorr",
+    "year": "2022",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/bullet-song/"
+  },
+  {
+    "title": "Na Roja Nuvve",
+    "artist": "Hesham Abdul Wahab",
+    "movie": "Kushi",
+    "year": "2023",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/na-roja-nuvve/"
+  },
+  {
+    "title": "Malang Sajna",
+    "artist": "Sachet Tandon, Parampara Tandon",
+    "movie": "Single",
+    "year": "2022",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/malang-sajna/"
+  },
+  {
+    "title": "Chellamma",
+    "artist": "Anirudh Ravichander, Jonita Gandhi",
+    "movie": "Doctor",
+    "year": "2021",
+    "language": "Tamil",
+    "url": "https://bachelorbaithak.netlify.app/songs/chellamma/"
+  },
+  {
+    "title": "Mallipoo",
+    "artist": "A. R. Rahman, Madhushree",
+    "movie": "Vendhu Thanindhathu Kaadu",
+    "year": "2022",
+    "language": "Tamil",
+    "url": "https://bachelorbaithak.netlify.app/songs/mallipoo/"
+  },
+  {
+    "title": "Achacho",
+    "artist": "Various",
+    "movie": "Aranmanai 4",
+    "year": "2024",
+    "language": "Tamil",
+    "url": "https://bachelorbaithak.netlify.app/songs/achacho/"
+  },
+  {
+    "title": "A Rupabati",
+    "artist": "Various Artists",
+    "movie": "Love in London",
+    "year": "2023",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/a-rupabati/"
+  },
+  {
+    "title": "Chameli Hai Hai 2.0",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2024",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/chameli-hai-hai-2-0/"
+  },
+  {
+    "title": "Chiring Chiring",
+    "artist": "Various Artists",
+    "movie": "Karma",
+    "year": "2024",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/chiring-chiring/"
+  },
+  {
+    "title": "Chhi Chhi Chhi Re Nani",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2025",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/chhi-chhi-chhi-re-nani/"
+  },
+  {
+    "title": "Oda Lage",
+    "artist": "Humane Sagar / regional artists",
+    "movie": "Bou Buttu Bhuta",
+    "year": "2025",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/oda-lage/"
+  },
+  {
+    "title": "Galatta",
+    "artist": "Pauly Valsan, Sushin Shyam",
+    "movie": "Aavesham",
+    "year": "2024",
+    "language": "Malayalam",
+    "url": "https://bachelorbaithak.netlify.app/songs/galatta/"
+  },
+  {
+    "title": "Singara Siriye",
+    "artist": "Vijay Prakash, Ananya Bhat, Nagraj Panar Valtur",
+    "movie": "Kantara",
+    "year": "2022",
+    "language": "Kannada",
+    "url": "https://bachelorbaithak.netlify.app/songs/singara-siriye/"
+  },
+  {
+    "title": "Dwapara",
+    "artist": "Jaskaran Singh",
+    "movie": "Krishnam Pranaya Sakhi",
+    "year": "2024",
+    "language": "Kannada",
+    "url": "https://bachelorbaithak.netlify.app/songs/dwapara/"
+  },
+  {
+    "title": "Dil Dooba",
+    "artist": "Sonu Nigam, Shreya Ghoshal",
+    "movie": "Khakee",
+    "year": "2004",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/dil-dooba/"
   },
   {
     "title": "Aabaad Barbaad",
@@ -1190,14 +1382,6 @@
     "year": "2021",
     "language": "Hindi",
     "url": "https://bachelorbaithak.netlify.app/songs/aabaad-barbaad/"
-  },
-  {
-    "title": "Baarish Ki Jaaye",
-    "artist": "B Praak",
-    "movie": "Single",
-    "year": "2021",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/baarish-ki-jaaye/"
   },
   {
     "title": "Chaka Chak",
@@ -1224,22 +1408,6 @@
     "url": "https://bachelorbaithak.netlify.app/songs/is-qadar/"
   },
   {
-    "title": "Jee Ni Karda",
-    "artist": "Romy, Tanishk Bagchi, Zahrah S Khan, Rashmeet Kaur",
-    "movie": "Shiddat",
-    "year": "2021",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/jee-ni-karda/"
-  },
-  {
-    "title": "Jugnu",
-    "artist": "Badshah",
-    "movie": "Single",
-    "year": "2021",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/jugnu/"
-  },
-  {
     "title": "Maanike Mage Hithe",
     "artist": "Yohani, Satheeshan",
     "movie": "Single",
@@ -1256,14 +1424,6 @@
     "url": "https://bachelorbaithak.netlify.app/songs/meri-jaan/"
   },
   {
-    "title": "Mujhe Pyaar Pyaar Hai",
-    "artist": "Jubin Nautiyal, Guru Randhawa, Payal Dev",
-    "movie": "Bhoot Police",
-    "year": "2021",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/mujhe-pyaar-pyaar-hai/"
-  },
-  {
     "title": "Paani Paani",
     "artist": "Badshah, Aastha Gill",
     "movie": "Single",
@@ -1272,76 +1432,12 @@
     "url": "https://bachelorbaithak.netlify.app/songs/paani-paani/"
   },
   {
-    "title": "Param Sundari",
-    "artist": "Shreya Ghoshal",
-    "movie": "Mimi",
-    "year": "2021",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/param-sundari/"
-  },
-  {
-    "title": "Raataan Lambiyan",
-    "artist": "Jubin Nautiyal, Asees Kaur",
-    "movie": "Shershaah",
-    "year": "2021",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/raataan-lambiyan/"
-  },
-  {
-    "title": "Ranjha",
-    "artist": "B Praak, Jasleen Royal",
-    "movie": "Shershaah",
-    "year": "2021",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/ranjha/"
-  },
-  {
-    "title": "Shor Machega",
-    "artist": "Tanishk Bagchi, Hommie Dilliwala",
-    "movie": "Mumbai Saga",
-    "year": "2021",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/shor-machega/"
-  },
-  {
-    "title": "Dance Ka Bhoot",
-    "artist": "Arijit Singh",
-    "movie": "Brahmāstra",
-    "year": "2022",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/dance-ka-bhoot/"
-  },
-  {
-    "title": "Deva Deva",
-    "artist": "Arijit Singh, Jonita Gandhi",
-    "movie": "Brahmāstra",
-    "year": "2022",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/deva-deva/"
-  },
-  {
-    "title": "Dholida",
-    "artist": "Janhvi Shrimankar, Shail Hada, Dipti Rege, Rucha Soman",
-    "movie": "Gangubai Kathiawadi",
-    "year": "2022",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/dholida/"
-  },
-  {
     "title": "Jehda Nasha",
     "artist": "Amar Jalal, IP Singh, Yohani, Harjot Kaur",
     "movie": "An Action Hero",
     "year": "2022",
     "language": "Hindi",
     "url": "https://bachelorbaithak.netlify.app/songs/jehda-nasha/"
-  },
-  {
-    "title": "Kesariya",
-    "artist": "Arijit Singh",
-    "movie": "Brahmāstra",
-    "year": "2022",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/kesariya/"
   },
   {
     "title": "Nacho Nacho",
@@ -1360,84 +1456,12 @@
     "url": "https://bachelorbaithak.netlify.app/songs/rasiya/"
   },
   {
-    "title": "The Punjaabban Song",
-    "artist": "Tanishk Bagchi, Gippy Grewal, Zahrah S Khan, Romy",
-    "movie": "JugJugg Jeeyo",
-    "year": "2022",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/the-punjaabban-song/"
-  },
-  {
     "title": "Thumkeshwari",
     "artist": "Sachin-Jigar, Rashmeet Kaur, Ash King, Divya Kumar",
     "movie": "Bhediya",
     "year": "2022",
     "language": "Hindi",
     "url": "https://bachelorbaithak.netlify.app/songs/thumkeshwari/"
-  },
-  {
-    "title": "Arjan Vailly",
-    "artist": "Bhupinder Babbal",
-    "movie": "Animal",
-    "year": "2023",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/arjan-vailly/"
-  },
-  {
-    "title": "Besharam Rang",
-    "artist": "Shilpa Rao, Caralisa Monteiro, Vishal-Sheykhar",
-    "movie": "Pathaan",
-    "year": "2023",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/besharam-rang/"
-  },
-  {
-    "title": "Husn",
-    "artist": "Anuv Jain",
-    "movie": "Single",
-    "year": "2023",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/husn/"
-  },
-  {
-    "title": "Jhoome Jo Pathaan",
-    "artist": "Arijit Singh, Sukriti Kakar, Vishal Dadlani, Shekhar Ravjiani",
-    "movie": "Pathaan",
-    "year": "2023",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/jhoome-jo-pathaan/"
-  },
-  {
-    "title": "Not Ramaiya Vastavaiya",
-    "artist": "Anirudh Ravichander, Vishal Dadlani, Shilpa Rao",
-    "movie": "Jawan",
-    "year": "2023",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/not-ramaiya-vastavaiya/"
-  },
-  {
-    "title": "O Bedardeya",
-    "artist": "Arijit Singh",
-    "movie": "Tu Jhoothi Main Makkaar",
-    "year": "2023",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/o-bedardeya/"
-  },
-  {
-    "title": "Pehle Bhi Main",
-    "artist": "Vishal Mishra",
-    "movie": "Animal",
-    "year": "2023",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/pehle-bhi-main/"
-  },
-  {
-    "title": "Satranga",
-    "artist": "Arijit Singh",
-    "movie": "Animal",
-    "year": "2023",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/satranga/"
   },
   {
     "title": "What Jhumka?",
@@ -1448,6 +1472,14 @@
     "url": "https://bachelorbaithak.netlify.app/songs/what-jhumka/"
   },
   {
+    "title": "Taras",
+    "artist": "Jasmine Sandlas, Sachin-Jigar",
+    "movie": "Munjya",
+    "year": "2024",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/taras/"
+  },
+  {
     "title": "Zinda Banda",
     "artist": "Anirudh Ravichander",
     "movie": "Jawan",
@@ -1456,20 +1488,12 @@
     "url": "https://bachelorbaithak.netlify.app/songs/zinda-banda/"
   },
   {
-    "title": "Aayi Nai",
-    "artist": "Pawan Singh, Simran Choudhary, Divya Kumar",
-    "movie": "Stree 2",
+    "title": "Mere Mehboob",
+    "artist": "Shilpa Rao, Sachet Tandon, Sachin-Jigar",
+    "movie": "Vicky Vidya Ka Woh Wala Video",
     "year": "2024",
     "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/aayi-nai/"
-  },
-  {
-    "title": "Ishq Jaisa Kuch",
-    "artist": "Vishal-Sheykhar, Raghav, Anirudh Ravichander",
-    "movie": "Fighter",
-    "year": "2024",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/ishq-jaisa-kuch/"
+    "url": "https://bachelorbaithak.netlify.app/songs/mere-mehboob/"
   },
   {
     "title": "Laal Peeli Akhiyaan",
@@ -1480,14 +1504,6 @@
     "url": "https://bachelorbaithak.netlify.app/songs/laal-peeli-akhiyaan/"
   },
   {
-    "title": "Naina",
-    "artist": "Diljit Dosanjh, Badshah",
-    "movie": "Crew",
-    "year": "2024",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/naina/"
-  },
-  {
     "title": "Soni Soni",
     "artist": "Darshan Raval, Jonita Gandhi, Rochak Kohli",
     "movie": "Ishq Vishk Rebound",
@@ -1496,92 +1512,12 @@
     "url": "https://bachelorbaithak.netlify.app/songs/soni-soni/"
   },
   {
-    "title": "Tauba Tauba",
-    "artist": "Karan Aujla",
-    "movie": "Bad Newz",
-    "year": "2024",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/tauba-tauba/"
-  },
-  {
-    "title": "Ve Haaniyaan",
-    "artist": "Avvy Sra, Danny, Sagar",
+    "title": "Barsaat",
+    "artist": "Banjaare",
     "movie": "Single",
-    "year": "2024",
+    "year": "2026",
     "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/ve-haaniyaan/"
-  },
-  {
-    "title": "Yimmy Yimmy",
-    "artist": "Shreya Ghoshal, Tayc, Rajat Nagpal",
-    "movie": "Single",
-    "year": "2024",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/yimmy-yimmy/"
-  },
-  {
-    "title": "Afsos",
-    "artist": "Anuv Jain",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/afsos/"
-  },
-  {
-    "title": "Barbaad",
-    "artist": "The Rish",
-    "movie": "Saiyaara",
-    "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/barbaad/"
-  },
-  {
-    "title": "Dhun",
-    "artist": "Arijit Singh",
-    "movie": "Saiyaara",
-    "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/dhun/"
-  },
-  {
-    "title": "Finding Her",
-    "artist": "Kushagra, Bharath, Kavita Seth",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/finding-her/"
-  },
-  {
-    "title": "Ishq Hai",
-    "artist": "Anurag Saikia, Romy, Varun Jain, Raj Shekhar",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/ishq-hai/"
-  },
-  {
-    "title": "Raanjhan",
-    "artist": "Sachet-Parampara / Arijit Singh",
-    "movie": "Do Patti",
-    "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/raanjhan/"
-  },
-  {
-    "title": "Saiyaara",
-    "artist": "Faheem Abdullah, Arslan Nizami",
-    "movie": "Saiyaara",
-    "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/saiyaara/"
-  },
-  {
-    "title": "Uyi Amma",
-    "artist": "Madhubanti Bagchi, Sachin-Jigar",
-    "movie": "Tera Kya Hoga Lovely",
-    "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/uyi-amma/"
+    "url": "https://bachelorbaithak.netlify.app/songs/barsaat/"
   },
   {
     "title": "Water",
@@ -1592,44 +1528,108 @@
     "url": "https://bachelorbaithak.netlify.app/songs/water/"
   },
   {
-    "title": "Arz Kiya Hai",
-    "artist": "Anuv Jain",
-    "movie": "Single",
-    "year": "2026",
+    "title": "Jay Jaykara",
+    "artist": "Kailash Kher",
+    "movie": "Baahubali 2: The Conclusion",
+    "year": "2017",
     "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/arz-kiya-hai/"
+    "url": "https://bachelorbaithak.netlify.app/songs/jay-jaykara/"
   },
   {
-    "title": "Bairan Banjaare",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2026",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/bairan-banjaare/"
+    "title": "Paththala Paththala",
+    "artist": "Kamal Haasan, Anirudh Ravichander",
+    "movie": "Vikram",
+    "year": "2022",
+    "language": "Tamil",
+    "url": "https://bachelorbaithak.netlify.app/songs/paththala-paththala/"
   },
   {
-    "title": "Jaiye Sajana",
-    "artist": "Various Artists",
-    "movie": "Single",
+    "title": "Aaya Sher",
+    "artist": "Anirudh Ravichander",
+    "movie": "The Paradise",
     "year": "2026",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/jaiye-sajana/"
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/aaya-sher/"
   },
   {
-    "title": "Raga of Revenge",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2026",
+    "title": "Dilbar",
+    "artist": "Neha Kakkar, Dhvani Bhanushali, Ikka",
+    "movie": "Satyameva Jayate",
+    "year": "2018",
     "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/raga-of-revenge/"
+    "url": "https://bachelorbaithak.netlify.app/songs/dilbar/"
   },
   {
-    "title": "Bheegi Saree",
-    "artist": "Adnan Sami, Shreya Ghoshal",
-    "movie": "Param Sundari",
+    "title": "Fire Storm",
+    "artist": "STR (Simbu), Thaman S, Raja Kumari, Deepak Blue",
+    "movie": "They Call Him OG",
     "year": "2025",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/fire-storm/"
+  },
+  {
+    "title": "Tainu Khabar Nahi",
+    "artist": "Arijit Singh, Sachin-Jigar",
+    "movie": "Munjya",
+    "year": "2024",
     "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/bheegi-saree/"
+    "url": "https://bachelorbaithak.netlify.app/songs/tainu-khabar-nahi/"
+  },
+  {
+    "title": "Ishqa Ve",
+    "artist": "Zeeshan Ali",
+    "movie": "Single",
+    "year": "2025",
+    "language": "Punjabi",
+    "url": "https://bachelorbaithak.netlify.app/songs/ishqa-ve/"
+  },
+  {
+    "title": "Saree Ke Fall Sa",
+    "artist": "Antara Mitra, Nakash Aziz, Pritam",
+    "movie": "R... Rajkumar",
+    "year": "2013",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/saree-ke-fall-sa/"
+  },
+  {
+    "title": "Sweetheart",
+    "artist": "Dev Negi, Amit Trivedi",
+    "movie": "Kedarnath",
+    "year": "2018",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/sweetheart/"
+  },
+  {
+    "title": "Teri Meri Kahaani",
+    "artist": "Arijit Singh, Palak Muchhal",
+    "movie": "Gabbar Is Back",
+    "year": "2015",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/teri-meri-kahaani/"
+  },
+  {
+    "title": "Gundellonaa",
+    "artist": "Anirudh Ravichander",
+    "movie": "Ori Devuda",
+    "year": "2023",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/gundellonaa/"
+  },
+  {
+    "title": "Guri Aa Re",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2024",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/guri-aa-re/"
+  },
+  {
+    "title": "Sage",
+    "artist": "Ritviz",
+    "movie": "Single",
+    "year": "2024",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/sage/"
   },
   {
     "title": "Sukhkarta Dukhharta",
@@ -2184,6 +2184,70 @@
     "url": "https://bachelorbaithak.netlify.app/songs/ganesh-anthem-273/"
   },
   {
+    "title": "Othaiyadi Pathayila",
+    "artist": "Anirudh Ravichander",
+    "movie": "Kanaa",
+    "year": "2018",
+    "language": "Tamil",
+    "url": "https://bachelorbaithak.netlify.app/songs/othaiyadi-pathayila/"
+  },
+  {
+    "title": "Kushi Title Song",
+    "artist": "Hesham Abdul Wahab",
+    "movie": "Kushi",
+    "year": "2023",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/kushi-title-song/"
+  },
+  {
+    "title": "Kana Hela Re",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2024",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/kana-hela-re/"
+  },
+  {
+    "title": "Krushnachuda Rangara Nali Odhani",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2024",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/krushnachuda-rangara-nali-odhani/"
+  },
+  {
+    "title": "Hungry Cheetah",
+    "artist": "Thaman S",
+    "movie": "They Call Him OG",
+    "year": "2025",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/hungry-cheetah/"
+  },
+  {
+    "title": "Pulsar Bike",
+    "artist": "Various",
+    "movie": "Viral / regional circulation",
+    "year": "2023",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/pulsar-bike/"
+  },
+  {
+    "title": "Lal Taha Taha",
+    "artist": "Various Artists",
+    "movie": "Pabar",
+    "year": "2024",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/lal-taha-taha/"
+  },
+  {
+    "title": "Dabidi Dibidi",
+    "artist": "Thaman S, Vagdevi",
+    "movie": "Daaku Maharaaj",
+    "year": "2025",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/dabidi-dibidi/"
+  },
+  {
     "title": "Dilruba Dilnasheen",
     "artist": "Rito Riba",
     "movie": "Single (Play DMF)",
@@ -2192,44 +2256,388 @@
     "url": "https://bachelorbaithak.netlify.app/songs/dilruba-dilnasheen/"
   },
   {
-    "title": "Vailiyaan de Sardaar",
-    "artist": "Shashwat Sachdev, Jasmine Sandlas, Token, Ellisar",
-    "movie": "Avengers: Doomsday (India Promo Anthem)",
+    "title": "Ayudha Pooja",
+    "artist": "Anirudh Ravichander",
+    "movie": "Devara: Part 1",
+    "year": "2024",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/ayudha-pooja/"
+  },
+  {
+    "title": "Mahua Pani Saturi Tanka Aatheni",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2024",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/mahua-pani-saturi-tanka-aatheni/"
+  },
+  {
+    "title": "The Rage of Daaku",
+    "artist": "Thaman S",
+    "movie": "Daaku Maharaaj",
+    "year": "2025",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/the-rage-of-daaku/"
+  },
+  {
+    "title": "Mana Sikuli",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2024",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/mana-sikuli/"
+  },
+  {
+    "title": "Raa Macha Macha",
+    "artist": "Nakash Aziz, Thaman S",
+    "movie": "Game Changer",
+    "year": "2025",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/raa-macha-macha/"
+  },
+  {
+    "title": "Daavudi",
+    "artist": "Nakash Aziz, Akasa, Anirudh Ravichander",
+    "movie": "Devara: Part 1",
+    "year": "2024",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/daavudi/"
+  },
+  {
+    "title": "Halka Halka",
+    "artist": "Sunidhi Chauhan, Divya Kumar, Amit Trivedi",
+    "movie": "Fanney Khan",
+    "year": "2018",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/halka-halka/"
+  },
+  {
+    "title": "Abhimana",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2025",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/abhimana/"
+  },
+  {
+    "title": "Jee Ni Karda",
+    "artist": "Romy, Tanishk Bagchi, Zahrah S Khan, Rashmeet Kaur",
+    "movie": "Shiddat",
+    "year": "2021",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/jee-ni-karda/"
+  },
+  {
+    "title": "Jaragandi",
+    "artist": "Daler Mehndi, Sunidhi Chauhan, Thaman S",
+    "movie": "Game Changer",
+    "year": "2025",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/jaragandi/"
+  },
+  {
+    "title": "Tu Dhire Dhire Chal Re Samaya",
+    "artist": "Babushaan Mohanty",
+    "movie": "Single",
+    "year": "2022",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/tu-dhire-dhire-chal-re-samaya/"
+  },
+  {
+    "title": "Bhijei Dei Jaa 2.0",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2025",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/bhijei-dei-jaa-2-0/"
+  },
+  {
+    "title": "Blockbuster Pongal",
+    "artist": "Venkatesh, Bheems Ceciroleo, Rohini Soratt",
+    "movie": "Sankranthiki Vasthunam",
+    "year": "2025",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/blockbuster-pongal/"
+  },
+  {
+    "title": "Brown Rang",
+    "artist": "Yo Yo Honey Singh",
+    "movie": "International Villager",
+    "year": "2011",
+    "language": "Punjabi",
+    "url": "https://bachelorbaithak.netlify.app/songs/brown-rang/"
+  },
+  {
+    "title": "Bangles",
+    "artist": "Sanju Rathod, G-Spark",
+    "movie": "Single",
     "year": "2026",
-    "language": "Punjabi",
-    "url": "https://bachelorbaithak.netlify.app/songs/vailiyaan-de-sardaar/"
+    "language": "Marathi",
+    "url": "https://bachelorbaithak.netlify.app/songs/bangles/"
   },
   {
-    "title": "Ishq Jalakar - Karvaan",
-    "artist": "Shashwat Sachdev, Shahzad Ali, Subhadeep Das Chowdhury, Armaan Khan",
-    "movie": "Dhurandhar",
+    "title": "Dekha Hela To Sathire Gaon Melare",
+    "artist": "Various Artists",
+    "movie": "Single",
     "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/ishq-jalakar-karvaan/"
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/dekha-hela-to-sathire-gaon-melare/"
   },
   {
-    "title": "Run Down The City - Monica",
-    "artist": "Reble, Shashwat Sachdev, Asha Bhosle",
-    "movie": "Dhurandhar",
+    "title": "Dungu Thili",
+    "artist": "Various Artists",
+    "movie": "Single",
     "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/run-down-the-city-monica/"
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/dungu-thili/"
   },
   {
-    "title": "Ez Ez",
-    "artist": "Diljit Dosanjh, Hanumankind, Shashwat Sachdev",
-    "movie": "Dhurandhar",
+    "title": "Mujhe Pyaar Pyaar Hai",
+    "artist": "Jubin Nautiyal, Guru Randhawa, Payal Dev",
+    "movie": "Bhoot Police",
+    "year": "2021",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/mujhe-pyaar-pyaar-hai/"
+  },
+  {
+    "title": "Ishq Wala Love",
+    "artist": "Neeti Mohan, Salim Merchant",
+    "movie": "Student of the Year",
+    "year": "2012",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/ishq-wala-love/"
+  },
+  {
+    "title": "Kaha Re Kaha Re",
+    "artist": "Various Artists",
+    "movie": "Single",
     "year": "2025",
-    "language": "Punjabi",
-    "url": "https://bachelorbaithak.netlify.app/songs/ez-ez/"
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/kaha-re-kaha-re/"
   },
   {
-    "title": "Kaun Hain Voh",
-    "artist": "Kailash Kher, Mounima",
-    "movie": "Baahubali: The Beginning",
-    "year": "2015",
+    "title": "Kanji Torani",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2025",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/kanji-torani/"
+  },
+  {
+    "title": "Aaj Din Chadheya",
+    "artist": "Rahat Fateh Ali Khan, Pritam",
+    "movie": "Love Aaj Kal",
+    "year": "2009",
     "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/kaun-hain-voh/"
+    "url": "https://bachelorbaithak.netlify.app/songs/aaj-din-chadheya/"
+  },
+  {
+    "title": "Kiliye Kiliye",
+    "artist": "Jakes Bejoy",
+    "movie": "Lokah Chapter 1: Chandra",
+    "year": "2025",
+    "language": "Malayalam",
+    "url": "https://bachelorbaithak.netlify.app/songs/kiliye-kiliye/"
+  },
+  {
+    "title": "Jugraafiya",
+    "artist": "Udit Narayan, Shreya Ghoshal",
+    "movie": "Super 30",
+    "year": "2019",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/jugraafiya/"
+  },
+  {
+    "title": "Laguchi Bodhe Hei Gala",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2025",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/laguchi-bodhe-hei-gala/"
+  },
+  {
+    "title": "Udi Udi",
+    "artist": "Aneesh Poojari, Sarkar Music",
+    "movie": "Single",
+    "year": "2026",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/udi-udi/"
+  },
+  {
+    "title": "Radhimaa",
+    "artist": "Sai Abhyankkar",
+    "movie": "Think Indie Single",
+    "year": "2026",
+    "language": "Tamil",
+    "url": "https://bachelorbaithak.netlify.app/songs/radhimaa/"
+  },
+  {
+    "title": "Naan Pizhai",
+    "artist": "Ravi G, Shashaa Tirupati",
+    "movie": "Kaathuvaakula Rendu Kaadhal",
+    "year": "2022",
+    "language": "Tamil",
+    "url": "https://bachelorbaithak.netlify.app/songs/naan-pizhai/"
+  },
+  {
+    "title": "Othare To Naa",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2025",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/othare-to-naa/"
+  },
+  {
+    "title": "Shor Machega",
+    "artist": "Tanishk Bagchi, Hommie Dilliwala",
+    "movie": "Mumbai Saga",
+    "year": "2021",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/shor-machega/"
+  },
+  {
+    "title": "Lut Gaye",
+    "artist": "Jubin Nautiyal, Tanishk Bagchi",
+    "movie": "Single",
+    "year": "2021",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/lut-gaye/"
+  },
+  {
+    "title": "Guzarish",
+    "artist": "Javed Ali, Sonu Nigam, A.R. Rahman",
+    "movie": "Ghajini",
+    "year": "2008",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/guzarish/"
+  },
+  {
+    "title": "Shubhaarambh",
+    "artist": "Shruti Pathak, Divya Kumar",
+    "movie": "Kai Po Che!",
+    "year": "2013",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/shubhaarambh/"
+  },
+  {
+    "title": "Raja Pabana",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2025",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/raja-pabana/"
+  },
+  {
+    "title": "Dance Ka Bhoot",
+    "artist": "Arijit Singh",
+    "movie": "Brahmāstra",
+    "year": "2022",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/dance-ka-bhoot/"
+  },
+  {
+    "title": "Bandhu 2.0",
+    "artist": "Pritam, Kavita Seth, Neeraj Shridhar",
+    "movie": "Cocktail 2",
+    "year": "2026",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/bandhu-2-0/"
+  },
+  {
+    "title": "Thee Thalapathy",
+    "artist": "Silambarasan TR",
+    "movie": "Varisu",
+    "year": "2022",
+    "language": "Tamil",
+    "url": "https://bachelorbaithak.netlify.app/songs/thee-thalapathy/"
+  },
+  {
+    "title": "Rasagola",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2025",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/rasagola/"
+  },
+  {
+    "title": "Jaiye Sajana",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2026",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/jaiye-sajana/"
+  },
+  {
+    "title": "Rasia Maguchi Gela",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2025",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/rasia-maguchi-gela/"
+  },
+  {
+    "title": "Dholida",
+    "artist": "Janhvi Shrimankar, Shail Hada, Dipti Rege, Rucha Soman",
+    "movie": "Gangubai Kathiawadi",
+    "year": "2022",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/dholida/"
+  },
+  {
+    "title": "Raga of Revenge",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2026",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/raga-of-revenge/"
+  },
+  {
+    "title": "Locha-E-Ulfat",
+    "artist": "Benny Dayal",
+    "movie": "2 States",
+    "year": "2014",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/locha-e-ulfat/"
+  },
+  {
+    "title": "Uska Hi Banana",
+    "artist": "Arijit Singh",
+    "movie": "1920 Evil Returns",
+    "year": "2012",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/uska-hi-banana/"
+  },
+  {
+    "title": "Onakka Munthiri",
+    "artist": "Divya S. Menon, Vineeth Sreenivasan",
+    "movie": "Hridayam",
+    "year": "2021",
+    "language": "Malayalam",
+    "url": "https://bachelorbaithak.netlify.app/songs/onakka-munthiri/"
+  },
+  {
+    "title": "Vaaroon Forever",
+    "artist": "Shreya Ghoshal, Romy, Anand Bhaskar",
+    "movie": "Mirzapur The Movie",
+    "year": "2026",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/vaaroon-forever/"
+  },
+  {
+    "title": "Sau Tarah Ke",
+    "artist": "Jonita Gandhi, Amit Mishra",
+    "movie": "Dishoom",
+    "year": "2016",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/sau-tarah-ke/"
+  },
+  {
+    "title": "Puthiyoru Lokam",
+    "artist": "Hesham Abdul Wahab, Vimal Roy, Bhadra Rajin",
+    "movie": "Hridayam",
+    "year": "2021",
+    "language": "Malayalam",
+    "url": "https://bachelorbaithak.netlify.app/songs/puthiyoru-lokam/"
   },
   {
     "title": "Mamta Se Bhari",
@@ -2240,12 +2648,52 @@
     "url": "https://bachelorbaithak.netlify.app/songs/mamta-se-bhari/"
   },
   {
+    "title": "Ji Ji Re Ji",
+    "artist": "Ajay-Atul, Shreya Ghoshal",
+    "movie": "Eetha",
+    "year": "2026",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/ji-ji-re-ji/"
+  },
+  {
+    "title": "Vailiyaan de Sardaar",
+    "artist": "Shashwat Sachdev, Jasmine Sandlas, Token, Ellisar",
+    "movie": "Avengers: Doomsday (India Promo Anthem)",
+    "year": "2026",
+    "language": "Punjabi",
+    "url": "https://bachelorbaithak.netlify.app/songs/vailiyaan-de-sardaar/"
+  },
+  {
+    "title": "Parayuvaan",
+    "artist": "Sithara Krishnakumar, Sooraj Santhosh",
+    "movie": "Ishq",
+    "year": "2022",
+    "language": "Malayalam",
+    "url": "https://bachelorbaithak.netlify.app/songs/parayuvaan/"
+  },
+  {
     "title": "Jal Rahin Hain",
     "artist": "Kailash Kher",
     "movie": "Baahubali: The Beginning",
     "year": "2015",
     "language": "Hindi",
     "url": "https://bachelorbaithak.netlify.app/songs/jal-rahin-hain/"
+  },
+  {
+    "title": "Kalapakkaara",
+    "artist": "Shahabaz Aman, Mithun Jayaraj, Abhishek KS, others",
+    "movie": "King of Kotha",
+    "year": "2023",
+    "language": "Malayalam",
+    "url": "https://bachelorbaithak.netlify.app/songs/kalapakkaara/"
+  },
+  {
+    "title": "The Punjaabban Song",
+    "artist": "Tanishk Bagchi, Gippy Grewal, Zahrah S Khan, Romy",
+    "movie": "JugJugg Jeeyo",
+    "year": "2022",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/the-punjaabban-song/"
   },
   {
     "title": "Panchhi Bole",
@@ -2256,6 +2704,14 @@
     "url": "https://bachelorbaithak.netlify.app/songs/panchhi-bole/"
   },
   {
+    "title": "Water Packet",
+    "artist": "Santhosh Narayanan, Gana Muthu",
+    "movie": "Raayan",
+    "year": "2024",
+    "language": "Tamil",
+    "url": "https://bachelorbaithak.netlify.app/songs/water-packet/"
+  },
+  {
     "title": "Khoya Hain",
     "artist": "Neeti Mohan, Kaala Bhairava",
     "movie": "Baahubali: The Beginning",
@@ -2264,20 +2720,68 @@
     "url": "https://bachelorbaithak.netlify.app/songs/khoya-hain/"
   },
   {
-    "title": "Jiyo Re Baahubali",
-    "artist": "Daler Mehndi, Sanjeev Chimmalgi, Ramya Behara",
-    "movie": "Baahubali 2: The Conclusion",
-    "year": "2017",
+    "title": "Main Dil Tera Banke",
+    "artist": "Altamash Faridi",
+    "movie": "Ek Paheli Leela",
+    "year": "2015",
     "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/jiyo-re-baahubali/"
+    "url": "https://bachelorbaithak.netlify.app/songs/main-dil-tera-banke/"
   },
   {
-    "title": "Jay Jaykara",
-    "artist": "Kailash Kher",
-    "movie": "Baahubali 2: The Conclusion",
-    "year": "2017",
+    "title": "Ferichi Faguna",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2021",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/ferichi-faguna/"
+  },
+  {
+    "title": "Kuthanthram",
+    "artist": "Sushin Shyam / Dabzee",
+    "movie": "Aavesham",
+    "year": "2024",
+    "language": "Malayalam",
+    "url": "https://bachelorbaithak.netlify.app/songs/kuthanthram/"
+  },
+  {
+    "title": "Khat (Navjot Ahuja Version)",
+    "artist": "Navjot Ahuja",
+    "movie": "Single",
+    "year": "2024",
     "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/jay-jaykara/"
+    "url": "https://bachelorbaithak.netlify.app/songs/khat-navjot-ahuja-version/"
+  },
+  {
+    "title": "Prema Mo Jae Sari",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2021",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/prema-mo-jae-sari/"
+  },
+  {
+    "title": "Aarzu",
+    "artist": "Noor, Khan, Madhurxo",
+    "movie": "Single",
+    "year": "2025",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/aarzu/"
+  },
+  {
+    "title": "Heeriye (Cover Version)",
+    "artist": "Deep Prince",
+    "movie": "Single",
+    "year": "2023",
+    "language": "Punjabi",
+    "url": "https://bachelorbaithak.netlify.app/songs/heeriye-cover-version/"
+  },
+  {
+    "title": "To Aakhi Mo Aaina",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2021",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/to-aakhi-mo-aaina/"
   },
   {
     "title": "Veeron Ke Veer Aa",
@@ -2288,6 +2792,30 @@
     "url": "https://bachelorbaithak.netlify.app/songs/veeron-ke-veer-aa/"
   },
   {
+    "title": "Subha Hone Na De",
+    "artist": "Mika Singh, Shefali Alvares, Pritam",
+    "movie": "Desi Boyz",
+    "year": "2011",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/subha-hone-na-de/"
+  },
+  {
+    "title": "KALYANI Remix",
+    "artist": "Shreya Ghoshal, ARJN, KDS, FIFTY4, RONN",
+    "movie": "Single",
+    "year": "2026",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/kalyani-remix/"
+  },
+  {
+    "title": "Tu Mora Janu Mun",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2021",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/tu-mora-janu-mun/"
+  },
+  {
     "title": "Shivam",
     "artist": "Kaala Bhairava",
     "movie": "Baahubali 2: The Conclusion",
@@ -2296,44 +2824,84 @@
     "url": "https://bachelorbaithak.netlify.app/songs/shivam/"
   },
   {
-    "title": "Powerhouse",
-    "artist": "Anirudh Ravichander, Arivu",
-    "movie": "Coolie",
-    "year": "2025",
-    "language": "Tamil",
-    "url": "https://bachelorbaithak.netlify.app/songs/powerhouse/"
-  },
-  {
-    "title": "Chikitu",
-    "artist": "T. Rajendar, Arivu, Anirudh Ravichander",
-    "movie": "Coolie",
-    "year": "2025",
-    "language": "Tamil",
-    "url": "https://bachelorbaithak.netlify.app/songs/chikitu/"
-  },
-  {
-    "title": "Vikram Title Track",
-    "artist": "Anirudh Ravichander",
-    "movie": "Vikram",
+    "title": "Mun To Pain",
+    "artist": "Various Artists",
+    "movie": "Single",
     "year": "2022",
-    "language": "Tamil",
-    "url": "https://bachelorbaithak.netlify.app/songs/vikram-title-track/"
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/mun-to-pain/"
   },
   {
-    "title": "Paththala Paththala",
-    "artist": "Kamal Haasan, Anirudh Ravichander",
-    "movie": "Vikram",
-    "year": "2022",
-    "language": "Tamil",
-    "url": "https://bachelorbaithak.netlify.app/songs/paththala-paththala/"
-  },
-  {
-    "title": "Ordinary Person",
-    "artist": "Anirudh Ravichander, Nikhita Gandhi",
-    "movie": "Leo",
+    "title": "Sapta Sagaradaache Ello",
+    "artist": "Various",
+    "movie": "Sapta Sagaradaache Ello",
     "year": "2023",
-    "language": "Tamil",
-    "url": "https://bachelorbaithak.netlify.app/songs/ordinary-person/"
+    "language": "Kannada",
+    "url": "https://bachelorbaithak.netlify.app/songs/sapta-sagaradaache-ello/"
+  },
+  {
+    "title": "Not Ramaiya Vastavaiya",
+    "artist": "Anirudh Ravichander, Vishal Dadlani, Shilpa Rao",
+    "movie": "Jawan",
+    "year": "2023",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/not-ramaiya-vastavaiya/"
+  },
+  {
+    "title": "Tora Mora Prema Kahani",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2022",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/tora-mora-prema-kahani/"
+  },
+  {
+    "title": "Sojugada Sooju Mallige",
+    "artist": "Various",
+    "movie": "Kannada folk",
+    "year": "2024",
+    "language": "Kannada",
+    "url": "https://bachelorbaithak.netlify.app/songs/sojugada-sooju-mallige/"
+  },
+  {
+    "title": "Dhulia Janda",
+    "artist": "Various Artists",
+    "movie": "Malyagiri",
+    "year": "2023",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/dhulia-janda/"
+  },
+  {
+    "title": "Dil Dooba (Dil Le Le Dil De De)",
+    "artist": "Sonu Nigam, Alka Yagnik",
+    "movie": "Khakee",
+    "year": "2004",
+    "language": "Hindi",
+    "url": "https://bachelorbaithak.netlify.app/songs/dil-dooba-dil-le-le-dil-de-de/"
+  },
+  {
+    "title": "JhalaMala",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2023",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/jhalamala/"
+  },
+  {
+    "title": "Komuram Bheemudo",
+    "artist": "Kaala Bhairava",
+    "movie": "RRR",
+    "year": "2022",
+    "language": "Telugu",
+    "url": "https://bachelorbaithak.netlify.app/songs/komuram-bheemudo/"
+  },
+  {
+    "title": "Rasia",
+    "artist": "Various Artists",
+    "movie": "Single",
+    "year": "2023",
+    "language": "Odia",
+    "url": "https://bachelorbaithak.netlify.app/songs/rasia/"
   },
   {
     "title": "God Bless U",
@@ -2352,260 +2920,20 @@
     "url": "https://bachelorbaithak.netlify.app/songs/salambala/"
   },
   {
-    "title": "Aaya Sher",
-    "artist": "Anirudh Ravichander",
-    "movie": "The Paradise",
-    "year": "2026",
+    "title": "Aradhya",
+    "artist": "Sid Sriram, Chinmayi",
+    "movie": "Kushi",
+    "year": "2023",
     "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/aaya-sher/"
+    "url": "https://bachelorbaithak.netlify.app/songs/aradhya/"
   },
   {
-    "title": "Daavudi",
-    "artist": "Nakash Aziz, Akasa, Anirudh Ravichander",
-    "movie": "Devara: Part 1",
-    "year": "2024",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/daavudi/"
-  },
-  {
-    "title": "Fire Storm",
-    "artist": "STR (Simbu), Thaman S, Raja Kumari, Deepak Blue",
-    "movie": "They Call Him OG",
-    "year": "2025",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/fire-storm/"
-  },
-  {
-    "title": "Hungry Cheetah",
-    "artist": "Thaman S",
-    "movie": "They Call Him OG",
-    "year": "2025",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/hungry-cheetah/"
-  },
-  {
-    "title": "Dabidi Dibidi",
-    "artist": "Thaman S, Vagdevi",
-    "movie": "Daaku Maharaaj",
-    "year": "2025",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/dabidi-dibidi/"
-  },
-  {
-    "title": "The Rage of Daaku",
-    "artist": "Thaman S",
-    "movie": "Daaku Maharaaj",
-    "year": "2025",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/the-rage-of-daaku/"
-  },
-  {
-    "title": "Raa Macha Macha",
-    "artist": "Nakash Aziz, Thaman S",
-    "movie": "Game Changer",
-    "year": "2025",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/raa-macha-macha/"
-  },
-  {
-    "title": "Jaragandi",
-    "artist": "Daler Mehndi, Sunidhi Chauhan, Thaman S",
-    "movie": "Game Changer",
-    "year": "2025",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/jaragandi/"
-  },
-  {
-    "title": "Blockbuster Pongal",
-    "artist": "Venkatesh, Bheems Ceciroleo, Rohini Soratt",
-    "movie": "Sankranthiki Vasthunam",
-    "year": "2025",
-    "language": "Telugu",
-    "url": "https://bachelorbaithak.netlify.app/songs/blockbuster-pongal/"
-  },
-  {
-    "title": "Big Dawgs",
-    "artist": "Hanumankind, Kalmi",
-    "movie": "Single",
-    "year": "2024",
-    "language": "Other",
-    "url": "https://bachelorbaithak.netlify.app/songs/big-dawgs/"
-  },
-  {
-    "title": "Aaya Re Toofan",
-    "artist": "A.R. Rahman, Vaishali Samant",
-    "movie": "Chhaava",
-    "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/aaya-re-toofan/"
-  },
-  {
-    "title": "Jaane Tu",
-    "artist": "Arijit Singh, A.R. Rahman",
-    "movie": "Chhaava",
-    "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/jaane-tu/"
-  },
-  {
-    "title": "Sahiba (Aditya Rikhari)",
-    "artist": "Aditya Rikhari",
-    "movie": "Single",
+    "title": "Ishq Jaisa Kuch",
+    "artist": "Vishal-Sheykhar, Raghav, Anirudh Ravichander",
+    "movie": "Fighter",
     "year": "2024",
     "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/sahiba-aditya-rikhari/"
-  },
-  {
-    "title": "Dooron Dooron",
-    "artist": "Paresh Pahuja, Shiv Tandan, Meghdeep Bose",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/dooron-dooron/"
-  },
-  {
-    "title": "Bindaas",
-    "artist": "Anirudh Ravichander",
-    "movie": "Jailer 2",
-    "year": "2026",
-    "language": "Tamil",
-    "url": "https://bachelorbaithak.netlify.app/songs/bindaas/"
-  },
-  {
-    "title": "Ji Ji Re Ji",
-    "artist": "Ajay-Atul, Shreya Ghoshal",
-    "movie": "Eetha",
-    "year": "2026",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/ji-ji-re-ji/"
-  },
-  {
-    "title": "Bandhu 2.0",
-    "artist": "Pritam, Kavita Seth, Neeraj Shridhar",
-    "movie": "Cocktail 2",
-    "year": "2026",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/bandhu-2-0/"
-  },
-  {
-    "title": "Bangles",
-    "artist": "Sanju Rathod, G-Spark",
-    "movie": "Single",
-    "year": "2026",
-    "language": "Marathi",
-    "url": "https://bachelorbaithak.netlify.app/songs/bangles/"
-  },
-  {
-    "title": "Shaky",
-    "artist": "Sanju Rathod, G-Spark",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Marathi",
-    "url": "https://bachelorbaithak.netlify.app/songs/shaky/"
-  },
-  {
-    "title": "Udi Udi",
-    "artist": "Aneesh Poojari, Sarkar Music",
-    "movie": "Single",
-    "year": "2026",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/udi-udi/"
-  },
-  {
-    "title": "Vaaroon Forever",
-    "artist": "Shreya Ghoshal, Romy, Anand Bhaskar",
-    "movie": "Mirzapur The Movie",
-    "year": "2026",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/vaaroon-forever/"
-  },
-  {
-    "title": "Sheesha",
-    "artist": "Mitta Ror, Swara Verma",
-    "movie": "Single",
-    "year": "2026",
-    "language": "Other",
-    "url": "https://bachelorbaithak.netlify.app/songs/sheesha/"
-  },
-  {
-    "title": "Tum Ho Toh",
-    "artist": "Vishal Mishra, Hansika Pareek",
-    "movie": "Saiyaara",
-    "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/tum-ho-toh/"
-  },
-  {
-    "title": "Deewaniyat",
-    "artist": "Vishal Mishra, Kaushik-Guddu",
-    "movie": "Ek Deewane Ki Deewaniyat",
-    "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/deewaniyat/"
-  },
-  {
-    "title": "Barsaat",
-    "artist": "Banjaare",
-    "movie": "Single",
-    "year": "2026",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/barsaat/"
-  },
-  {
-    "title": "Pal Pal",
-    "artist": "Afusic, AliSoomroMusic",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/pal-pal/"
-  },
-  {
-    "title": "Aarzu",
-    "artist": "Noor, Khan, Madhurxo",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/aarzu/"
-  },
-  {
-    "title": "Alfaaz",
-    "artist": "Various Artists",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/alfaaz/"
-  },
-  {
-    "title": "Sapphire",
-    "artist": "Ed Sheeran",
-    "movie": "Single",
-    "year": "2025",
-    "language": "Other",
-    "url": "https://bachelorbaithak.netlify.app/songs/sapphire/"
-  },
-  {
-    "title": "Pavazha Malli",
-    "artist": "Sai Abhyankkar, Shruti Haasan",
-    "movie": "Think Indie Single",
-    "year": "2026",
-    "language": "Tamil",
-    "url": "https://bachelorbaithak.netlify.app/songs/pavazha-malli/"
-  },
-  {
-    "title": "Radhimaa",
-    "artist": "Sai Abhyankkar",
-    "movie": "Think Indie Single",
-    "year": "2026",
-    "language": "Tamil",
-    "url": "https://bachelorbaithak.netlify.app/songs/radhimaa/"
-  },
-  {
-    "title": "Kiliye Kiliye",
-    "artist": "Jakes Bejoy",
-    "movie": "Lokah Chapter 1: Chandra",
-    "year": "2025",
-    "language": "Malayalam",
-    "url": "https://bachelorbaithak.netlify.app/songs/kiliye-kiliye/"
+    "url": "https://bachelorbaithak.netlify.app/songs/ishq-jaisa-kuch/"
   },
   {
     "title": "Pattampoochi",
@@ -2616,339 +2944,11 @@
     "url": "https://bachelorbaithak.netlify.app/songs/pattampoochi/"
   },
   {
-    "title": "Maan Meri Jaan",
-    "artist": "King",
-    "movie": "Champagne Talk",
-    "year": "2022",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/maan-meri-jaan/"
-  },
-  {
-    "title": "Malang Sajna",
-    "artist": "Sachet Tandon, Parampara Tandon",
-    "movie": "Single",
-    "year": "2022",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/malang-sajna/"
-  },
-  {
-    "title": "Nadaaniyan",
-    "artist": "Akshath",
-    "movie": "Single",
-    "year": "2024",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/nadaaniyan/"
-  },
-  {
-    "title": "Pasoori",
-    "artist": "Ali Sethi, Shae Gill",
-    "movie": "Coke Studio Season 14",
-    "year": "2022",
-    "language": "Punjabi",
-    "url": "https://bachelorbaithak.netlify.app/songs/pasoori/"
-  },
-  {
-    "title": "Jhol",
-    "artist": "Maanu, Annural Khalid",
-    "movie": "Coke Studio Season 15",
-    "year": "2024",
-    "language": "Punjabi",
-    "url": "https://bachelorbaithak.netlify.app/songs/jhol/"
-  },
-  {
-    "title": "Suniyan Suniyan",
-    "artist": "Juss, MixSingh",
-    "movie": "Single",
-    "year": "2024",
-    "language": "Punjabi",
-    "url": "https://bachelorbaithak.netlify.app/songs/suniyan-suniyan/"
-  },
-  {
-    "title": "Ishqa Ve",
-    "artist": "Zeeshan Ali",
+    "title": "Alfaaz",
+    "artist": "Various Artists",
     "movie": "Single",
     "year": "2025",
-    "language": "Punjabi",
-    "url": "https://bachelorbaithak.netlify.app/songs/ishqa-ve/"
-  },
-  {
-    "title": "Brown Rang",
-    "artist": "Yo Yo Honey Singh",
-    "movie": "International Villager",
-    "year": "2011",
-    "language": "Punjabi",
-    "url": "https://bachelorbaithak.netlify.app/songs/brown-rang/"
-  },
-  {
-    "title": "Buzz",
-    "artist": "Aastha Gill, Badshah",
-    "movie": "Single",
-    "year": "2018",
     "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/buzz/"
-  },
-  {
-    "title": "Tum Se",
-    "artist": "Raghav Chaitanya, Varun Jain, Sachin-Jigar",
-    "movie": "Teri Baaton Mein Aisa Uljha Jiya",
-    "year": "2024",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/tum-se/"
-  },
-  {
-    "title": "Teri Baaton Mein Aisa Uljha Jiya",
-    "artist": "Raghav, Tanishk Bagchi, Asees Kaur",
-    "movie": "Teri Baaton Mein Aisa Uljha Jiya",
-    "year": "2024",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/teri-baaton-mein-aisa-uljha-jiya/"
-  },
-  {
-    "title": "Tainu Khabar Nahi",
-    "artist": "Arijit Singh, Sachin-Jigar",
-    "movie": "Munjya",
-    "year": "2024",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/tainu-khabar-nahi/"
-  },
-  {
-    "title": "Heeriye",
-    "artist": "Jasleen Royal, Arijit Singh",
-    "movie": "Single",
-    "year": "2023",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/heeriye/"
-  },
-  {
-    "title": "Lut Gaye",
-    "artist": "Jubin Nautiyal, Tanishk Bagchi",
-    "movie": "Single",
-    "year": "2021",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/lut-gaye/"
-  },
-  {
-    "title": "Khairiyat",
-    "artist": "Arijit Singh, Pritam",
-    "movie": "Chhichhore",
-    "year": "2019",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/khairiyat/"
-  },
-  {
-    "title": "Tum Se Hi",
-    "artist": "Mohit Chauhan, Pritam",
-    "movie": "Jab We Met",
-    "year": "2007",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/tum-se-hi/"
-  },
-  {
-    "title": "Dil Diyan Gallan",
-    "artist": "Atif Aslam, Vishal-Shekhar",
-    "movie": "Tiger Zinda Hai",
-    "year": "2017",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/dil-diyan-gallan/"
-  },
-  {
-    "title": "Sweetheart",
-    "artist": "Dev Negi, Amit Trivedi",
-    "movie": "Kedarnath",
-    "year": "2018",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/sweetheart/"
-  },
-  {
-    "title": "Channa Ve",
-    "artist": "Akhil Sachdeva, Mansheel Gujral",
-    "movie": "Bhoot Part One",
-    "year": "2020",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/channa-ve/"
-  },
-  {
-    "title": "Bulleya",
-    "artist": "Papon, Vishal-Shekhar",
-    "movie": "Sultan",
-    "year": "2016",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/bulleya/"
-  },
-  {
-    "title": "Manwa Laage",
-    "artist": "Arijit Singh, Shreya Ghoshal",
-    "movie": "Happy New Year",
-    "year": "2014",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/manwa-laage/"
-  },
-  {
-    "title": "Thodi Der",
-    "artist": "Farhan Saeed, Shreya Ghoshal",
-    "movie": "Half Girlfriend",
-    "year": "2017",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/thodi-der/"
-  },
-  {
-    "title": "Tere Sang Yaara",
-    "artist": "Atif Aslam, Arko",
-    "movie": "Rustom",
-    "year": "2016",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/tere-sang-yaara/"
-  },
-  {
-    "title": "Aaj Din Chadheya",
-    "artist": "Rahat Fateh Ali Khan, Pritam",
-    "movie": "Love Aaj Kal",
-    "year": "2009",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/aaj-din-chadheya/"
-  },
-  {
-    "title": "Hawayein",
-    "artist": "Arijit Singh, Pritam",
-    "movie": "Jab Harry Met Sejal",
-    "year": "2017",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/hawayein/"
-  },
-  {
-    "title": "Tere Liye",
-    "artist": "Atif Aslam, Shreya Ghoshal",
-    "movie": "Prince",
-    "year": "2010",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/tere-liye/"
-  },
-  {
-    "title": "Ishq Wala Love",
-    "artist": "Neeti Mohan, Salim Merchant",
-    "movie": "Student of the Year",
-    "year": "2012",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/ishq-wala-love/"
-  },
-  {
-    "title": "Guzarish",
-    "artist": "Javed Ali, Sonu Nigam, A.R. Rahman",
-    "movie": "Ghajini",
-    "year": "2008",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/guzarish/"
-  },
-  {
-    "title": "Sanam Re",
-    "artist": "Arijit Singh, Mithoon",
-    "movie": "Sanam Re",
-    "year": "2016",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/sanam-re/"
-  },
-  {
-    "title": "Jeene Laga Hoon",
-    "artist": "Atif Aslam, Shreya Ghoshal",
-    "movie": "Ramaiya Vastavaiya",
-    "year": "2013",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/jeene-laga-hoon/"
-  },
-  {
-    "title": "Teri Meri Kahaani",
-    "artist": "Arijit Singh, Palak Muchhal",
-    "movie": "Gabbar Is Back",
-    "year": "2015",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/teri-meri-kahaani/"
-  },
-  {
-    "title": "Halka Halka",
-    "artist": "Sunidhi Chauhan, Divya Kumar, Amit Trivedi",
-    "movie": "Fanney Khan",
-    "year": "2018",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/halka-halka/"
-  },
-  {
-    "title": "Taras",
-    "artist": "Jasmine Sandlas, Sachin-Jigar",
-    "movie": "Munjya",
-    "year": "2024",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/taras/"
-  },
-  {
-    "title": "Mere Mehboob",
-    "artist": "Shilpa Rao, Sachet Tandon, Sachin-Jigar",
-    "movie": "Vicky Vidya Ka Woh Wala Video",
-    "year": "2024",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/mere-mehboob/"
-  },
-  {
-    "title": "Nashe Si Chadh Gayi",
-    "artist": "Arijit Singh, Caralisa Monteiro",
-    "movie": "Befikre",
-    "year": "2016",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/nashe-si-chadh-gayi/"
-  },
-  {
-    "title": "Saree Ke Fall Sa",
-    "artist": "Antara Mitra, Nakash Aziz, Pritam",
-    "movie": "R... Rajkumar",
-    "year": "2013",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/saree-ke-fall-sa/"
-  },
-  {
-    "title": "Dilbar",
-    "artist": "Neha Kakkar, Dhvani Bhanushali, Ikka",
-    "movie": "Satyameva Jayate",
-    "year": "2018",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/dilbar/"
-  },
-  {
-    "title": "Chikni Chameli",
-    "artist": "Shreya Ghoshal, Ajay-Atul",
-    "movie": "Agneepath",
-    "year": "2012",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/chikni-chameli/"
-  },
-  {
-    "title": "Kala Chashma",
-    "artist": "Badshah, Neha Kakkar, Amar Arshi",
-    "movie": "Baar Baar Dekho",
-    "year": "2016",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/kala-chashma/"
-  },
-  {
-    "title": "Subha Hone Na De",
-    "artist": "Mika Singh, Shefali Alvares, Pritam",
-    "movie": "Desi Boyz",
-    "year": "2011",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/subha-hone-na-de/"
-  },
-  {
-    "title": "Chittiyaan Kalaiyaan",
-    "artist": "Kanika Kapoor, Meet Bros",
-    "movie": "Roy",
-    "year": "2015",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/chittiyaan-kalaiyaan/"
-  },
-  {
-    "title": "Galti Se Mistake",
-    "artist": "Arijit Singh, Amit Mishra, Pritam",
-    "movie": "Jagga Jasoos",
-    "year": "2017",
-    "language": "Hindi",
-    "url": "https://bachelorbaithak.netlify.app/songs/galti-se-mistake/"
+    "url": "https://bachelorbaithak.netlify.app/songs/alfaaz/"
   }
 ]

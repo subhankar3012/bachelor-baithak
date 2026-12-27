@@ -4,6 +4,7 @@ import { TRACKS, Track } from '../data/tracks';
 export const STORAGE_KEY = 'bb_music_playback';
 
 export interface PlaybackMemory {
+  libraryVersion?: number;
   trackId: string;
   position: number;
   updatedAt: number;
@@ -112,6 +113,17 @@ function getInitialPlayback(): InitialPlaybackState {
 
     const data: Partial<PlaybackMemory> = JSON.parse(raw);
     if (!data || typeof data !== 'object') return fallback;
+
+    // Queues saved before the popularity reorder used the original bb-NNN indices.
+    if (data.libraryVersion !== 2 && !data.queueContext?.includes('Ganesh')) {
+      const byId = new Map(TRACKS.map((t,i)=>[t.id,i]));
+      const remap = (indices?: number[]) => Array.isArray(indices)
+        ? indices.map(i=>byId.get('bb-'+String(i+1).padStart(3,'0')) ?? -1)
+        : undefined;
+      const full = !data.queueContext || data.queueContext === 'All Songs';
+      data.canonicalQueue = full ? [...NORMAL_TRACK_INDICES] : remap(data.canonicalQueue);
+      data.queue = full && !data.isRandom ? [...NORMAL_TRACK_INDICES] : remap(data.queue);
+    }
 
     // Validate trackId exists in current playlist
     const foundIdx = TRACKS.findIndex((t) => t.id === data.trackId);
@@ -354,6 +366,7 @@ export function useAudioPlayer() {
 
     try {
       const payload: PlaybackMemory = {
+        libraryVersion: 2,
         trackId: track.id,
         position: Math.max(0, Math.round(pos * 100) / 100),
         updatedAt: now,
