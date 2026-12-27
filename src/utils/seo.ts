@@ -10,7 +10,7 @@ export interface SeoConfig {
 }
 
 const BASE_URL = 'https://bachelorbaithak.netlify.app';
-const DEFAULT_IMAGE = `${BASE_URL}/assets/room-desktop.jpg`;
+const DEFAULT_IMAGE = `${BASE_URL}/og-image.jpg`;
 
 export function setExploreSEO(config: {
   title: string;
@@ -57,15 +57,15 @@ export function updateSeo(config: SeoConfig) {
   if (config.noIndex) {
     updateMeta('name', 'robots', 'noindex, nofollow');
   } else {
-    updateMeta('name', 'robots', 'index, follow');
+    updateMeta('name', 'robots', 'index, follow, max-image-preview:large');
   }
 
   // 4. Meta Description
   updateMeta('name', 'description', config.description);
 
   // 5. Open Graph Tags
-  updateMeta('property', 'og:title', config.title);
-  updateMeta('property', 'og:description', config.description);
+  updateMeta('property', 'og:title', config.path==='/'?'Bachelor Baithak: Hindi songs, baithak style':config.title);
+  updateMeta('property', 'og:description', config.path==='/'?'A cosy online music player for Hindi songs.':config.description);
   updateMeta('property', 'og:url', canonicalUrl);
   updateMeta('property', 'og:type', config.type || 'website');
   updateMeta('property', 'og:image', config.image ? `${config.image.startsWith('http') ? '' : BASE_URL}${config.image}` : DEFAULT_IMAGE);

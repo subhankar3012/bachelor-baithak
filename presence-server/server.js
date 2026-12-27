@@ -153,6 +153,18 @@ wss.on('connection', (ws, req) => {
     try {
       const data = JSON.parse(raw.toString());
 
+      if (meta && data?.type === 'chat') {
+        const {author, content}=data;
+        const now=Date.now();
+        if (typeof author!=='string'||typeof content!=='string'||!content.trim()||
+            content.length>200||author.length>24||now-(meta.lastChat||0)<1200) return;
+        meta.lastChat=now;
+        const message=JSON.stringify({type:'chat',author,content,id:now+'-'+Math.random(),createdAt:new Date(now).toISOString()});
+        for(const peer of connections.keys()){
+          if(peer.readyState===WebSocket.OPEN)peer.send(message);
+        }
+        return;
+      }
       // Application-level ping/pong
       if (data && data.type === 'ping') {
         try {

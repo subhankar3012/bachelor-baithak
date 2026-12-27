@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { SITE_CONFIG } from '../config/site';
+import type { LocalChatMessage } from './useLiveRoom';
 
 // Anonymous non-PII presence ID generator
 function getOrCreatePresenceId(): string {
@@ -47,9 +47,10 @@ function getPresenceUrl(presenceId: string, tabId: string): string {
 }
 
 export function useRealtimePresence() {
-  const [onlineCount, setOnlineCount] = useState<number>(SITE_CONFIG.defaultOnlineCount ?? 1);
+  const [onlineCount, setOnlineCount] = useState<number>(0);
   const [isConnected, setIsConnected] = useState<boolean>(false);
 
+  const [messages,setMessages] = useState<LocalChatMessage[]>([]);
   const socketRef = useRef<WebSocket | null>(null);
   const reconnectTimeoutRef = useRef<number | null>(null);
   const heartbeatIntervalRef = useRef<number | null>(null);
@@ -99,7 +100,7 @@ export function useRealtimePresence() {
 
       ws.onopen = () => {
         if (!isMountedRef.current) return;
-        setIsConnected(true);
+
         retryAttemptsRef.current = 0;
 
         // Send registration frame
@@ -125,8 +126,12 @@ export function useRealtimePresence() {
         if (!isMountedRef.current) return;
         try {
           const data = JSON.parse(event.data);
+          if(data?.type==='chat' && typeof data.content==='string' && typeof data.author==='string'){
+            setMessages(prev=>[...prev.slice(-99),data]);
+          }
           if (data && data.type === 'presence' && typeof data.count === 'number') {
             setOnlineCount(data.count);
+            setIsConnected(true);
 
             // Sync to other open tabs
             if (broadcastChannelRef.current) {
@@ -233,7 +238,14 @@ export function useRealtimePresence() {
     };
   }, [connect]);
 
+  const sendChat=useCallback((author:string,content:string)=>{
+    const ws=socketRef.current;
+    if(ws?.readyState!==WebSocket.OPEN)return false;
+    ws.send(JSON.stringify({type:'chat',author,content}));
+    return true;
+  },[]);
   return {
+    messages,sendChat,
     onlineCount,
     isConnected,
   };

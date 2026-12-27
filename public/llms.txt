@@ -1,0 +1,13 @@
+# Bachelor Baithak
+
+> Indian music player and song catalogue. Credits and release years follow the site catalogue.
+
+## Library
+- [songs](https://bachelorbaithak.netlify.app/songs)
+- [playlists](https://bachelorbaithak.netlify.app/playlists)
+- [faq](https://bachelorbaithak.netlify.app/faq)
+- [about](https://bachelorbaithak.netlify.app/about)
+- [contact](https://bachelorbaithak.netlify.app/contact)
+- [copyright](https://bachelorbaithak.netlify.app/copyright)
+- [catalog.json](https://bachelorbaithak.netlify.app/catalog.json)
+- [sitemap.xml](https://bachelorbaithak.netlify.app/sitemap.xml)

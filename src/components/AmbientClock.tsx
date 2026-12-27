@@ -1,3 +1,4 @@
+import { Moon } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 
@@ -38,11 +39,12 @@ export const AmbientClock: React.FC = () => {
     <motion.div
       initial={{ opacity: 0, y: -4 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay: 0.15, ease: 'easeOut' }}
+      transition={{ duration: 0.22, delay: 0.15, ease: 'easeOut' }}
       className="inline-flex flex-col items-center justify-center text-center select-none pointer-events-none tabular-nums"
       aria-label={`Current time: ${timeStr}, ${dateStr}`}
       role="timer"
     >
+      <Moon size={21} />
       {/* Time: Top line, slightly more prominent, warm ivory */}
       <span className="font-mono text-xs sm:text-[13px] font-medium tracking-[0.08em] text-[#eae1da]/90 leading-tight -mr-[0.08em]">
         {timeStr}

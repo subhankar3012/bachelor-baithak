@@ -1,0 +1,119 @@
+.radio-room, .privacy-strip {
+  font-family:"Plus Jakarta Sans Variable", ui-rounded, system-ui, sans-serif;
+  color:#fffaf1;
+}
+.radio-room > div:first-child img {filter:saturate(.78) brightness(.91)}
+.room-light {
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,#04151fc4,transparent 24%,transparent 70%,#04101bbf),
+    radial-gradient(ellipse at 0 57%,transparent 0%, #08233463 23%, #05233888 70%),
+    linear-gradient(90deg,#05101919,#0517228c 24%,#06182640 52%,#00263a42);
+}
+.radio-room > header {
+  position:absolute;inset:max(24px,env(safe-area-inset-top)) 4% auto; z-index:30;
+  display:flex;justify-content:space-between;align-items:center;pointer-events:none
+}
+.local-time {display:flex;align-items:center;gap:24px}
+.local-time [role=timer] {display:grid;grid-template-columns:auto 1fr; column-gap:12px; text-align:left}
+.local-time svg {grid-row:span 2; color:#ff944b;fill:#ff944b}
+.local-time span,.radio-room header nav > * {font-family:inherit;letter-spacing:.015em;color:inherit;font-size:14px;font-weight:650}
+.local-time [role=timer] span:last-child {font-size:10px;letter-spacing:.1em;color:#c0d1d7}
+.local-time > div:last-child:not([role]) span {font-size:12px}
+.radio-room header nav > * {min-height:44px;display:flex;align-items:center}
+.radio-room header nav > :hover {color:#ff9244}
+.radio-room header nav > :last-child {background:#ff802f;color:#112c35;box-shadow:inset 0 2px 2px #ffffff59,0 4px 12px #0003;border:0}
+.radio-room header nav > :last-child :is(svg,span) {color:inherit;fill:currentColor}
+.room-brand {position:absolute;z-index:20;left:25%;top:49%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.station {white-space:nowrap;animation:tune-in .26s ease-out}
+.station .bb-mark {font-size:min(24vw,34vh);line-height:.97; color:#fff9eb;filter:drop-shadow(0 6px 14px #04121a55);padding-left:.09em}
+.station .station-name {font-size:min(4.05vw,6.3vh);font-weight:800;line-height:1.25;letter-spacing:-.045em;word-spacing:.065em}
+.station .station-name span {color:#ff8538}
+.desktop-links {margin-top:4.5vh}
+.radio-room [aria-label="Room Social & Chat Actions"] {gap:12px}
+.radio-room [aria-label="Room Social & Chat Actions"] > button {
+  font-family:inherit; font-weight:650;font-size:13px;color:#fff9ef;min-height:44px;border-radius:15px;
+  padding:0 16px;background:linear-gradient(#294653eb,#142d39eb);border:1px solid #ffffff30;
+  box-shadow:inset 0 1px 2px #ffffff30,0 3px 0 #081e28,0 7px 15px #040f1e55;
+}
+.radio-room [aria-label="Room Social & Chat Actions"] > button:hover {filter:brightness(1.3);transform:translateY(-2px)}
+.radio-room [aria-label="Room Social & Chat Actions"] > button:active {transform:translateY(3px)}
+.radio-room [aria-label="Room Social & Chat Actions"] svg {width:18px;height:18px;color:#6ee9c3}
+.radio-room [aria-label="Room Social & Chat Actions"] button:nth-child(2) svg {color:#ff974d}
+.radio-room [aria-label="Room Social & Chat Actions"] button:nth-child(3) svg {color:#ff97a9}
+.mobile-links {display:none}
+.privacy-strip {position:fixed;z-index:55;bottom:18px;left:3%;display:flex;align-items:center;gap:12px;background:#102531ed;box-shadow:0 8px 32px #001b; border:1px solid #fff2; border-radius:16px;padding:4px 12px;font-size:12px}
+.privacy-strip span button {text-decoration:underline;color:#cfe6ea}
+.privacy-strip > button {min-height:44px;color:#ff995b;font-weight:700}
+.privacy-strip > button:last-child {color:white}
+@keyframes tune-in {from {opacity:0;transform:translateY(8px)}}
+@media (max-width:1023px),(max-aspect-ratio:6/5) {
+  .room-brand {top:9%;left:50%;transform:translateX(-50%)}
+  .station {display:flex;align-items:center;gap:10px}
+  .station .bb-mark {font-size:min(12vw,6vh)}
+  .station .station-name {font-size:min(6vw,3vh)}
+  .desktop-links {display:none}
+  .mobile-links {display:flex;justify-content:center;position:absolute;bottom:max(16px,env(safe-area-inset-bottom));inset-inline:0;z-index:20}
+  .radio-room > header {inset:max(8px,env(safe-area-inset-top)) 3.5% auto}
+  .radio-room header nav {gap:2vw}
+  .radio-room header nav > *,.local-time span {font-size:11px;justify-content:center}
+  .local-time [role=timer] span:last-child {font-size:8px}
+  .local-time {gap:6px}
+  .local-time svg {display:none}
+  .local-time [role=timer] {display:flex}
+  .radio-room header nav > :last-child {padding:0 10px;min-height:34px}
+  .radio-room [aria-label="Room Social & Chat Actions"] {gap:8px}
+  .radio-room [aria-label="Room Social & Chat Actions"] > button {font-size:11px;padding:0 10px;gap:6px}
+  .privacy-strip {bottom:8px;left:2%;right:2%;font-size:11px}
+  .mobile-links:has(+ *) {pointer-events:auto}
+  body:has(.privacy-strip) .mobile-links {visibility:hidden}
+  .local-time > div:last-child:not([role]) {position:absolute;top:44px}
+  .local-time > div:last-child:not([role]) span {font-size:9px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .radio-room * {animation:none!important;transition:none!important}
+}
+
+.radio-screen .song-meta {animation:tune-in .18s ease-out}
+.radio-screen > div:nth-child(2) {padding:10px 16px;font-weight:700}
+.radio-screen button[data-idx] {min-height:56px;flex:none}
+.radio-screen button[data-idx] svg {width:18px;height:18px}
+.radio-screen .overflow-y-auto {touch-action:pan-y;overscroll-behavior:contain}
+.radio-screen [role=slider]::after {content:'';position:absolute;inset:-12px 0}
+.radio-screen button:hover {filter:brightness(1.15)}
+.radio-screen button:focus-visible {outline:2px solid white;outline-offset:-3px}
+[aria-label="Clay Mini Player"] {max-width:calc(100vw - 32px)}
+[aria-label="Clay Mini Player"] :is(button,a) {min-width:44px;min-height:44px}
+
+.hardware {position:absolute;top:0;left:0;width:44px;height:52px;cursor:pointer;border-radius:20px}
+.dial {margin-top:-16px;cursor:ns-resize}
+.rocker {height:88px}
+.rocker button {display:block;width:44px;height:44px;border-radius:50%}
+button.hardware:is(:hover,:focus-visible),.rocker button:is(:hover,:focus-visible) {box-shadow:0 0 0 2px #fff9}
+.radio-room button:disabled {cursor:not-allowed}
+.radio-room [aria-label="3D clay MP3 player stage"] button.opacity-0:hover {opacity:1;background:#ffffff22}
+.radio-room [aria-label="3D clay MP3 player stage"] button:active {filter:brightness(.82)}
+
+.radio-actions {position:absolute;left:4%;bottom:22px;z-index:20;display:flex;gap:28px}
+.radio-actions button {display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#ccdee4;min-height:44px}
+.radio-actions button:hover,.radio-actions button:focus-visible {color:#ff9552}
+.radio-actions button:disabled {opacity:.5}
+.radio-actions svg {width:17px}
+body:has(.privacy-strip) .radio-actions {visibility:hidden}
+@media (max-width:1023px),(max-aspect-ratio:6/5) {
+  .radio-actions {display:none}
+  .radio-room [aria-label="Clay Mini Player"] {bottom:86px}
+}
+@media (max-height:670px) {
+  .room-brand:has(.desktop-links) .station {line-height:1}
+  .radio-room .local-time > div:last-child:not([role]) {display:none}
+  .mobile-links {bottom:6px}
+}
+
+.room-scroll{height:100dvh;overflow:auto;scrollbar-width:none;background:#0d2632}
+.room-scroll .radio-room{transform:translateZ(0)}
+.room-info{padding:52px max(6vw,24px) 96px;color:#fff9ee;background:#0d2632;line-height:1.7}
+.room-info h1{font-size:clamp(26px,4vw,44px);font-weight:800}
+.room-info p{max-width:680px;margin:14px 0}
+.room-info nav{display:flex;flex-wrap:wrap;gap:18px;color:#ff994f}
+
+.hardware,.radio-screen [role=slider],.radio-screen button:has(img){touch-action:none}

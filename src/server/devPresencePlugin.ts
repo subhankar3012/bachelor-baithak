@@ -5,6 +5,7 @@ interface DevConnectionMeta {
   presenceId: string;
   tabId: string;
   lastSeen: number;
+  lastChat?: number;
 }
 
 export function devPresencePlugin(): Plugin {
@@ -86,6 +87,18 @@ export function devPresencePlugin(): Plugin {
 
           try {
             const parsed = JSON.parse(data.toString());
+            if (meta && parsed?.type === 'chat') {
+              const {author, content}=parsed;
+              const now=Date.now();
+              if (typeof author!=='string'||typeof content!=='string'||!content.trim()||
+                  content.length>200||author.length>24||now-(meta.lastChat||0)<1200) return;
+              meta.lastChat=now;
+              const message=JSON.stringify({type:'chat',author,content,id:now+'-'+Math.random(),createdAt:new Date(now).toISOString()});
+              for(const peer of connections.keys()){
+                if(peer.readyState===WebSocket.OPEN)peer.send(message);
+              }
+              return;
+            }
             if (parsed.type === 'ping') {
               ws.send(JSON.stringify({ type: 'pong' }));
               return;

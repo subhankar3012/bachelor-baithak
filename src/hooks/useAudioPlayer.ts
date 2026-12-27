@@ -80,6 +80,32 @@ function getInitialPlayback(): InitialPlaybackState {
 
   if (typeof window === 'undefined') return fallback;
 
+  // Support deep link ?song=25 -> loads that song paused (no autoplay!)
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const rawSong = params.get('song');
+    if (rawSong) {
+      const num = parseInt(rawSong, 10);
+      const deepIdx = Number.isFinite(num) ? TRACKS.findIndex((t) => t.order === num) : -1;
+      if (deepIdx !== -1) {
+        const isGanesh = !!TRACKS[deepIdx].isGaneshPuja;
+        const q = isGanesh ? [...GANESH_PUJA_INDICES] : [...NORMAL_TRACK_INDICES];
+        const qIdx = Math.max(0, q.indexOf(deepIdx));
+        return {
+          ...fallback,
+          initialIndex: deepIdx,
+          initialTime: 0,
+          initialQueue: q,
+          initialQueueIndex: qIdx,
+          initialQueueContext: isGanesh ? 'Ganesh Puja' : 'All Songs',
+          initialCanonicalQueue: q,
+        };
+      }
+    }
+  } catch {
+    // ignore URL parsing issues
+  }
+
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return fallback;
@@ -210,6 +236,7 @@ export function useAudioPlayer() {
   const [isRandom, setIsRandomState] = useState<boolean>(initial.initialIsRandom);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(initial.initialTime);
+  const [audioStatus, setAudioStatus] = useState<'loading'|'buffering'|'ready'|'failed'>('loading');
   const [volume, setVolumeState] = useState(initial.initialVolume);
   const [isMuted, setIsMuted] = useState(initial.initialMuted);
   const [isGaneshPujaMode, setIsGaneshPujaMode] = useState<boolean>(() => {
@@ -862,7 +889,7 @@ export function useAudioPlayer() {
     audioA.preload = 'metadata';
     audioB.preload = 'none';
 
-    audioA.volume = volumeRef.current;
+    audioA.volume = isMutedRef.current ? 0 : volumeRef.current;
     audioB.volume = volumeRef.current;
 
     audioRefA.current = audioA;
@@ -870,7 +897,9 @@ export function useAudioPlayer() {
 
     // Load initial/restored track on audio A
     const restoredTrack = TRACKS[currentTrackIndexRef.current] || TRACKS[0];
-    audioA.src = restoredTrack.src;
+    const initialLoad=requestAnimationFrame(()=>{
+      if (!audioA.src) audioA.src = restoredTrack.src;
+    });
 
     // Event handlers for Audio elements
     const setupListeners = (audio: HTMLAudioElement, role: 'A' | 'B') => {
@@ -930,10 +959,25 @@ export function useAudioPlayer() {
 
       const onError = () => {
         if (activeAudioRoleRef.current === role) {
-          console.warn(`Audio error on element ${role}, attempting recovery...`);
+          setAudioStatus('failed');
+          setIsPlaying(false);
         }
       };
 
+      const events = new AbortController();
+      const listen = (event: string, status: typeof audioStatus) =>
+        audio.addEventListener(event, () => {
+          if (activeAudioRoleRef.current !== role) return;
+          setAudioStatus(status);
+          if (event === 'playing') setIsPlaying(true);
+          if (event === 'pause') setIsPlaying(false);
+        }, {signal: events.signal});
+      listen('loadstart','loading');
+      listen('waiting','buffering');
+      listen('loadedmetadata','ready');
+      listen('canplay','ready');
+      listen('playing','ready');
+      listen('pause','ready');
       audio.addEventListener('loadedmetadata', onLoadedMetadata);
       audio.addEventListener('durationchange', onDurationChange);
       audio.addEventListener('timeupdate', onTimeUpdate);
@@ -941,6 +985,7 @@ export function useAudioPlayer() {
       audio.addEventListener('error', onError);
 
       return () => {
+        events.abort();
         audio.removeEventListener('loadedmetadata', onLoadedMetadata);
         audio.removeEventListener('durationchange', onDurationChange);
         audio.removeEventListener('timeupdate', onTimeUpdate);
@@ -953,6 +998,7 @@ export function useAudioPlayer() {
     const cleanupB = setupListeners(audioB, 'B');
 
     return () => {
+      cancelAnimationFrame(initialLoad);
       cleanupA();
       cleanupB();
       audioA.pause();
@@ -1015,10 +1061,12 @@ export function useAudioPlayer() {
         }
       }
 
+      if (active.error) active.load();
       active.play().then(() => {
         setIsPlaying(true);
       }).catch((err) => {
-        console.warn('Playback request prevented or blocked:', err);
+        if(err.name==='AbortError') return;
+        setAudioStatus('failed');
         setIsPlaying(false);
       });
     }
@@ -1076,7 +1124,7 @@ export function useAudioPlayer() {
       if (audioRefA.current) audioRefA.current.volume = effective;
       if (audioRefB.current) audioRefB.current.volume = effective;
 
-      savePlaybackState(currentTrackIndexRef.current, currentTimeRef.current, false);
+      savePlaybackState(currentTrackIndexRef.current, currentTimeRef.current, true);
     },
     [isMuted, savePlaybackState]
   );
@@ -1089,14 +1137,16 @@ export function useAudioPlayer() {
       const effective = next ? 0 : volumeRef.current;
       if (audioRefA.current) audioRefA.current.volume = effective;
       if (audioRefB.current) audioRefB.current.volume = effective;
-      savePlaybackState(currentTrackIndexRef.current, currentTimeRef.current, false);
+      savePlaybackState(currentTrackIndexRef.current, currentTimeRef.current, true);
       return next;
     });
   }, [savePlaybackState]);
 
-  // Keyboard navigation
+  // Keyboard navigation (disabled on '/' where Mini OS handles all shortcuts + Hold lock!)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (window.location.pathname === '/') return;
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
       const target = e.target as HTMLElement;
       const tag = target.tagName;
       if (
@@ -1185,6 +1235,8 @@ export function useAudioPlayer() {
       ['pause', () => { if (isPlayingRef.current) togglePlay(); }],
       ['previoustrack', () => goToPrev()],
       ['nexttrack', () => advanceToNext(false)],
+      ['seekforward', d => seek(currentTimeRef.current+(d.seekOffset||5))],
+      ['seekbackward', d => seek(currentTimeRef.current-(d.seekOffset||5))],
       ['seekto', (details) => {
         if (typeof details.seekTime === 'number') {
           seek(details.seekTime);
@@ -1212,7 +1264,7 @@ export function useAudioPlayer() {
   }, [togglePlay, goToPrev, advanceToNext, seek]);
 
   return {
-    currentTrack,
+    currentTrack, audioStatus,
     currentTrackIndex,
     queueIndex,
     queuePosition: queueIndex + 1,

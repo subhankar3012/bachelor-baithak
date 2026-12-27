@@ -1,3 +1,4 @@
+import songPaths from '../../data/songPaths.json';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Download, Play, Pause, Radio, ArrowLeft, AlertCircle, Loader2, Check } from 'lucide-react';
 import { Link, useRouter } from '../../router/Router';
@@ -57,7 +58,7 @@ export const SongDownloadPage: React.FC<SongDownloadPageProps> = ({
       title: `Download ${track.title} MP3 — ${movieName} | Bachelor Baithak`,
       description: `Download ${track.title} MP3 audio from ${movieName} on Bachelor Baithak.`,
       path: `/explore/music/${language}/${movie}/${song}/download`,
-      canonicalPath: canonicalSongUrl, // Canonical points strictly to main song detail page
+      canonicalPath: songPaths[track.id as keyof typeof songPaths] || canonicalSongUrl, // Canonical points strictly to main song detail page
       noIndex: true, // Prevents download page from competing with song page in search engines
       image: track.cover,
       type: 'music.song',

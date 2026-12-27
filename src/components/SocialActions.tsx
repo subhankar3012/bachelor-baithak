@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MessageSquare, Check } from 'lucide-react';
+import { MessagesSquare, Check } from 'lucide-react';
 
 import { getPublicSiteUrl } from '../config/site';
 
@@ -61,26 +61,7 @@ async function copyToClipboard(text: string): Promise<boolean> {
  * even if strict popup blockers are active.
  */
 function safeOpenNewTab(url: string) {
-  try {
-    const win = window.open(url, '_blank', 'noopener,noreferrer');
-    if (!win || win.closed || typeof win.closed === 'undefined') {
-      const a = document.createElement('a');
-      a.href = url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-  } catch {
-    const a = document.createElement('a');
-    a.href = url;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-  }
+  window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 export const SocialActions: React.FC<SocialActionsProps> = ({
@@ -138,7 +119,7 @@ export const SocialActions: React.FC<SocialActionsProps> = ({
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.24, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
       className="relative flex items-center justify-center gap-2.5 xs:gap-3.5 sm:gap-4 select-none pointer-events-auto flex-nowrap"
       aria-label="Room Social & Chat Actions"
     >
@@ -159,7 +140,7 @@ export const SocialActions: React.FC<SocialActionsProps> = ({
           strokeLinejoin="round"
           className="text-[#f59e0b] group-hover:scale-110 transition-transform flex-shrink-0"
         >
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          <path d="M8 7q-2 2 1 5t6 3l1-2-3-1-1 1-2-2 1-1-1-3Z" fill="currentColor" strokeWidth="1" /><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
         </svg>
         <span className="tracking-wide">WhatsApp</span>
       </button>
@@ -174,7 +155,7 @@ export const SocialActions: React.FC<SocialActionsProps> = ({
             : 'bg-[#110e0a]/60 hover:bg-[#110e0a]/90 border-[#534434]/50 hover:border-[#f59e0b]/40 text-[#eae1da] hover:text-[#ffc174]'
         }`}
       >
-        <MessageSquare className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#4cd7f6] fill-[#4cd7f6]/15 group-hover:scale-110 transition-transform flex-shrink-0" />
+        <MessagesSquare className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#4cd7f6] fill-[#4cd7f6]/15 group-hover:scale-110 transition-transform flex-shrink-0" />
         <span className="tracking-wide">Live Chat</span>
       </button>
 

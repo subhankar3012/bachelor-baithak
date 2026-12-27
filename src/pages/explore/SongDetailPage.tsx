@@ -1,3 +1,4 @@
+import songPaths from '../../data/songPaths.json';
 import React, { useEffect, useMemo } from 'react';
 import { Play, Pause, Download, Radio, Calendar, Globe, Disc, Film, Users, Sparkles, ListMusic } from 'lucide-react';
 import { Link, useRouter } from '../../router/Router';
@@ -89,6 +90,7 @@ export const SongDetailPage: React.FC<SongDetailPageProps> = ({
       return;
     }
 
+    const preferredPath=songPaths[track.id as keyof typeof songPaths] || canonicalUrl;
     const titleStr = `${track.title} — ${movieDisplayName} | ${track.language} Song | Bachelor Baithak`;
     const descStr = getSongSeoDescription(track);
 
@@ -115,21 +117,21 @@ export const SongDetailPage: React.FC<SongDetailPageProps> = ({
         '@type': 'ListItem',
         position: 4,
         name: track.title,
-        item: `https://bachelorbaithak.netlify.app${canonicalUrl}`,
+        item: `https://bachelorbaithak.netlify.app${preferredPath}`,
       },
     ];
 
     updateSeo({
       title: titleStr,
       description: descStr,
-      path: canonicalUrl,
+      path: preferredPath,
       image: track.cover,
       type: 'music.song',
       schema: [
         {
           '@type': 'MusicRecording',
           name: track.title,
-          url: `https://bachelorbaithak.netlify.app${canonicalUrl}`,
+          url: `https://bachelorbaithak.netlify.app${preferredPath}`,
           byArtist: {
             '@type': 'MusicGroup',
             name: track.artist,

@@ -28,29 +28,8 @@ function getRandomNickname(): string {
   return `${base}_${suffix}`;
 }
 
-const INITIAL_MESSAGES: LocalChatMessage[] = [
-  {
-    id: 'msg-1',
-    author: 'sleepy_bachelor',
-    content: 'kya scene hai bhai log? song loop pe hai 🎧',
-    createdAt: new Date(Date.now() - 1000 * 60 * 18).toISOString(),
-  },
-  {
-    id: 'msg-2',
-    author: 'roommate_27',
-    content: 'chai bana raha hu kisi ko chahiye to bolna ☕',
-    createdAt: new Date(Date.now() - 1000 * 60 * 8).toISOString(),
-  },
-  {
-    id: 'msg-3',
-    author: 'midnight_owl',
-    content: 'volume thoda badha de bhai, window khuli hai',
-    createdAt: new Date(Date.now() - 1000 * 60 * 2).toISOString(),
-  },
-];
-
 export function useLiveRoom() {
-  const { onlineCount, isConnected: isPresenceConnected } = useRealtimePresence();
+  const { messages,sendChat,onlineCount, isConnected: isPresenceConnected } = useRealtimePresence();
   const [nickname, setNicknameState] = useState<string>(() => {
     try {
       const saved = sessionStorage.getItem('bb_nickname');
@@ -63,7 +42,7 @@ export function useLiveRoom() {
     }
   });
 
-  const [messages, setMessages] = useState<LocalChatMessage[]>([]);
+
   const [isSending, setIsSending] = useState<boolean>(false);
   const [sendError, setSendError] = useState<string | null>(null);
 
@@ -101,25 +80,18 @@ export function useLiveRoom() {
       setIsSending(true);
       lastSendTimeRef.current = now;
 
-      // Pure frontend interaction for this layout pass
-      const newMsg: LocalChatMessage = {
-        id: `msg-${Date.now()}`,
-        author: nickname,
-        content,
-        createdAt: new Date().toISOString(),
-      };
-
-      setMessages((prev) => [...prev, newMsg]);
+      const sent=sendChat(nickname,content);
+      if(!sent)setSendError('Chat disconnected. Please try again.');
       setIsSending(false);
-      return true;
+      return sent;
     },
-    [nickname]
+    [nickname,sendChat]
   );
 
   return {
     nickname,
     setNickname,
-    onlineCount,
+    onlineCount, isPresenceConnected,
     messages,
     sendMessage,
     isSending,
