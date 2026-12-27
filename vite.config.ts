@@ -10,12 +10,12 @@ export default defineConfig({
     name:'library-pages',
     generateBundle(_,bundle){
       for(const [route,html] of pages){
-        this.emitFile({type:'asset',fileName:route.slice(1)+'/index.html',source:html});
+        this.emitFile({type:'asset',fileName:route.slice(1)+'index.html',source:html});
       }
     },
     configureServer(server) {
       server.middlewares.use((req,res,next)=>{
-        const html=pages.get(req.url?.split('?')[0].replace(/\/$/,''));
+        const html=pages.get(req.url?.split('?')[0].replace(/\/?$/,'/'));
         if(!html || req.method!=='GET')return next();
         res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(html);
       });

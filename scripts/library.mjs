@@ -8,7 +8,7 @@ for(const t of tracks){
  let slug=t.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'track'
  if(used.has(slug))slug+='-'+t.order
  used.add(slug)
- t.path='/songs/'+slug
+ t.path='/songs/'+slug+'/'
 }
 const recording=t=>({'@type':'MusicRecording',name:t.title,url:base+t.path,'@id':base+t.path+'#recording',image:base+t.cover,
  ...(t.duration>0?{duration:'PT'+Math.round(t.duration)+'S'}:{}),
@@ -18,6 +18,7 @@ const link=t=>'<li><a href="'+t.path+'">'+esc(t.title)+'</a> · '+esc(t.artist)+
 const pages=new Map()
 const nav='<nav><a href="/">BB · Player</a> <a href="/songs">All songs</a> <a href="/playlists">Playlists</a> <a href="/about">About</a> <a href="/faq">FAQ</a> <a href="/contact">Contact</a> <a href="/copyright">Copyright</a></nav>'
 function page(path,name,desc,body,schema,heading=name){
+ if(!path.endsWith('/'))path+='/'
  const title=esc(name)+' | Bachelor Baithak'
  pages.set(path,`<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>${title}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${base+path}">
@@ -47,7 +48,7 @@ for(const [slug,title,intro,test] of [
 ]){
  const songs=tracks.filter(t=>t.language==='Hindi'&&test(t)).sort((a,b)=>Number(b.year)-Number(a.year))
  if(!songs.length)continue
- const path='/playlists/'+slug
+ const path='/playlists/'+slug+'/'
  links+='<li><a href="'+path+'">'+title+'</a> · '+songs.length+'</li>'
  page(path,title+' Playlist',intro,'<p>'+intro+'</p><ol>'+songs.map(link).join('')+'</ol>',{'@type':'MusicPlaylist',numTracks:songs.length,track:songs.map(recording)})
 }
@@ -66,4 +67,7 @@ const questions=[
 page('/faq','Frequently Asked Questions','Find music by singer or film, share a track, suggest songs and use the mini player.',
  questions.map(([q,a])=>'<h2>'+esc(q)+'</h2><p>'+esc(a)+'</p>').join(''),
  {'@type':'FAQPage',mainEntity:questions.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))})
+for(const [path,html] of pages){
+  pages.set(path,html.replace(/href="(\/[a-z-]+)"/g,'href="$1/"'))
+}
 export default pages

@@ -10,7 +10,7 @@ assert.ok(read('/robots.txt').includes('Sitemap: '+base+'/sitemap.xml'))
 const titles=new Set()
 for(const url of urls){
   const path=new URL(url).pathname
-  const html=read(path==='/'?'/index.html':path+'/index.html')
+  const html=read(path==='/'?'/index.html':path+'index.html')
   const canonicals=[...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)]
   assert.deepEqual(canonicals.map(m=>m[1]),[url],path)
   assert.ok(html.includes('property="og:url" content="'+url+'"'),path)

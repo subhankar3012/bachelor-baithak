@@ -40,7 +40,8 @@ export function updateSeo(config: SeoConfig) {
   document.title = config.title;
 
   // 2. Canonical URL (prioritize canonicalPath override if specified)
-  const targetPath = config.canonicalPath || config.path;
+  const rawPath = config.canonicalPath || config.path;
+  const targetPath = rawPath && ['/about','/faq'].includes(rawPath) ? rawPath+'/' : rawPath;
   const canonicalUrl = targetPath
     ? (targetPath.startsWith('http') ? targetPath : `${BASE_URL}${targetPath.startsWith('/') ? targetPath : `/${targetPath}`}`)
     : BASE_URL;
